@@ -41,7 +41,7 @@ Click <kbd>Change IP</kbd> on one row, or for several selected rows:
 | ExpressVPN, Surfshark OpenVPN, HMA | Reconnects and picks a server whose IP differs from the current one. |
 | Urban VPN | Moves to another Urban server in the same country. |
 
-The port, user and password **stay the same**, so software using the proxy needs no changes. If that country or location has no other servers, the tool reports that it could not change the IP.
+The port, user and password **stay the same**, so software using the proxy needs no changes. After the change the tool **checks the new IP by itself**. If the new IP matches another proxy's IP, the tool changes it again (up to 2 times). If that country or location has no other servers, the tool reports that it could not change the IP.
 
 ## Measure IP hold
 

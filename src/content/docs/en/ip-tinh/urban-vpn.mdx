@@ -38,9 +38,9 @@ Click <kbd>Change IP</kbd> on an Urban proxy row to move it to another server in
 
 <Aside type="caution" title="May be slow, may be rate-limited">
 - Latency is usually higher than paid VPNs; some servers take a few seconds.
-- Urban limits the number of requests from one computer. When you hit the limit, the log shows **Too many requests** and the tool **pauses for 10 minutes** before trying again.
+- Urban limits the number of requests from one computer. When you hit the limit, the tool shows *Urban VPN servers are overloaded right now. Please wait N minutes and try again.* and **stops calling Urban for 10 minutes**.
 - Do not keep closing and opening the tool: each start may call Urban again. Open it once and leave it for a few minutes.
 - This source may change or stop at any time without notice. Do not use it for anything that needs to stay stable long-term.
 </Aside>
 
-If an Urban proxy shows **Live** but your software still cannot get online, open the [Log](/en/quan-ly/nhat-ky/) and look for a *Too many requests* line. If there is one, wait until the limit ends, then click <kbd>Check</kbd> again.
+If an Urban proxy shows **Live** but your software still cannot get online, open the [Log](/en/quan-ly/nhat-ky/) and look for a line saying the Urban servers are overloaded. If there is one, wait until the limit ends, then click <kbd>Check</kbd> again.
