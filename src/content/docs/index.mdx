@@ -1,0 +1,70 @@
+---
+title: Giới thiệu Manager VPN
+description: Manager VPN biến tài khoản VPN bạn đang có thành nhiều proxy IPv4 riêng, IP tĩnh hoặc IP xoay, dùng cho trình duyệt, tool và máy khác trong mạng LAN.
+hero:
+  title: Manager VPN
+  tagline: Biến tài khoản VPN bạn đang có thành nhiều proxy IPv4 riêng. Mỗi proxy một IP, dùng cho trình duyệt, tool và máy khác cùng mạng, còn máy tính của bạn vẫn giữ IP thật.
+  image:
+    file: ../../assets/logo.png
+  actions:
+    - text: Bắt đầu
+      link: /bat-dau/cai-dat/
+      icon: right-arrow
+    - text: Tạo proxy đầu tiên
+      link: /bat-dau/bat-dau-nhanh/
+      icon: rocket
+      variant: minimal
+---
+
+import { Aside, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import TutorialVideo from '../../components/TutorialVideo.astro';
+
+<TutorialVideo id="intro" />
+
+## Tool làm được gì
+
+<CardGrid>
+	<Card title="Proxy IP tĩnh" icon="padlock">
+		Mỗi proxy ghim một máy chủ VPN, ra một IP riêng và giữ IP đó lâu dài. Tắt máy mở lại vẫn đúng cổng, đúng IP.
+	</Card>
+	<Card title="Nhiều nhà VPN cùng lúc" icon="puzzle">
+		Dùng tài khoản NordVPN, Surfshark, ExpressVPN, HMA VPN bạn đã mua, hoặc nguồn miễn phí Urban VPN. Cùng một nước, mỗi nhà VPN cho một dải IP khác nhau.
+	</Card>
+	<Card title="Máy tính không đi qua VPN" icon="laptop">
+		Chỉ phần mềm nào dùng proxy mới đi qua VPN. Máy bạn vẫn lướt web, họp, chơi game bằng mạng thật.
+	</Card>
+	<Card title="Proxy IP xoay" icon="random">
+		Đi qua app ExpressVPN, mỗi kết nối một IP, hoặc tự nối lại theo phút để đổi IP.
+	</Card>
+	<Card title="Cổng chung" icon="random">
+		Một cổng proxy gom nhiều IP tĩnh. Phần mềm chỉ nhập một proxy mà vẫn ra nhiều IP.
+	</Card>
+	<Card title="Dùng cho cả mạng LAN" icon="external">
+		Bật Mở mạng LAN để máy khác cùng mạng dùng proxy qua IP của máy này, có user và mật khẩu riêng từng proxy.
+	</Card>
+</CardGrid>
+
+## IP tĩnh hay IP xoay?
+
+| | **IP tĩnh** | **IP xoay** |
+| --- | --- | --- |
+| IP ra | Mỗi proxy một IP, giữ lâu dài | Đổi theo từng kết nối, hoặc theo phút |
+| Nhà VPN | NordVPN, Surfshark, ExpressVPN, HMA VPN, Urban VPN | Chỉ ExpressVPN (qua app) |
+| Cần cài app VPN | Không | Có, app ExpressVPN đã đăng nhập |
+| Máy tính đi qua VPN | Không | Có, trừ trình duyệt nếu bạn chọn |
+| Hợp với | Giữ tài khoản ổn định, mỗi tài khoản một IP | Cần nhiều IP khác nhau, không cần giữ |
+
+Phần lớn khách dùng **IP tĩnh**. Bắt đầu ở [Tổng quan IP tĩnh](/ip-tinh/tong-quan/).
+
+## Bắt đầu từ đâu?
+
+<CardGrid>
+	<LinkCard title="Cài đặt tool" description="Cài Manager VPN và mở lần đầu." href="/bat-dau/cai-dat/" />
+	<LinkCard title="Tạo proxy đầu tiên" description="Từ lúc đăng nhập tới lúc dán proxy vào trình duyệt." href="/bat-dau/bat-dau-nhanh/" />
+	<LinkCard title="Gặp lỗi?" description="Các lỗi thường gặp và cách xử lý." href="/ho-tro/loi-thuong-gap/" />
+	<LinkCard title="Liên hệ hỗ trợ" description="Nhóm Zalo hỗ trợ của Manager VPN." href="/ho-tro/lien-he/" />
+</CardGrid>
+
+<Aside type="caution" title="Dùng đúng tài khoản VPN của bạn">
+Manager VPN chỉ chạy bằng tài khoản VPN bạn đã mua hợp lệ. Bạn chịu trách nhiệm tuân theo điều khoản của nhà VPN và luật nơi bạn dùng. Mỗi proxy tạo ra có thể tính là một thiết bị trong giới hạn gói VPN của bạn.
+</Aside>

@@ -1,0 +1,56 @@
+---
+title: Nhật ký và đo tốc độ
+description: Xem tool đã làm gì với từng proxy, lỗi nằm ở đâu, đo độ trễ và tốc độ tải qua proxy, chép nhật ký gửi người hỗ trợ.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Nhật ký ghi lại mọi việc tool làm: nối VPN, kiểm tra, đổi IP, tự nối lại, và các lỗi. Khi proxy không chạy, đây là chỗ đầu tiên nên xem.
+
+<TutorialVideo id="quan-ly-nhat-ky" />
+
+## Mở nhật ký
+
+| Muốn xem | Cách mở |
+| --- | --- |
+| Mọi sự kiện của tool | Bấm <kbd>Nhật ký</kbd> trên hàng lọc. Hộp thoại **Nhật ký hoạt động** mở ra. |
+| Một proxy cụ thể | Chuột phải dòng proxy → **Nhật ký & đo tốc độ…**. Hộp thoại **Nhật ký & tốc độ · cổng …** mở ra. |
+
+## Kiểm tra kết nối và đo tốc độ
+
+Trong hộp thoại của một proxy:
+
+<Steps>
+
+1. Bấm <kbd>Kiểm tra</kbd> ở phần **Kiểm tra kết nối**. Tool hiện **IP ra**, **Nước**, **Thành phố**, **Nhà mạng**, **Độ trễ**.
+
+2. Bấm <kbd>Đo tốc độ</kbd>. Chờ 10 đến 30 giây. Tool hiện **Độ trễ**, **Tải xuống**, **Tải lên** đi qua proxy.
+
+</Steps>
+
+Proxy đang tắt hoặc đang nối thì tool báo *Proxy chưa sẵn sàng để kiểm*.
+
+## Đọc nhật ký
+
+Phần nhật ký có hai tab:
+
+| Tab | Nội dung |
+| --- | --- |
+| **Nhật ký tool** | Sự kiện tool ghi, dễ đọc. Ví dụ *Máy chủ VPN đang dùng: …*, *Đổi IP: …*, các cảnh báo. |
+| **Log OpenVPN** | Log gốc của đường OpenVPN, chỉ có với proxy OpenVPN. Dành cho người hỗ trợ đọc. |
+
+Nút ở góc phần nhật ký: <kbd>Làm mới</kbd>, <kbd>Copy nhật ký</kbd>, <kbd>Xóa</kbd>.
+
+<Aside type="tip" title="Gửi nhật ký cho người hỗ trợ">
+Gặp lỗi, bấm <kbd>Copy nhật ký</kbd> rồi dán vào nhóm Zalo hỗ trợ, kèm ảnh chụp dòng proxy bị lỗi. Nhật ký không chứa mật khẩu VPN, nhưng nên xem lại trước khi gửi.
+</Aside>
+
+## Dòng nhật ký hay gặp
+
+| Dòng nhật ký | Nghĩa |
+| --- | --- |
+| *Máy chủ VPN đang dùng: …* | Đường đã nối, ghi IP máy chủ đang ghim. |
+| *Đổi IP: …* | Tool đã đổi máy chủ cho proxy. |
+| *Đổi IP không được…* | Nước hoặc vị trí đó hết máy chủ khác. Chọn vị trí khác. |
+| *Urban VPN: … Too many requests* | Urban đang giới hạn máy này. Tool tự nghỉ 10 phút. Xem [Urban VPN](/ip-tinh/urban-vpn/). |

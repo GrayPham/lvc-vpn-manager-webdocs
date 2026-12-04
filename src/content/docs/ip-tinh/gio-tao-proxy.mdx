@@ -1,0 +1,66 @@
+---
+title: Giỏ tạo proxy và tài khoản
+description: Giỏ bên phải hộp thoại Tạo proxy IP tĩnh, chọn HTTP hay SOCKS5, đặt user và mật khẩu, đưa proxy mới vào nhóm.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Giỏ là cột bên phải hộp thoại **Tạo proxy IP tĩnh**. Mọi vị trí bạn chọn ở mọi tab đều gom về đây. Bạn bấm <kbd>Tạo N proxy</kbd> **một lần** để tạo tất cả.
+
+<TutorialVideo id="ip-tinh-gio" />
+
+## Các phần của giỏ
+
+| Phần | Làm gì |
+| --- | --- |
+| **Sẽ tạo N proxy** | Tổng số proxy sẽ tạo. Mỗi proxy một đường, một IP. |
+| Khung từng nhà VPN | Liệt kê vị trí đã chọn. Số `×N` là số proxy của vị trí đó. Bấm **x** trên một mục để bỏ mục đó. |
+| <kbd>Xóa giỏ</kbd> | Bỏ mọi lựa chọn ở mọi tab. |
+| **Proxy mỗi nước** | Chỉ hiện với Urban VPN. Số proxy cho mỗi nước đã chọn. |
+| **Loại proxy** | **HTTP** hoặc **SOCKS5**. Phần lớn trình duyệt và tool nhận cả hai; không chắc thì để HTTP. |
+| **User và mật khẩu** | Bật thì mỗi proxy có user và mật khẩu riêng. Tắt thì proxy không cần đăng nhập nhưng **chỉ dùng được trên máy này**. |
+| **Đưa vào nhóm** | Cho proxy mới vào một nhóm có sẵn, hoặc chọn **+ Nhóm mới…** rồi gõ tên. Xem [Nhóm proxy](/quan-ly/nhom/). |
+| <kbd>Tạo N proxy</kbd> | Tạo tất cả, đóng hộp thoại, proxy mới hiện ngay trong danh sách. |
+
+<Aside type="note">
+Nhà VPN chưa thiết lập vẫn hiện trong giỏ với chữ **bỏ qua** và lý do. Bấm Tạo thì tool tạo phần còn lại, bỏ qua nhà đó. Thông báo sau khi tạo ghi rõ mỗi nhà VPN tạo được bao nhiêu proxy.
+</Aside>
+
+## Đặt user và mật khẩu theo ý bạn
+
+Khi bật **User và mật khẩu**, giỏ hiện hai lựa chọn:
+
+- **Ngẫu nhiên**: mỗi proxy một user dạng `lvcabc123` và mật khẩu ngẫu nhiên. Đây là mặc định.
+- **Tự đặt**: gõ user và mật khẩu của bạn.
+
+Khi tự đặt, gõ `{n}` để mỗi proxy được đánh số. Ví dụ user `shop{n}` cho ra `shop1`, `shop2`, `shop3`… Không có `{n}` thì mọi proxy dùng chung một tài khoản. Để trống một ô thì ô đó vẫn ngẫu nhiên.
+
+| Ô | Quy tắc |
+| --- | --- |
+| User | 3 đến 64 ký tự: chữ không dấu, số và `. _ -` |
+| Mật khẩu | 4 đến 64 ký tự: chữ không dấu, số và `. _ -` |
+
+## Tài khoản tự đặt cho mọi lần tạo
+
+Không muốn đặt lại mỗi lần, dùng nút <kbd>Tài khoản tự đặt</kbd> ở thanh công cụ màn hình **IP tĩnh**:
+
+<Steps>
+
+1. Bấm <kbd>Tài khoản tự đặt</kbd>. Hộp thoại **Tài khoản cho proxy tạo mới** mở ra.
+
+2. Chọn **Tự đặt**, gõ user và mật khẩu (có thể dùng `{n}`).
+
+3. Bấm <kbd>Xong</kbd>. Nút trên thanh công cụ đổi thành **Tài khoản: …**.
+
+</Steps>
+
+Mọi proxy tạo hàng loạt sau đó dùng tài khoản này. Muốn quay lại ngẫu nhiên, mở lại hộp thoại và bấm <kbd>Dùng ngẫu nhiên</kbd>.
+
+## Giỏ báo lỗi
+
+| Thông báo | Cách xử lý |
+| --- | --- |
+| *Tool chứa tối đa 200 proxy, hiện còn chỗ cho N* | Bỏ bớt mục trong giỏ, hoặc xóa proxy cũ không dùng. |
+| *Tài khoản NordVPN chỉ bật được tối đa 10 proxy cùng lúc…* | Tool vẫn tạo đủ, proxy dư lưu ở trạng thái **Đã tắt**. |
+| *Urban VPN: … chỉ có N máy chủ* | Giảm **Proxy mỗi nước**, nếu không muốn trùng IP. |

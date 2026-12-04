@@ -1,0 +1,59 @@
+---
+title: Đăng nhập bản quyền
+description: Đăng nhập tài khoản LVC Media và kích hoạt License Key của Manager VPN cho máy tính này.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Lần đầu mở tool, bạn làm hai bước: **Đăng nhập** tài khoản LVC Media, rồi **Kích hoạt** License Key. Chưa kích hoạt thì tool không mở proxy nào.
+
+<TutorialVideo id="bat-dau-dang-nhap" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở bước **1 Đăng nhập**, điền ô **Tài khoản** và **Mật khẩu** của tài khoản LVC Media.
+
+2. Muốn lần sau tool tự vào, tick **Ghi nhớ đăng nhập, tự kích hoạt khi mở máy**.
+
+3. Bấm <kbd>Đăng nhập</kbd>. Đúng tài khoản thì tool chuyển sang bước **2 Kích hoạt**, có dòng xanh **Đã đăng nhập:** kèm tên tài khoản.
+
+4. Dán License Key vào ô **License Key**. Key có dạng `LVC-XXXX-XXXX-XXXX-XXXX`.
+
+5. Bấm <kbd>Kích hoạt</kbd>. Xong thì cửa sổ chính của tool hiện ra.
+
+</Steps>
+
+<Aside type="tip" title="Lấy License Key ở đâu">
+Đăng nhập trang **tool.lvcmedia.vn** bằng cùng tài khoản LVC Media, key nằm trong tài khoản. Chưa có tài khoản hoặc key thì đăng ký ở cùng trang. Mỗi key dùng được cho số máy theo gói bạn mua.
+</Aside>
+
+## Lần mở sau
+
+Nếu đã tick **Ghi nhớ đăng nhập**, mỗi lần mở tool sẽ hiện **Đang xác minh bản quyền** rồi tự vào, bạn không phải gõ lại. Muốn đăng nhập tài khoản khác, bấm <kbd>Đăng nhập tay</kbd> trên màn hình đó.
+
+Tool tự kiểm tra lại bản quyền **mỗi 6 giờ**. Hạn dùng của key xem ở [Cài đặt](/cong-cu/cai-dat/), mục **Tài khoản & bản quyền**.
+
+## Đăng xuất
+
+Có hai chỗ để đăng xuất:
+
+- Cuối thanh bên trái, bấm biểu tượng cửa ra cạnh tên tài khoản. Bấm **lần nữa** để xác nhận.
+- Mở **Cài đặt** → **Tài khoản & bản quyền** → <kbd>Đăng xuất</kbd>, rồi bấm lần nữa.
+
+<Aside type="caution">
+Đăng xuất làm **mọi proxy dừng** và tool quay về màn hình đăng nhập. Phần mềm đang dùng proxy sẽ mất kết nối cho tới khi bạn đăng nhập và kích hoạt lại. Danh sách proxy vẫn được giữ.
+</Aside>
+
+## Khi không đăng nhập được
+
+| Báo lỗi | Cách xử lý |
+| --- | --- |
+| Sai tài khoản hoặc mật khẩu | Kiểm tra lại, hoặc đăng nhập thử ở tool.lvcmedia.vn. |
+| Key hết hạn | Gia hạn gói ở tool.lvcmedia.vn rồi kích hoạt lại. |
+| Key đã dùng hết số máy | Gỡ máy cũ khỏi key trong tài khoản, hoặc mua thêm máy. |
+| Không có mạng | Kiểm tra Internet. Tool cần mạng để xác minh bản quyền. |
+
+{/* CẦN XÁC NHẬN: chữ báo lỗi chính xác từ máy chủ bản quyền cho các trường hợp trên. */}

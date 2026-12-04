@@ -1,0 +1,105 @@
+---
+title: Kiểm, đổi IP, sửa, xóa
+description: Các thao tác trên một proxy hoặc nhiều proxy cùng lúc - kiểm IP, đổi IP giữ nguyên cổng, đo giữ IP, sửa hàng loạt, đổi cổng, xóa.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mỗi dòng proxy có các nút ở cột **THAO TÁC**. Muốn làm cho nhiều proxy cùng lúc, chọn nhiều dòng rồi dùng thanh thao tác hoặc menu chuột phải.
+
+<TutorialVideo id="quan-ly-thao-tac" />
+
+## Nút trên từng dòng
+
+| Nút | Làm gì |
+| --- | --- |
+| Công tắc | Bật hoặc tắt proxy. Proxy tắt giải phóng cổng và kết nối VPN. |
+| <kbd>Copy</kbd> | Chép proxy dạng `host:port:user:pass`. Xem [Copy và dùng proxy](/quan-ly/dung-proxy/). |
+| <kbd>Kiểm</kbd> | Kiểm IP ra, nước và độ trễ của proxy này. |
+| <kbd>Đổi IP</kbd> | Chuyển sang IP khác, **giữ nguyên cổng, user và mật khẩu**. |
+| <kbd>Xóa</kbd> | Xóa proxy. Tool hỏi lại trước khi xóa. |
+| <kbd>Sửa</kbd> | Sửa cổng, user, mật khẩu, kiểu proxy, ghi chú, nhóm. |
+| **⋮** | Mở thêm thao tác, giống menu chuột phải. |
+
+## Chọn nhiều proxy
+
+- Tick ô vuông đầu dòng. Tick ô ở dòng tiêu đề để **Chọn tất cả** proxy đang hiện.
+- Giữ chuột và **kéo** dọc các dòng để chọn nhiều.
+- Giữ <kbd>Shift</kbd> hoặc <kbd>Ctrl</kbd> để chọn thêm.
+- **Chuột phải** để mở menu thao tác cho các dòng đã chọn.
+
+Khi đã chọn, thanh thao tác hiện **N đã chọn** với: <kbd>Kiểm</kbd>, <kbd>Đo giữ IP</kbd>, <kbd>Copy</kbd>, <kbd>Đổi IP</kbd>, <kbd>Sửa hàng loạt</kbd>, ô **Chuyển nhóm…**, <kbd>Bỏ chọn</kbd>, <kbd>Xóa</kbd>.
+
+## Đổi IP
+
+Bấm <kbd>Đổi IP</kbd> trên một dòng hoặc cho nhiều dòng đã chọn:
+
+| Nhà VPN | Tool làm gì |
+| --- | --- |
+| NordVPN, Surfshark WireGuard | Chuyển sang máy chủ khác **cùng nước**. |
+| ExpressVPN, Surfshark OpenVPN, HMA | Nối lại và chọn máy chủ có IP khác IP đang dùng. |
+| Urban VPN | Chuyển sang máy chủ Urban khác cùng nước. |
+
+Cổng, user và mật khẩu **giữ nguyên**, phần mềm đang dùng proxy không phải sửa gì. Nếu nước hoặc vị trí đó hết máy chủ khác, tool báo không đổi được.
+
+## Đo giữ IP
+
+**Đo giữ IP** mở **5 kết nối mới** qua mỗi proxy đã chọn và đếm có bao nhiêu IP ra khác nhau:
+
+- Nhãn **Giữ IP** ở cột IP RA: 5 kết nối đều ra cùng 1 IP. Proxy giữ IP ổn định.
+- Nhãn **Xoay**: các kết nối ra nhiều IP khác nhau.
+
+Dùng khi bạn cần chắc chắn trang web luôn thấy cùng một IP.
+
+## Sửa một proxy
+
+<Steps>
+
+1. Bấm <kbd>Sửa</kbd> trên dòng proxy, hoặc **bấm đúp** vào dòng (không bấm vào nút).
+
+2. Hộp thoại **Sửa proxy cổng …** hiện IP ra, nước, nhà mạng để xem, và các ô để đổi:
+   - **Cổng**: từ 1024 đến 65535.
+   - **Kiểu proxy**: HTTP hoặc SOCKS5.
+   - **Đăng nhập**: **Bắt buộc user và mật khẩu**, hoặc **Không cần user/pass, chỉ dùng trên máy này**.
+   - **User**, **Mật khẩu**: để trống mật khẩu là giữ mật khẩu cũ. Bấm <kbd>Tạo ngẫu nhiên</kbd> để tạo mới.
+   - **Ghi chú**, **Nhóm**, bật hoặc tắt.
+
+3. Bấm <kbd>Lưu</kbd>.
+
+</Steps>
+
+<Aside type="caution">
+Đổi **cổng**, **user** hoặc **mật khẩu** thì phần mềm đang dùng proxy phải sửa theo, nếu không sẽ mất kết nối.
+</Aside>
+
+## Sửa hàng loạt
+
+Chọn nhiều proxy, bấm <kbd>Sửa hàng loạt</kbd>. Trong hộp thoại, **bấm vào trường muốn đổi** rồi nhập giá trị mới. Trường còn ghi **Giữ nguyên** thì không bị đổi. Cuối hộp thoại ghi *N trường sẽ đổi cho M proxy*. Bấm <kbd>Cập nhật M proxy</kbd>.
+
+Ví dụ hay dùng: đổi cả loạt sang SOCKS5, tạo user và mật khẩu mới ngẫu nhiên, ghi chú chung, chuyển nhóm.
+
+## Đổi cổng nhanh
+
+**Bấm đúp** vào ô **HOST:PORT**, hoặc chuột phải → **Đổi cổng…**. Gõ cổng mới từ 1024 đến 65535, bấm <kbd>Đổi cổng</kbd>. User và mật khẩu giữ nguyên.
+
+## Menu chuột phải
+
+| Mục | Làm gì |
+| --- | --- |
+| **Copy IP ra** | Chép IP ra của các proxy đã chọn. |
+| **Kiểm IP** | Kiểm như nút Kiểm. |
+| **Sửa…** / **Sửa hàng loạt…** | Mở hộp thoại sửa. |
+| **Tắt proxy** / **Bật proxy** | Bật tắt nhiều proxy cùng lúc. |
+| **Tắt user/pass** / **Bật user/pass** | Bật tắt đăng nhập. |
+| **Đổi sang HTTP** / **Đổi sang SOCKS5** | Đổi kiểu proxy. |
+| **Đổi cổng…** | Đổi cổng một proxy. |
+| **Sửa cổng chung…** | Chỉ với dòng Cổng chung. Xem [Cổng chung](/quan-ly/cong-chung/). |
+| **Nhật ký & đo tốc độ…** | Xem nhật ký và đo tốc độ proxy. Xem [Nhật ký](/quan-ly/nhat-ky/). |
+| **Đổi IP**, **Đo giữ IP (5 kết nối)** | Như các nút cùng tên. |
+| **Chuyển vào nhóm**, **Nhóm mới…**, **Bỏ khỏi nhóm** | Xem [Nhóm proxy](/quan-ly/nhom/). |
+| **Chọn tất cả**, **Bỏ chọn**, **Xóa** | Chọn và xóa. |
+
+## Xóa proxy
+
+Bấm <kbd>Xóa</kbd> trên dòng, hoặc chọn nhiều rồi bấm <kbd>Xóa</kbd> ở thanh thao tác. Tool hỏi **Xóa N proxy đã chọn?** và nhắc phần mềm đang dùng các proxy này sẽ mất kết nối. Bấm <kbd>Xóa</kbd> để xác nhận, <kbd>Giữ lại</kbd> để thôi.

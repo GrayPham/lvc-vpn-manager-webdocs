@@ -1,0 +1,160 @@
+---
+title: API cục bộ
+description: Gọi Manager VPN từ tool, bot hoặc script trên cùng máy - lấy danh sách proxy, đổi IP, nối lại VPN, tạo proxy Urban VPN.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Manager VPN mở một **API HTTP trên chính máy** để tool, bot hay script của bạn lấy proxy và đổi IP mà không cần bấm tay.
+
+<TutorialVideo id="cong-cu-api" />
+
+## Địa chỉ và khóa
+
+<Steps>
+
+1. Mở **Cài đặt** → mục **API cục bộ**.
+
+2. Xem **Địa chỉ API**, ví dụ `http://127.0.0.1:28080`. Tool dùng cổng trống đầu tiên từ 28080 đến 28099.
+
+3. Bấm <kbd>Hiện khóa</kbd> rồi <kbd>Copy</kbd> để lấy **Khóa API**.
+
+</Steps>
+
+Mở địa chỉ API bằng trình duyệt sẽ ra **trang hướng dẫn** (không cần khóa). Mọi đường dẫn khác **bắt buộc có khóa**, gửi theo một trong ba cách:
+
+| Cách | Ví dụ |
+| --- | --- |
+| Header `Authorization` (nên dùng) | `Authorization: Bearer KHOA_CUA_BAN` |
+| Header `X-API-Key` | `X-API-Key: KHOA_CUA_BAN` |
+| Tham số trên đường dẫn | `?key=KHOA_CUA_BAN` |
+
+<Aside type="caution" title="Chỉ gọi từ chính máy này">
+API chỉ nhận yêu cầu tới `127.0.0.1` hoặc `localhost`, và **không cho trang web trong trình duyệt gọi vào**. Gọi bằng cURL, Python, Node, bot Telegram… chạy trên cùng máy.
+</Aside>
+
+## Ví dụ
+
+<Tabs>
+<TabItem label="cURL">
+
+```bash
+curl -H "Authorization: Bearer KHOA_CUA_BAN" "http://127.0.0.1:28080/api/proxies?enabled=true&format=text"
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+import requests
+
+API = "http://127.0.0.1:28080"
+H = {"Authorization": "Bearer KHOA_CUA_BAN"}
+
+proxies = requests.get(f"{API}/api/proxies", params={"enabled": "true"}, headers=H).json()
+for p in proxies["data"]:
+    print(p["port"], p["line"])
+
+# Đổi IP proxy cổng 30001, giữ nguyên cổng, user, mật khẩu
+print(requests.get(f"{API}/api/change_ip", params={"port": 30001}, headers=H).json())
+```
+
+</TabItem>
+<TabItem label="Node.js">
+
+```js
+const API = "http://127.0.0.1:28080";
+const H = { Authorization: "Bearer KHOA_CUA_BAN" };
+
+const res = await fetch(`${API}/api/proxy?port=30001&format=url`, { headers: H });
+console.log(await res.text()); // http://user:pass@127.0.0.1:30001
+```
+
+</TabItem>
+</Tabs>
+
+## Danh sách đường dẫn
+
+Mọi đường dẫn dùng **GET**. Kết quả là JSON có `success`; lỗi thì có `error`.
+
+### `/api/status`
+
+Trạng thái tool: `state` (trạng thái VPN tab IP xoay), `provider`, `publicIp`, `lanIp`, `networkLock`, `totalProxies`, `enabledProxies`, `busyPorts`, `error`.
+
+### `/api/proxies`
+
+Danh sách proxy. Mỗi proxy có `id`, `port`, `kind`, `enabled`, `auth`, `user`, `pass`, `line` (`host:port:user:pass`), `url`, `source`, `note`, `group`.
+
+| Tham số | Ví dụ | Nghĩa |
+| --- | --- | --- |
+| `kind` | `kind=socks5` | Chỉ lấy HTTP hoặc SOCKS5. |
+| `enabled` | `enabled=true` | Chỉ lấy proxy đang bật (hoặc `false`: đang tắt). |
+| `group` | `group=Khach A` | Chỉ lấy proxy của một [nhóm](/quan-ly/nhom/). |
+| `format` | `format=text` | Trả về chữ, mỗi dòng một proxy `host:port:user:pass`. |
+
+### `/api/proxy`
+
+Một proxy. Chọn bằng **một** trong:
+
+| Tham số | Nghĩa |
+| --- | --- |
+| `port=30001` | Proxy ở cổng này. |
+| `id=12` | Proxy có id này. |
+| `index=0` | Proxy thứ N trong các proxy **đang bật**, đếm từ 0. |
+
+Không có tham số nào thì trả về proxy đang bật đầu tiên. Thêm `format=text` để nhận dòng `host:port:user:pass`, `format=url` để nhận `http://user:pass@host:port`.
+
+### `/api/change_ip` (hoặc `/api/rotate`)
+
+Đổi IP, **giữ nguyên cổng, user và mật khẩu**. Cách đổi theo từng nhà VPN giống nút [Đổi IP](/quan-ly/thao-tac/#đổi-ip).
+
+| Tham số | Nghĩa |
+| --- | --- |
+| `port=30001` | Đổi IP proxy ở cổng này. |
+| `id=12,15,20` | Đổi IP các proxy có id này, ngăn bởi dấu phẩy. |
+| Không có | Đang dùng ExpressVPN ở tab IP xoay: nối lại để lấy IP mới. Không thì đổi IP **mọi proxy IP tĩnh đang bật**. |
+
+Kết quả có `changed` (số proxy đã đổi) và `skipped` (số proxy bỏ qua, thường vì hết máy chủ khác).
+
+<Aside type="caution">
+Gọi `/api/change_ip` không tham số có thể đổi IP **tất cả** proxy IP tĩnh cùng lúc. Muốn đổi một proxy, luôn truyền `port` hoặc `id`.
+</Aside>
+
+### `/api/reconnect`
+
+Nối lại VPN ở tab IP xoay.
+
+### `/api/urban/countries`
+
+Danh sách nước Urban VPN có máy chủ.
+
+### `/api/urban/create`
+
+Tạo proxy [Urban VPN](/ip-tinh/urban-vpn/).
+
+| Tham số | Mặc định | Nghĩa |
+| --- | --- | --- |
+| `country` | `US` | Mã nước, lấy từ `/api/urban/countries`. |
+| `count` | `1` | Số proxy cần tạo. |
+| `kind` | `http` | `http` hoặc `socks5`. |
+| `auth` | `true` | `false` để tạo proxy không cần user/pass, chỉ dùng trên máy này. |
+
+Ví dụ: `/api/urban/create?country=JP&count=3&kind=socks5`. Kết quả có `created` là số proxy đã tạo.
+
+### `/api/ip`
+
+IP gốc nhà mạng của máy.
+
+## Mã lỗi
+
+| Mã | Nghĩa |
+| --- | --- |
+| `401` | Thiếu hoặc sai khóa API. Hoặc tool vừa mở, chờ vài giây. |
+| `403` | Gọi từ địa chỉ không phải `127.0.0.1`/`localhost`, hoặc gọi từ trang web. |
+| `404` | Không tìm thấy proxy. |
+| `400` / `500` | Không làm được, đọc `error` để biết lý do. |
+
+<Aside type="danger" title="Giữ kín khóa API">
+Ai có khóa đổi IP, ngắt VPN và lấy được danh sách proxy kèm user và mật khẩu. Không dán khóa vào code chia sẻ công khai. Lộ khóa thì vào **Cài đặt** → <kbd>Tạo khóa mới</kbd>.
+</Aside>

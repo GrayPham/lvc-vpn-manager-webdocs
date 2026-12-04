@@ -1,0 +1,90 @@
+---
+title: Copy và dùng proxy
+description: Copy proxy dạng host:port:user:pass, dán vào trình duyệt, tool hoặc dòng lệnh, và chọn đúng kiểu HTTP hay SOCKS5.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mỗi proxy trong danh sách là một **cổng** trên máy bạn. Phần mềm nào dùng cổng đó sẽ đi ra mạng bằng IP của proxy.
+
+<TutorialVideo id="quan-ly-dung-proxy" />
+
+## Copy một proxy
+
+Bấm <kbd>Copy</kbd> trên dòng proxy. Tool chép dạng:
+
+```
+127.0.0.1:21001:lvcabc123:Mk8sP2xQ
+```
+
+Tức là `host:port:user:pass`:
+
+| Phần | Ví dụ | Ý nghĩa |
+| --- | --- | --- |
+| host | `127.0.0.1` | Máy này. Khi bật [Mở mạng LAN](/quan-ly/mang-lan/), host là IP LAN của máy, ví dụ `192.168.1.48`. |
+| port | `21001` | Cổng của proxy. |
+| user | `lvcabc123` | User đăng nhập proxy. |
+| pass | `Mk8sP2xQ` | Mật khẩu proxy. |
+
+Proxy tắt user/pass chỉ có `host:port`.
+
+## Copy nhiều proxy
+
+- Bấm <kbd>Copy tất cả</kbd> trên hàng lọc: chép **mọi proxy đang hiện**, mỗi dòng một proxy. Lọc theo nhóm hoặc nước trước để chỉ chép những proxy cần.
+- Hoặc tick nhiều dòng, chuột phải → **Copy IP ra** để chép danh sách IP ra (không kèm cổng).
+
+## Dán vào phần mềm
+
+<Tabs>
+<TabItem label="Trình duyệt quản lý profile">
+
+<Steps>
+
+1. Mở phần cài proxy của profile.
+
+2. Chọn kiểu **HTTP** hoặc **SOCKS5**, đúng với kiểu của proxy trong tool. Rê chuột lên nhãn ở cột **Nền tảng** để xem, ví dụ *Nord · HTTP*.
+
+3. Dán cả dòng `host:port:user:pass` nếu phần mềm nhận kiểu đó. Không thì điền từng ô **Host**, **Port**, **User**, **Password**.
+
+4. Bấm kiểm tra proxy của phần mềm. Thấy IP trùng cột **IP RA** trong tool là đúng.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Tool, bot, script">
+
+Phần lớn tool nhận dạng URL:
+
+```
+http://lvcabc123:Mk8sP2xQ@127.0.0.1:21001
+socks5://lvcabc123:Mk8sP2xQ@127.0.0.1:21001
+```
+
+Thử nhanh bằng dòng lệnh Windows:
+
+```bat
+curl -x http://lvcabc123:Mk8sP2xQ@127.0.0.1:21001 https://api.ipify.org
+```
+
+Kết quả là IP ra của proxy.
+
+</TabItem>
+</Tabs>
+
+<Aside type="caution" title="HTTP hay SOCKS5 phải khớp">
+Proxy tạo kiểu **HTTP** thì phần mềm phải chọn HTTP, kiểu **SOCKS5** thì chọn SOCKS5. Chọn sai, phần mềm báo lỗi kết nối dù proxy vẫn **Sống**. Đổi kiểu ở menu chuột phải: **Đổi sang HTTP** / **Đổi sang SOCKS5**.
+</Aside>
+
+## User và mật khẩu
+
+| Proxy | Dùng được ở đâu |
+| --- | --- |
+| Có user/pass (mặc định) | Máy này, và máy khác cùng mạng khi bật Mở mạng LAN. |
+| Tắt user/pass | **Chỉ máy này** (`127.0.0.1`). |
+
+Bấm biểu tượng ổ khóa ở cột **USER** để bật hoặc tắt user/pass của từng proxy.
+
+<Aside type="tip">
+Proxy giữ nguyên cổng, user và mật khẩu khi bạn bấm Đổi IP, khi tool tự nối lại, hay khi tắt máy mở lại. Bạn không phải dán lại vào phần mềm.
+</Aside>

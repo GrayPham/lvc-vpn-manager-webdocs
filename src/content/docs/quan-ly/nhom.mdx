@@ -1,0 +1,49 @@
+---
+title: Nhóm proxy
+description: Chia proxy thành nhóm theo khách, theo việc hay theo tool, để lọc, copy và tạo cổng chung theo nhóm.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Nhóm giúp bạn chia proxy theo **khách**, theo **việc** hay theo **tool**, ví dụ *Khách A*, *Facebook*, *Tool reg*. Mỗi proxy thuộc tối đa một nhóm.
+
+<TutorialVideo id="quan-ly-nhom" />
+
+## Tạo nhóm và cho proxy vào
+
+<Steps>
+
+1. Tick các proxy muốn gom.
+
+2. Ở thanh thao tác, mở ô **Chuyển nhóm…** → chọn **+ Nhóm mới…**. Hoặc chuột phải → **Nhóm mới…**.
+
+3. Gõ **Tên nhóm**, bấm <kbd>Tạo nhóm</kbd>. Tool báo *Đã tạo nhóm … và chuyển N proxy vào*.
+
+</Steps>
+
+Proxy đã vào nhóm hiện tên nhóm nhỏ bên cạnh nhãn nền tảng.
+
+## Các cách khác
+
+| Việc | Cách làm |
+| --- | --- |
+| Chuyển proxy sang nhóm có sẵn | Tick proxy → ô **Chuyển nhóm…** → chọn tên nhóm. |
+| Bỏ proxy khỏi nhóm | Tick proxy → ô **Chuyển nhóm…** → **Bỏ khỏi nhóm**. |
+| Cho proxy mới vào nhóm ngay lúc tạo | Ở giỏ tạo proxy, chọn nhóm ở ô **Đưa vào nhóm**. Xem [Giỏ tạo proxy](/ip-tinh/gio-tao-proxy/). |
+| Tạo nhóm trống | Ô lọc **Mọi nhóm** → **+ Nhóm mới…**. Proxy tạo mới lúc đang xem nhóm này sẽ vào nhóm luôn. |
+
+## Lọc, đổi tên, xóa nhóm
+
+- Ô **Mọi nhóm** trên hàng lọc: chọn một nhóm để chỉ xem proxy của nhóm đó, hoặc **Chưa có nhóm**.
+- Khi đang xem một nhóm, cạnh ô lọc có nút **Đổi tên nhóm** và **Xóa nhóm**.
+
+<Aside type="note">
+**Xóa nhóm** không xóa proxy. Proxy trong nhóm vẫn còn, chỉ về mục **Chưa có nhóm**.
+</Aside>
+
+## Nhóm dùng để làm gì
+
+- **Copy theo nhóm**: lọc một nhóm rồi bấm <kbd>Copy tất cả</kbd>, chỉ chép proxy của nhóm đó để gửi khách.
+- **Cổng chung theo nhóm**: một cổng chung chỉ gom IP của một nhóm. Xem [Cổng chung](/quan-ly/cong-chung/).
+- **API theo nhóm**: lấy danh sách proxy của một nhóm qua [API cục bộ](/cong-cu/api-cuc-bo/).

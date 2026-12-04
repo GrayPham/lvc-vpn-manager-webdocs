@@ -1,0 +1,63 @@
+---
+title: Create by country
+description: Use the All platforms tab to tick a country once and get a separate set of IPs in that country from each VPN provider you turned on.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+In the same country, each VPN provider has its own servers and IP ranges. The **All platforms** tab lets you tick a country once and get IPs from several VPN providers at the same time. For example, ticking Vietnam with NordVPN, Surfshark and ExpressVPN turned on gives three different sets of Vietnam IPs.
+
+<TutorialVideo id="ip-tinh-theo-nuoc" />
+
+## Step by step
+
+<Steps>
+
+1. Open the **Create static IP proxies** dialog and click the **All platforms** tab (the first tab).
+
+2. In the row of VPN provider buttons, turn on the VPN providers you want IPs from. A button with a tick is on.
+
+3. A VPN provider that is not set up yet has a <kbd>Set up</kbd> button next to it. Click it to go to that provider's tab and sign in, then come back to the **All platforms** tab.
+
+4. Choose **1 city** or **All cities** in the top right. See the table below.
+
+5. If the list is long, type a country name into the **Search countries, e.g. Vietnam, Japan, US** box.
+
+6. Tick the box of each country you want IPs from. The right column of each row shows **Creates N proxies**, the number of proxies that country will create.
+
+7. Check the cart on the right, then click <kbd>Create N proxies</kbd>.
+
+</Steps>
+
+## Reading a country row
+
+Each row has a flag, the country code, the country name and the VPN provider labels:
+
+| Part | Meaning |
+| --- | --- |
+| Number next to a VPN provider name | The number of **servers** (NordVPN) or **locations** (other providers) in that country. |
+| Faded label | That VPN provider has no servers in this country. |
+| Faded row that cannot be ticked | None of the VPN providers you turned on has this country. |
+| **Creates N proxies** | The number of proxies created if you tick this country. |
+
+## 1 city or All cities
+
+| Option | Result |
+| --- | --- |
+| **1 city** | Each VPN provider takes one city in that country. Fewer proxies, faster to create. |
+| **All cities** | Surfshark, ExpressVPN and HMA take every city in that country. More IPs. |
+
+<Aside type="tip" title="Pick many countries quickly">
+Hold <kbd>Shift</kbd> and click a tick box to tick a whole range of countries from your previous click. You can also hold the mouse button and drag down the list.
+</Aside>
+
+## Picking specific IPs
+
+The **All platforms** tab picks by country. To pick exact servers, states or cities, click that VPN provider's tab in the top row of tabs. Selections from both places go into the same cart.
+
+Click <kbd>Clear countries</kbd> to untick every country.
+
+<Aside type="caution">
+A VPN provider that is not set up still appears in the cart, marked **skipped** with the reason, for example *not signed in to NordVPN*. When you click Create, the tool creates proxies for the other VPN providers and skips that one.
+</Aside>

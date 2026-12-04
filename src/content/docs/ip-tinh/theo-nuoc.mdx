@@ -1,0 +1,63 @@
+---
+title: Tạo theo nước
+description: Dùng tab Tất cả nền tảng để tick nước một lần, mỗi nhà VPN đang bật ra một nhóm IP riêng ở nước đó.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Cùng một nước, mỗi nhà VPN có máy chủ và dải IP riêng. Tab **Tất cả nền tảng** cho bạn tick nước một lần, rồi lấy IP ở nhiều nhà VPN cùng lúc. Ví dụ tick Việt Nam với NordVPN, Surfshark, ExpressVPN đang bật là ra ba nhóm IP Việt Nam khác nhau.
+
+<TutorialVideo id="ip-tinh-theo-nuoc" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Mở hộp thoại **Tạo proxy IP tĩnh**, bấm tab **Tất cả nền tảng** (tab đầu tiên).
+
+2. Ở hàng nút nhà VPN, bật những nhà VPN muốn lấy IP. Nút có dấu tick là đang bật.
+
+3. Nhà VPN nào chưa thiết lập sẽ có nút <kbd>Cài</kbd> bên cạnh. Bấm để sang tab của nhà VPN đó đăng nhập, xong quay lại tab **Tất cả nền tảng**.
+
+4. Chọn **1 thành phố** hoặc **Mọi thành phố** ở góc phải. Xem bảng bên dưới.
+
+5. Gõ tên nước vào ô **Tìm nước, ví dụ: Việt Nam, Japan, US** nếu danh sách dài.
+
+6. Tick ô vuông của từng nước muốn lấy IP. Cột bên phải mỗi dòng ghi **Tạo N proxy** là số proxy nước đó sẽ tạo.
+
+7. Kiểm tra giỏ bên phải, rồi bấm <kbd>Tạo N proxy</kbd>.
+
+</Steps>
+
+## Đọc một dòng nước
+
+Mỗi dòng có cờ, mã nước, tên nước và các nhãn nhà VPN:
+
+| Phần | Ý nghĩa |
+| --- | --- |
+| Số cạnh tên nhà VPN | Số **máy chủ** (NordVPN) hoặc số **vị trí** (nhà khác) đang có ở nước đó. |
+| Nhãn mờ | Nhà VPN đó không có máy chủ ở nước này. |
+| Dòng mờ, không tick được | Không nhà VPN nào đang bật có nước này. |
+| **Tạo N proxy** | Số proxy sẽ tạo nếu bạn tick nước này. |
+
+## 1 thành phố hay Mọi thành phố
+
+| Lựa chọn | Kết quả |
+| --- | --- |
+| **1 thành phố** | Mỗi nhà VPN lấy một thành phố của nước đó. Ít proxy, tạo nhanh. |
+| **Mọi thành phố** | Surfshark, ExpressVPN, HMA lấy hết thành phố của nước đó. Nhiều IP hơn. |
+
+<Aside type="tip" title="Chọn nhanh nhiều nước">
+Giữ <kbd>Shift</kbd> rồi bấm ô tick để tick cả một đoạn nước từ lần bấm trước. Bạn cũng có thể giữ chuột và kéo dọc danh sách.
+</Aside>
+
+## Muốn chọn từng IP cụ thể
+
+Tab **Tất cả nền tảng** chọn theo nước. Muốn chọn đúng máy chủ, bang hay thành phố, bấm vào tab của nhà VPN đó ở hàng tab trên cùng. Lựa chọn ở cả hai nơi đều gom vào cùng một giỏ.
+
+Bấm <kbd>Bỏ chọn nước</kbd> để bỏ tick mọi nước.
+
+<Aside type="caution">
+Nhà VPN nào chưa thiết lập vẫn hiện trong giỏ nhưng ghi **bỏ qua** kèm lý do, ví dụ *chưa đăng nhập NordVPN*. Khi bấm Tạo, tool tạo proxy cho các nhà VPN còn lại và bỏ qua nhà đó.
+</Aside>

@@ -1,0 +1,67 @@
+---
+title: Shared port
+description: One proxy port that pools many static IPs. Your software enters one proxy and still gets many IPs, changing with each connection or keeping each IP for a few minutes.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+A **Shared port** is a single proxy that sits in front of many static IP proxies. Your software only needs to enter **one** proxy, and each new connection goes through a different IP in the group. It suits tools that accept only one proxy when you want to rotate IPs.
+
+<TutorialVideo id="quan-ly-cong-chung" />
+
+## Create a shared port
+
+<Steps>
+
+1. First create a few static IP proxies and let them turn **Live**. It is best to put them in a [group](/en/quan-ly/nhom/).
+
+2. On the **Static IP** screen, click <kbd>Shared port</kbd> in the top right.
+
+3. In the **Take IPs from** box, choose **All static IP proxies (OpenVPN and Nord)** or a **Group …**. The line below shows how many routes there are and how many are live.
+
+4. In the **IP rotation** box, choose how to rotate. See the table below.
+
+5. Choose the proxy type and user/pass for the shared port.
+
+6. Click <kbd>Create shared port</kbd>. A new **Shared port** row appears in the list, under the **Shared port** tab.
+
+7. Click <kbd>Copy</kbd> on that row and paste it into your software like a normal proxy.
+
+</Steps>
+
+## IP rotation options
+
+| Option | How it works |
+| --- | --- |
+| **New IP per connection (rotating)** | Each new connection goes through the next IP in the group. Broken routes are skipped. |
+| **Keep one IP for N min, then switch** | All connections within N minutes (1 to 120) go through the same IP; when the time is up, it moves to the next IP. If the route in use breaks, it switches to another route by itself. |
+
+<Aside type="caution" title="The IP changes per connection, not per page">
+Browsers usually **reuse old connections** to load pages faster. So with rotation, reloading a page may still show the old IP. The IP only changes when the software opens a **new connection**. If you need a different IP for every page for sure, let the software close old connections, or use a separate static IP proxy for each profile.
+</Aside>
+
+## Which proxies a shared port can pool
+
+| Can pool | Cannot pool |
+| --- | --- |
+| OpenVPN proxies: ExpressVPN, HMA VPN, Surfshark OpenVPN | Surfshark WireGuard |
+| NordVPN proxies, **at most 10** (Nord's limit) | Urban VPN |
+
+Only proxies that are **on** are pooled. If a shared port cannot be created, the dialog states the reason, for example no proxy of this type is on yet.
+
+## Shared port statuses
+
+| Status | Meaning |
+| --- | --- |
+| **Live N/M** | N of M routes are live. Hover to see the IP rotation mode. |
+| **Connecting** | No route is live yet; waiting. |
+| **No routes** | The group has no static IP proxy turned on. |
+
+## Edit a shared port
+
+Right-click the shared port row → **Edit shared port…**. Change the group it takes IPs from or the IP rotation mode, then click <kbd>Save</kbd>. The port, user and password stay the same.
+
+<Aside type="tip">
+When you add proxies to the group, or turn on more proxies, the shared port pools them automatically. You do not need to create it again.
+</Aside>

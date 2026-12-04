@@ -1,0 +1,57 @@
+---
+title: Tổng quan IP tĩnh
+description: IP tĩnh là gì, các nhà VPN hỗ trợ, cách hộp thoại Tạo proxy IP tĩnh hoạt động và giới hạn cần biết.
+---
+
+import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mỗi proxy **IP tĩnh** ghim một máy chủ VPN riêng. Proxy đó luôn ra cùng một IP, kể cả khi bạn tắt máy mở lại. Máy tính của bạn **không đi qua VPN**: chỉ phần mềm dùng proxy mới đi qua.
+
+<TutorialVideo id="ip-tinh-tong-quan" />
+
+## Nhà VPN hỗ trợ
+
+| Nhà VPN | Cần gì | Ghi chú |
+| --- | --- | --- |
+| **NordVPN** | Access token hoặc service credentials | Mỗi máy chủ một IP. Tối đa 10 proxy bật cùng lúc. |
+| **Surfshark** | User và mật khẩu OpenVPN, hoặc file WireGuard `.conf` | OpenVPN cho nhiều IP mỗi vị trí. |
+| **ExpressVPN** | User và mật khẩu OpenVPN | Mỗi vị trí chỉ có 2 đến 4 máy chủ, tức 2 đến 4 IP. |
+| **HMA VPN** | License Key (Activation Code) | Tool tự quét IP máy chủ theo nước. |
+| **Urban VPN** | Không cần tài khoản | Nguồn miễn phí, có thể chậm hoặc bị giới hạn. |
+
+Không cần cài app của các nhà VPN trên. Tool tự nối VPN cho từng proxy ngay trên Windows.
+
+## Hộp thoại Tạo proxy IP tĩnh
+
+Ở màn hình **IP tĩnh**, bấm <kbd>Tạo proxy IP tĩnh</kbd> ở góc phải. Hộp thoại có ba phần:
+
+| Phần | Làm gì |
+| --- | --- |
+| Hàng tab trên cùng | **Tất cả nền tảng** để chọn theo nước, hoặc tab từng nhà VPN để chọn vị trí cụ thể. Tab có chấm cảnh báo nhỏ là nhà VPN chưa thiết lập. Số trên tab là số mục đã chọn. |
+| Vùng chọn bên trái | Đăng nhập nhà VPN, tìm nước, tick vị trí hoặc máy chủ. |
+| **Giỏ** bên phải | Gom mọi lựa chọn ở mọi tab. Hiện **Sẽ tạo N proxy**, loại proxy, user và mật khẩu, nhóm. Bấm <kbd>Tạo N proxy</kbd> để tạo một lần. |
+
+Bấm <kbd>Hướng dẫn</kbd> ở đầu hộp thoại để xem mẹo của tab đang mở.
+
+<Aside type="tip">
+Lựa chọn ở mỗi tab được giữ khi bạn đổi tab. Bạn có thể chọn vài nước ở NordVPN, vài vị trí ở ExpressVPN, rồi bấm Tạo một lần cho tất cả.
+</Aside>
+
+## Giới hạn cần biết
+
+| Giới hạn | Chi tiết |
+| --- | --- |
+| **Tối đa 200 proxy** | Tổng mọi proxy trong tool. Giỏ báo khi vượt. |
+| **NordVPN: 10 proxy cùng lúc** | Proxy Nord thứ 11 trở đi được lưu ở trạng thái **Đã tắt**. |
+| **Thiết bị của gói VPN** | Mỗi proxy OpenVPN có thể tính là một thiết bị trong gói của bạn. Tạo quá số thiết bị thì nhà VPN từ chối bớt. |
+| **Số IP mỗi vị trí** | ExpressVPN mỗi vị trí chỉ 2 đến 4 IP. Tool không tạo trùng IP; muốn thêm IP thì chọn thêm vị trí. |
+
+## Chọn bài tiếp theo
+
+<CardGrid>
+	<LinkCard title="Tạo theo nước" description="Tick nước, mỗi nhà VPN ra IP riêng ở nước đó." href="/ip-tinh/theo-nuoc/" />
+	<LinkCard title="Giỏ tạo proxy và tài khoản" description="Loại proxy, user/pass, đưa vào nhóm." href="/ip-tinh/gio-tao-proxy/" />
+	<LinkCard title="NordVPN" description="Đăng nhập bằng access token, chọn máy chủ theo bang." href="/ip-tinh/nordvpn/" />
+	<LinkCard title="Danh sách và trạng thái" description="Đọc bảng proxy sau khi tạo." href="/quan-ly/danh-sach/" />
+</CardGrid>

@@ -1,0 +1,57 @@
+---
+title: Static IP overview
+description: What a static IP is, the supported VPN providers, how the Create static IP proxies dialog works, and the limits to know.
+---
+
+import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Each **static IP** proxy is pinned to its own VPN server. That proxy always has the same IP, even after you restart your computer. Your computer **does not go through the VPN**: only software that uses the proxy does.
+
+<TutorialVideo id="ip-tinh-tong-quan" />
+
+## Supported VPN providers
+
+| VPN provider | What you need | Notes |
+| --- | --- | --- |
+| **NordVPN** | Access token or service credentials | One IP per server. At most 10 proxies on at once. |
+| **Surfshark** | OpenVPN user and password, or a WireGuard `.conf` file | OpenVPN gives many IPs per location. |
+| **ExpressVPN** | OpenVPN user and password | Each location has only 2 to 4 servers, so 2 to 4 IPs. |
+| **HMA VPN** | License Key (Activation Code) | The tool scans server IPs by country. |
+| **Urban VPN** | No account needed | Free source; may be slow or rate-limited. |
+
+You do not need to install the apps of these VPN providers. The tool connects the VPN for each proxy directly on Windows.
+
+## The Create static IP proxies dialog
+
+On the **Static IP** screen, click <kbd>Create static IP proxies</kbd> in the top right. The dialog has three parts:
+
+| Part | What it does |
+| --- | --- |
+| Top row of tabs | **All platforms** to pick by country, or each VPN provider's tab to pick specific locations. A tab with a small warning dot is a VPN provider that is not set up. The number on a tab is the number of items selected. |
+| Picking area on the left | Sign in to the VPN provider, search for countries, tick locations or servers. |
+| **Cart** on the right | Collects every selection from every tab. Shows **Will create N proxies**, proxy type, user and password, and group. Click <kbd>Create N proxies</kbd> to create them in one go. |
+
+Click <kbd>Guide</kbd> at the top of the dialog to see tips for the open tab.
+
+<Aside type="tip">
+Selections in each tab are kept when you switch tabs. You can pick a few countries in NordVPN and a few locations in ExpressVPN, then click Create once for all of them.
+</Aside>
+
+## Limits to know
+
+| Limit | Details |
+| --- | --- |
+| **At most 200 proxies** | The total of all proxies in the tool. The cart warns you when you go over. |
+| **NordVPN: 10 proxies at once** | The 11th Nord proxy and later are saved as **Off**. |
+| **Devices in your VPN plan** | Each OpenVPN proxy may count as one device in your plan. If you go over the device limit, the VPN provider rejects some of them. |
+| **IPs per location** | ExpressVPN has only 2 to 4 IPs per location. The tool does not create duplicate IPs; for more IPs, pick more locations. |
+
+## What to read next
+
+<CardGrid>
+	<LinkCard title="Create by country" description="Tick a country and get separate IPs there from each VPN provider." href="/en/ip-tinh/theo-nuoc/" />
+	<LinkCard title="Proxy cart and logins" description="Proxy type, user/pass, adding to a group." href="/en/ip-tinh/gio-tao-proxy/" />
+	<LinkCard title="NordVPN" description="Sign in with an access token, pick servers by state." href="/en/ip-tinh/nordvpn/" />
+	<LinkCard title="List and status" description="Read the proxy table after creating proxies." href="/en/quan-ly/danh-sach/" />
+</CardGrid>

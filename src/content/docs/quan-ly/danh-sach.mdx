@@ -1,0 +1,71 @@
+---
+title: Danh sách và trạng thái
+description: Đọc bảng proxy ở màn hình IP tĩnh, ý nghĩa từng cột, từng trạng thái, cách lọc và tìm proxy.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Màn hình **IP tĩnh** liệt kê mọi proxy IP tĩnh, mọi nhà VPN, trong **một bảng chung**.
+
+<TutorialVideo id="quan-ly-danh-sach" />
+
+## Đầu màn hình
+
+- Dòng tiêu đề **IP tĩnh** kèm số **proxy**, số **sống**, **đang nối**, **lỗi**.
+- Khi có proxy NordVPN, một dòng nhắc đang bật bao nhiêu trên **10** proxy Nord cho phép.
+- Hàng tab nền tảng: **Tất cả**, **NordVPN**, **Surfshark**, **ExpressVPN**, **HMA VPN**, **Urban VPN**, **Cổng chung**. Số trên tab là số proxy, chấm màu nhỏ là số đang sống.
+- Bên phải: <kbd>Cổng chung</kbd>, <kbd>Tài khoản tự đặt</kbd>, <kbd>Tạo proxy IP tĩnh</kbd>.
+
+## Các cột
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| **Nền tảng** | Nhà VPN của proxy: Nord, Surfshark, Express, HMA, Urban, Cổng chung. Rê chuột lên nhãn để xem kiểu **HTTP** hay **SOCKS5**. Proxy đã vào nhóm có thêm tên nhóm nhỏ bên cạnh. |
+| **HOST:PORT** | Địa chỉ để nhập vào phần mềm. **Bấm đúp** để đổi cổng. |
+| **USER** | User đăng nhập proxy. Biểu tượng ổ khóa bật tắt user/pass. |
+| **THAO TÁC** | Công tắc bật tắt, <kbd>Copy</kbd>, <kbd>Kiểm</kbd>, <kbd>Đổi IP</kbd>, <kbd>Xóa</kbd>, <kbd>Sửa</kbd>, và nút **⋮** thêm thao tác. |
+| **IP RA** | IP mà trang web nhìn thấy khi đi qua proxy. Có nhãn **Giữ IP** hoặc **Xoay** sau khi [đo giữ IP](/quan-ly/thao-tac/#đo-giữ-ip). |
+| **NƯỚC** | Mã nước của IP ra. Hai mã như `VN/SG` là khi các dịch vụ tra IP báo khác nhau. |
+| **THÀNH PHỐ** | Thành phố ước tính của dịch vụ tra IP. |
+| **NHÀ MẠNG** | Nhà mạng hoặc trung tâm dữ liệu của IP ra. |
+| **ĐỘ TRỄ** | Thời gian một lượt kiểm qua proxy, tính bằng ms. |
+| **GHI CHÚ** | Ghi chú tự do của bạn, ví dụ tên tài khoản đang dùng proxy. |
+| **TRẠNG THÁI** | Proxy có dùng được không. Xem bảng dưới. |
+
+## Ý nghĩa trạng thái
+
+| Trạng thái | Ý nghĩa | Làm gì |
+| --- | --- | --- |
+| **Sống** | Proxy dùng được. | Không cần làm gì. |
+| **Sống N/M** | Cổng chung: N trên M đường đang sống. | Không cần làm gì nếu N lớn hơn 0. |
+| **Đang nối** | Đường VPN đang dựng. | Chờ vài giây. |
+| **Bị từ chối, đang thử lại** | Nhà VPN từ chối đăng nhập, tool tự thử lại. | Kéo dài thì kiểm tra user và mật khẩu OpenVPN. |
+| **Lỗi đường VPN** | Không dựng được đường. | Rê chuột lên để xem lý do, mở [Nhật ký](/quan-ly/nhat-ky/). |
+| **Lỗi** | Lần kiểm gần nhất không gọi được qua proxy. | Bấm <kbd>Kiểm</kbd> lại, hoặc <kbd>Đổi IP</kbd>. |
+| **Chưa có đường** | Cổng chung chưa có proxy IP tĩnh nào đang bật. | Bật hoặc tạo proxy trong nhóm của cổng chung. |
+| **Trùng cổng** | Cổng đang bị chương trình khác giữ. | Đóng chương trình đó, hoặc đổi cổng proxy. |
+| **Không chạy** | Đường WireGuard không khởi động được. | Xem Nhật ký, thử tắt bật lại proxy. |
+| **Đã tắt** | Bạn đã tắt proxy. | Bật công tắc ở cột Thao tác. |
+
+<Aside type="tip" title="Tool tự giữ proxy sống">
+Trong [Cài đặt](/cong-cu/cai-dat/), mục **Tự kiểm sức khỏe IP tĩnh** cho tool kiểm định kỳ. Đường nào hỏng 2 lần liền, tool tự nối lại **đúng máy chủ cũ** để giữ IP, rồi báo *Đường cổng … hỏng hai lần liền, tool đã tự nối lại với đúng máy chủ cũ*.
+</Aside>
+
+## Lọc và tìm
+
+Hàng lọc ngay trên bảng:
+
+| Ô | Làm gì |
+| --- | --- |
+| **Tìm IP, cổng, user, nước…** | Gõ một phần IP, cổng, user hoặc mã nước. |
+| **Mọi trạng thái** | Chỉ hiện **Đang sống**, **Đang nối**, **Lỗi** hoặc **Đã tắt**. |
+| **Mọi nhóm** | Chỉ hiện một nhóm, hoặc **Chưa có nhóm**. Xem [Nhóm proxy](/quan-ly/nhom/). |
+| **Mọi vị trí** | Chỉ hiện proxy của một nước. |
+| <kbd>Xóa lọc</kbd> | Bỏ mọi bộ lọc. |
+
+Bên phải hàng lọc: <kbd>Nhật ký</kbd>, <kbd>Kiểm tất cả</kbd> (kiểm mọi proxy đang hiện), <kbd>Copy tất cả</kbd> (chép mọi proxy đang hiện, mỗi dòng một proxy).
+
+## Proxy trùng IP
+
+Khi hai proxy ra **cùng một IP**, một dòng cảnh báo hiện trên bảng: *N proxy trùng IP với proxy khác*, kèm cổng của chúng. Bấm <kbd>Chọn N proxy dư để xóa</kbd> để tool tick sẵn các proxy dư, rồi xóa nếu muốn mỗi proxy một IP.

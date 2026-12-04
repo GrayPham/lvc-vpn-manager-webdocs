@@ -1,0 +1,57 @@
+---
+title: HMA VPN
+description: Kích hoạt HMA VPN bằng License Key, quét IP máy chủ theo nước và tạo mỗi IP một proxy riêng.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Với HMA VPN, bạn chỉ cần **License Key** (còn gọi là Activation Code). Tool tự đăng ký một thiết bị riêng với HMA, lấy tài khoản OpenVPN và quét IP máy chủ của từng nước. **Không cần cài app HMA.**
+
+<TutorialVideo id="ip-tinh-hma" />
+
+## Kích hoạt HMA
+
+<Steps>
+
+1. Mở **Tạo proxy IP tĩnh** → tab **HMA VPN**.
+
+2. Dán key vào ô **Dán Activation Code / License Key HMA**.
+
+3. Bấm <kbd>Kích hoạt</kbd>. Thấy dòng xanh **Đã kích hoạt HMA VPN** kèm vài ký tự cuối của key là xong.
+
+</Steps>
+
+## Quét IP và chọn
+
+<Steps>
+
+1. Gõ tên nước vào ô **Tìm nước, ví dụ: Mỹ, Việt Nam, Japan**.
+
+2. **Bấm vào tên nước**. Tool quét các IP OpenVPN đang dùng được của nước đó. Cửa sổ chọn hiện các **thành phố** bên trái và từng **IP máy chủ** bên phải.
+
+3. Tick các IP muốn tạo. **Mỗi IP là một proxy riêng.** IP ghi **đã có** là đã có proxy.
+
+4. Cần thêm IP mới, bấm <kbd>Quét thêm IP</kbd> trong cửa sổ đó.
+
+5. Bấm <kbd>Xong</kbd>, rồi <kbd>Tạo N proxy</kbd> ở giỏ bên phải.
+
+</Steps>
+
+| Cách chọn nhanh | Làm gì |
+| --- | --- |
+| Tick ô vuông cạnh tên nước | Quét và chọn **tất cả** IP của nước đó. |
+| <kbd>Chọn tất cả</kbd> | Quét mọi nước đang hiện, chọn tối đa 200 IP. |
+| <kbd>Bỏ chọn hết</kbd> | Bỏ mọi IP đã chọn. |
+
+<Aside type="tip">
+Trước khi quét, mỗi nước ghi số **thành phố**. Sau khi quét, số đó đổi thành số **IP** tìm được.
+</Aside>
+
+## Đăng xuất HMA
+
+Bấm <kbd>Đăng xuất</kbd> cạnh dòng **Đã kích hoạt HMA VPN**. Proxy HMA đã tạo vẫn còn trong danh sách nhưng **dừng** cho tới khi bạn kích hoạt lại.
+
+<Aside type="note">
+Một thiết bị HMA mở được nhiều phiên OpenVPN cùng lúc, nên bạn tạo được nhiều proxy HMA từ một key. Đường OpenVPN chạy thẳng trên Windows, không cần Ubuntu.
+</Aside>

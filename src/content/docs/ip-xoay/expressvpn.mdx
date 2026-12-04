@@ -1,0 +1,87 @@
+---
+title: IP xoay với ExpressVPN
+description: Tạo proxy IPv4 đi qua app ExpressVPN trên máy, mỗi kết nối ra một IP khác. Chọn vị trí, tự đổi IP theo giờ, cho trình duyệt đi thẳng mạng thật.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Tab **IP xoay** biến app **ExpressVPN** đang cài trên máy thành nhiều proxy. Mọi proxy ở tab này đi qua ExpressVPN, và **IP ra đổi theo từng kết nối**.
+
+<TutorialVideo id="ip-xoay-expressvpn" />
+
+<Aside type="note" title="Chỉ dùng cho ExpressVPN">
+Tab IP xoay chỉ dùng cho ExpressVPN. NordVPN, Surfshark, HMA và Urban tạo proxy ở tab [IP tĩnh](/ip-tinh/tong-quan/).
+</Aside>
+
+## Cần chuẩn bị
+
+- App **ExpressVPN** đã cài và đã đăng nhập trên máy.
+- Tool tự tìm app trên mọi ổ đĩa. Cài ở thư mục lạ hoặc vừa cài lại thì vào **Cài đặt** → **Kết nối VPN** → **Thư mục cài app VPN** để chọn lại.
+
+## Kết nối và tạo proxy
+
+<Steps>
+
+1. Mở tab **IP xoay**.
+
+2. Ở ô **Vị trí**, chọn nơi muốn lấy IP. Nhóm **Đã lưu** là vị trí bạn hay dùng, **Tất cả vùng** là mọi vị trí của ExpressVPN.
+
+3. Bấm <kbd>Kết nối</kbd>. Chờ nhãn trạng thái chuyển sang đã kết nối.
+
+4. Ở hàng dưới danh sách, nhập **Số lượng**, chọn **HTTP** hoặc **SOCKS5**, bật hoặc tắt **User/pass**.
+
+5. Bấm <kbd>Tạo IPv4</kbd>. Proxy mới hiện trong danh sách. Bấm <kbd>Copy</kbd> để dùng.
+
+</Steps>
+
+Đang kết nối thì nút đổi thành <kbd>Kết nối lại</kbd> và <kbd>Ngắt</kbd>. Đổi vị trí ở ô **Vị trí**, tool hỏi *Chuyển sang …?* vì các kết nối đang mở sẽ mất vài giây.
+
+<Aside type="caution" title="Cả máy đi qua ExpressVPN">
+Khi tab IP xoay đang kết nối, **các app khác trên máy cũng đi qua ExpressVPN**, vì đây là app VPN thật. Muốn trình duyệt vẫn dùng mạng thật, bật **Trình duyệt không qua VPN** (xem dưới).
+</Aside>
+
+## Tự đổi IP theo giờ
+
+Ô **Tự đổi IP** chọn: **Tắt**, hoặc mỗi 1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 120 phút. Cứ hết thời gian đó, tool nối lại ExpressVPN để lấy IP mới. Lúc nối lại, proxy **ngắt khoảng 5 đến 15 giây**.
+
+## Trình duyệt không qua VPN
+
+Bật công tắc **Trình duyệt không qua VPN** thì trình duyệt trên máy đi thẳng mạng thật, còn proxy của tool và các app khác vẫn đi qua ExpressVPN. Rê chuột vào công tắc để xem tool tìm thấy những trình duyệt nào. Không tìm thấy trình duyệt nào thì công tắc bị mờ.
+
+## Kiểm tra an toàn
+
+Bấm <kbd>Kiểm tra an toàn</kbd>. Tool kiểm từng mục và báo kết quả:
+
+| Mục | Kiểm gì |
+| --- | --- |
+| **Chỉ dùng IPv4** | IP thoát qua proxy là IPv4. Đạt hoặc Lỗi. |
+| **IP thoát khác IP thật** | IP qua proxy khác IP nhà mạng của bạn. Đạt hoặc Lỗi. |
+| **DNS đã cấu hình** | Theo báo cáo của app ExpressVPN. Đạt hoặc Lỗi. |
+| **Network Lock** | Chặn mạng khi VPN rớt, theo app báo. **Đang bật** hoặc **Cần xem lại**. |
+
+Cuối bảng ghi *Proxy an toàn để dùng*, hoặc *Có N mục cần xử lý trước khi dùng proxy*.
+
+## Giao thức ExpressVPN
+
+Đổi ở **Cài đặt** → **Kết nối VPN** → **Giao thức ExpressVPN**: Tự động, Lightway UDP, Lightway TCP, OpenVPN UDP, OpenVPN TCP. Giao thức mới áp dụng từ lần kết nối sau.
+
+<Aside type="note">
+WireGuard của app ExpressVPN không dùng được với proxy, nên không có trong danh sách.
+</Aside>
+
+## Khi nào dùng IP xoay, khi nào dùng IP tĩnh
+
+| Cần | Dùng |
+| --- | --- |
+| Mỗi lần mở kết nối là một IP khác, không quan tâm giữ IP | **IP xoay** |
+| Mỗi proxy giữ một IP lâu dài, tắt máy mở lại vẫn IP đó | **IP tĩnh**, hoặc [Giữ IP cố định](/ip-xoay/giu-ip-co-dinh/) |
+| Máy tính không bị đi qua VPN | **IP tĩnh** |
+
+## Sự cố hay gặp
+
+| Thông báo | Cách xử lý |
+| --- | --- |
+| *Proxy đã dừng để bảo vệ IP thật. Đang kết nối lại.* | ExpressVPN rớt. Tool chặn proxy để không lộ IP thật, chờ vài giây cho tool nối lại. |
+| *App NordVPN đang chạy nên proxy xoay đang ra IP của NordVPN* | Bấm <kbd>Dùng ExpressVPN</kbd> ở trên để chuyển. |
+| *Cổng … đang bị chương trình khác giữ* | Thường do còn một cửa sổ Manager VPN khác mở. Đóng nó, rồi tắt và mở lại tool. |

@@ -1,0 +1,77 @@
+---
+title: Lỗi thường gặp
+description: Cách xử lý các lỗi hay gặp - proxy lỗi hoặc rớt đồng loạt, NordVPN báo 407, Urban VPN bị giới hạn, máy khác không vào được proxy, cổng bị chiếm.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Trước khi hỏi hỗ trợ, thử tìm lỗi của bạn ở đây. Không thấy thì mở [Nhật ký](/quan-ly/nhat-ky/), bấm <kbd>Copy nhật ký</kbd> và gửi vào [nhóm Zalo](/ho-tro/lien-he/).
+
+## Proxy
+
+### Proxy báo Lỗi hoặc đứng ở Đang nối mãi
+
+1. Bấm <kbd>Kiểm</kbd> trên dòng đó để kiểm lại.
+2. Tắt rồi bật lại công tắc của proxy.
+3. Vẫn lỗi thì bấm <kbd>Đổi IP</kbd> để sang máy chủ khác.
+4. Mở **Nhật ký & đo tốc độ…** (chuột phải dòng proxy) để xem lý do.
+
+### Nhiều proxy rớt cùng lúc
+
+Hay do **đồng hồ Windows bị sai giờ**. Kết nối VPN mã hóa cần giờ đúng, giờ lệch là rớt hàng loạt.
+
+Mở **Cài đặt Windows** → **Thời gian và ngôn ngữ** → **Ngày và giờ**, bật **Đặt giờ tự động** và bấm **Đồng bộ ngay**. Sau đó tắt và bật lại các proxy.
+
+Nếu giờ đúng, kiểm tra mạng của máy có chập chờn không, hoặc gói VPN có còn hạn không.
+
+### Proxy sống trong tool nhưng phần mềm báo không vào được
+
+| Kiểm tra | Cách xử lý |
+| --- | --- |
+| Dán đúng dạng | Xem phần mềm cần `host:port:user:pass` hay `user:pass@host:port`. Xem [Copy và dùng proxy](/quan-ly/dung-proxy/). |
+| Đúng kiểu | Proxy SOCKS5 mà phần mềm chọn HTTP (hoặc ngược lại) sẽ không chạy. |
+| Dùng ở máy khác | Phải bật [Mở mạng LAN](/quan-ly/mang-lan/) và proxy phải có user/pass. |
+| Đổi cổng, user, mật khẩu | Phần mềm phải sửa theo. |
+
+### Cổng proxy đổi hoặc host proxy đổi
+
+- **Host đổi** (ví dụ từ `192.168.1.48` thành `192.168.1.52`): router cấp IP LAN khác cho máy. Gán IP cố định cho máy trong router. Xem [Mở mạng LAN](/quan-ly/mang-lan/#máy-khác-không-vào-được-proxy).
+- **Bị báo cổng đang bị chương trình khác giữ**: thường do còn một cửa sổ Manager VPN khác đang mở. Đóng nó, rồi tắt và mở lại tool.
+
+## Nhà VPN
+
+### NordVPN: proxy thứ 11 không chạy, báo 407
+
+NordVPN chỉ cho **tối đa 10 máy chủ cùng lúc** trên một tài khoản. Tắt bớt proxy Nord khác. Suất của proxy vừa tắt được Nord nhả sau vài phút. Xem [NordVPN](/ip-tinh/nordvpn/).
+
+### ExpressVPN: nhiều proxy cùng ra một IP
+
+Mỗi vị trí ExpressVPN chỉ có **2 đến 4 máy chủ**. Tạo nhiều proxy ở cùng vị trí sẽ trùng IP. Chia ra nhiều vị trí. Xem [ExpressVPN](/ip-tinh/expressvpn/).
+
+### Urban VPN báo Too many requests
+
+Urban giới hạn số lần đăng ký từ một máy. Tool tự **nghỉ 10 phút** rồi thử lại. Đừng bấm tạo liên tục trong lúc này. Xem [Urban VPN](/ip-tinh/urban-vpn/).
+
+### Urban VPN: nhiều proxy cùng IP
+
+Tạo nhiều proxy hơn số máy chủ Urban có ở nước đó thì IP sẽ lặp lại. Tool cảnh báo trong giỏ khi việc này xảy ra.
+
+## Tab IP xoay
+
+| Thông báo | Cách xử lý |
+| --- | --- |
+| *Proxy đã dừng để bảo vệ IP thật. Đang kết nối lại.* | ExpressVPN vừa rớt. Tool chặn proxy để không lộ IP thật. Chờ vài giây. |
+| *App NordVPN đang chạy nên proxy xoay đang ra IP của NordVPN* | Bấm <kbd>Dùng ExpressVPN</kbd>. |
+| Không thấy app ExpressVPN | Vào **Cài đặt** → **Thư mục cài app VPN** để chọn lại. |
+
+## Đăng nhập và cập nhật
+
+| Tình huống | Cách xử lý |
+| --- | --- |
+| Không đăng nhập được | Kiểm tra mạng. Tài khoản phải có gói Manager VPN còn hạn ở tool.lvcmedia.vn. |
+| Mất cài đặt hoặc tài khoản VPN sau khi mở tool | Có thể bạn vừa mở **bản cũ**. Luôn mở bản mới nhất. Xem [Cập nhật](/bat-dau/cap-nhat/). |
+| Windows hiện màn hình xanh khi cài | Bấm **More info** (Thông tin thêm) rồi **Run anyway** (Vẫn chạy). Xem [Cài đặt](/bat-dau/cai-dat/). |
+
+<Aside type="tip">
+Gửi lỗi kèm **phiên bản** tool (xem ở **Cài đặt** → **Phiên bản và hỗ trợ**), **ảnh chụp** dòng proxy lỗi, và **nhật ký**. Che user, mật khẩu, khóa API trước khi gửi.
+</Aside>

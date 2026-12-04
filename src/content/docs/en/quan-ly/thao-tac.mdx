@@ -1,0 +1,105 @@
+---
+title: Check, change IP, edit, delete
+description: Actions on one proxy or many at once - check the IP, change the IP while keeping the port, measure IP hold, bulk edit, change the port, delete.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Each proxy row has buttons in the **ACTIONS** column. To act on many proxies at once, select several rows, then use the action bar or the right-click menu.
+
+<TutorialVideo id="quan-ly-thao-tac" />
+
+## Buttons on each row
+
+| Button | What it does |
+| --- | --- |
+| Switch | Turns the proxy on or off. Turning a proxy off frees its port and VPN connection. |
+| <kbd>Copy</kbd> | Copies the proxy as `host:port:user:pass`. See [Copy and use a proxy](/en/quan-ly/dung-proxy/). |
+| <kbd>Check</kbd> | Checks this proxy's exit IP, country and latency. |
+| <kbd>Change IP</kbd> | Switches to a different IP and **keeps the same port, user and password**. |
+| <kbd>Delete</kbd> | Deletes the proxy. The tool asks you to confirm first. |
+| <kbd>Edit</kbd> | Edits the port, user, password, proxy type, note and group. |
+| **⋮** | Opens more actions, the same as the right-click menu. |
+
+## Select many proxies
+
+- Tick the box at the start of a row. Tick the box in the header row to **Select all** proxies shown.
+- Hold the mouse button and **drag** down the rows to select many.
+- Hold <kbd>Shift</kbd> or <kbd>Ctrl</kbd> to add to the selection.
+- **Right-click** to open the action menu for the selected rows.
+
+Once rows are selected, the action bar shows **N selected** with: <kbd>Check</kbd>, <kbd>Measure IP hold</kbd>, <kbd>Copy</kbd>, <kbd>Change IP</kbd>, <kbd>Bulk edit</kbd>, the **Move to group…** box, <kbd>Deselect</kbd>, <kbd>Delete</kbd>.
+
+## Change IP
+
+Click <kbd>Change IP</kbd> on one row, or for several selected rows:
+
+| VPN provider | What the tool does |
+| --- | --- |
+| NordVPN, Surfshark WireGuard | Moves to another server **in the same country**. |
+| ExpressVPN, Surfshark OpenVPN, HMA | Reconnects and picks a server whose IP differs from the current one. |
+| Urban VPN | Moves to another Urban server in the same country. |
+
+The port, user and password **stay the same**, so software using the proxy needs no changes. If that country or location has no other servers, the tool reports that it could not change the IP.
+
+## Measure IP hold
+
+**Measure IP hold** opens **5 new connections** through each selected proxy and counts how many different exit IPs come back:
+
+- **Keeps IP** tag in the EXIT IP column: all 5 connections came out with the same IP. The proxy keeps a stable IP.
+- **Rotating** tag: the connections came out with several different IPs.
+
+Use it when you need to be sure websites always see the same IP.
+
+## Edit one proxy
+
+<Steps>
+
+1. Click <kbd>Edit</kbd> on the proxy row, or **double-click** the row (not on a button).
+
+2. The **Edit proxy on port …** dialog shows the exit IP, country and ISP for reference, and the boxes to change:
+   - **Port**: from 1024 to 65535.
+   - **Proxy type**: HTTP or SOCKS5.
+   - **Login**: **Require user and password**, or **No user/pass, this computer only**.
+   - **User**, **Password**: leave the password empty to keep the current one. Click <kbd>Generate random</kbd> to make a new one.
+   - **Note**, **Group**, on or off.
+
+3. Click <kbd>Save</kbd>.
+
+</Steps>
+
+<Aside type="caution">
+If you change the **port**, **user** or **password**, software using the proxy must be updated too, or it will lose its connection.
+</Aside>
+
+## Bulk edit
+
+Select several proxies and click <kbd>Bulk edit</kbd>. In the dialog, **click the field you want to change** and enter the new value. Fields still showing **Unchanged** are not changed. The bottom of the dialog shows *N field(s) will change for M proxies*. Click <kbd>Update M proxies</kbd>.
+
+Common uses: switch a whole batch to SOCKS5, generate a new random user and password, set a shared note, move to a group.
+
+## Quick port change
+
+**Double-click** the **HOST:PORT** cell, or right-click → **Change port…**. Type a new port from 1024 to 65535 and click <kbd>Change port</kbd>. The user and password stay the same.
+
+## Right-click menu
+
+| Item | What it does |
+| --- | --- |
+| **Copy exit IP** | Copies the exit IPs of the selected proxies. |
+| **Check IP** | Checks, like the Check button. |
+| **Edit…** / **Bulk edit…** | Opens the edit dialog. |
+| **Turn off proxy** / **Turn on proxy** | Turns many proxies off or on at once. |
+| **Turn off user/pass** / **Turn on user/pass** | Turns the login off or on. |
+| **Switch to HTTP** / **Switch to SOCKS5** | Changes the proxy type. |
+| **Change port…** | Changes the port of one proxy. |
+| **Edit shared port…** | Only on a Shared port row. See [Shared port](/en/quan-ly/cong-chung/). |
+| **Log & speed test…** | Shows the log and measures the proxy's speed. See [Logs and speed test](/en/quan-ly/nhat-ky/). |
+| **Change IP**, **Measure IP hold (5 connections)** | Same as the buttons with the same names. |
+| **Move to group**, **New group…**, **Remove from group** | See [Proxy groups](/en/quan-ly/nhom/). |
+| **Select all**, **Deselect**, **Delete** | Select and delete. |
+
+## Delete proxies
+
+Click <kbd>Delete</kbd> on a row, or select several and click <kbd>Delete</kbd> in the action bar. The tool asks **Delete N selected proxies?** and reminds you that software using these proxies will lose its connection. Click <kbd>Delete</kbd> to confirm, or <kbd>Keep</kbd> to cancel.

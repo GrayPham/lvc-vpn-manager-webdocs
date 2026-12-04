@@ -1,0 +1,85 @@
+---
+title: Surfshark
+description: Create Surfshark proxies with an OpenVPN account (many IPs per location) or a WireGuard file (one proxy per location).
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Surfshark has two connection types. Choose one with the **Surfshark connection type** buttons at the top of the **Surfshark** tab.
+
+| Connection type | Per location | Needs |
+| --- | --- | --- |
+| **OpenVPN** (button labeled *OpenVPN via Ubuntu*) | Many proxies, each pinned to one server, fewer duplicate IPs | Surfshark OpenVPN user and password |
+| **WireGuard** | One proxy | A WireGuard `.conf` file downloaded from Surfshark |
+
+<Aside type="note">
+Since version 0.3.4, the OpenVPN routes run directly on Windows. **You no longer need Ubuntu or WSL**, even though the button still says *OpenVPN via Ubuntu*.
+</Aside>
+
+<TutorialVideo id="ip-tinh-surfshark" />
+
+## Setup
+
+<Tabs>
+<TabItem label="OpenVPN (recommended)">
+
+<Steps>
+
+1. In your browser, go to **my.surfshark.com** → **Manual setup** → **OpenVPN** → the **Credentials** tab. Copy the **Username** and **Password** there. This is not your Surfshark sign-in email.
+
+2. In the tool, open **Create static IP proxies** → the **Surfshark** tab → click **OpenVPN via Ubuntu**.
+
+3. Paste them into the **OpenVPN user** and **OpenVPN password** boxes, then click <kbd>Save</kbd>.
+
+4. When you see the green line **Surfshark OpenVPN account saved**, you are done. The tool downloads the location configs by itself.
+
+</Steps>
+
+To change the account, click <kbd>Change</kbd> next to the green line.
+
+</TabItem>
+<TabItem label="WireGuard">
+
+<Steps>
+
+1. On **my.surfshark.com** → **Manual setup** → **WireGuard**, create a key pair and download the `.conf` file of **any one location**.
+
+2. In the tool, go to the **Surfshark** tab → click **WireGuard** → <kbd>Choose .conf file</kbd>, and choose the file you downloaded.
+
+3. If the file has no private key, the tool shows the box **Paste the private key; pasting both keys also works**. Paste the private key and click <kbd>Use this key</kbd>.
+
+4. When you see the green line **Surfshark WireGuard file saved**, you are done.
+
+</Steps>
+
+One file works for every location. Click <kbd>Remove file</kbd> to remove the file from the tool; proxies already created are kept.
+
+</TabItem>
+</Tabs>
+
+## Pick locations
+
+<Steps>
+
+1. Type a country or city name into the search box, for example *Vietnam*, *Tokyo*.
+
+2. If a country has only one location, tick that country's box directly. If it has several cities, **click the country name** to open the city picker, tick the cities, then click <kbd>Done</kbd>.
+
+3. Click <kbd>Create N proxies</kbd> in the cart on the right.
+
+</Steps>
+
+Locations labeled **virtual** have servers placed in another country, but their IPs are registered to that country.
+
+## Surfshark-specific statuses
+
+| Status | Meaning and what to do |
+| --- | --- |
+| **Connecting** | The OpenVPN route is being set up. Wait a few seconds. |
+| **Rejected, retrying** | Surfshark rejected the login; the tool retries by itself. If it lasts, check the OpenVPN user and password on the Credentials page again. |
+| **VPN route error** | The route could not be set up. Hover over the status to see the reason, or open the [Log](/en/quan-ly/nhat-ky/). |
+
+<Aside type="caution">
+Each OpenVPN proxy is one connection to Surfshark. Surfshark plans usually allow many devices, but creating too many proxies at once may get some of them rejected.
+</Aside>

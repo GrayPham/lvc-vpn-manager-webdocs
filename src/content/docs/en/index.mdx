@@ -1,0 +1,70 @@
+---
+title: Introduction to Manager VPN
+description: Manager VPN turns the VPN account you already have into many private IPv4 proxies, with static or rotating IPs, for browsers, tools and other devices on your LAN.
+hero:
+  title: Manager VPN
+  tagline: Turn the VPN account you already have into many private IPv4 proxies. One IP per proxy, for browsers, tools and other devices on the same network, while your computer keeps its real IP.
+  image:
+    file: ../../../assets/logo.png
+  actions:
+    - text: Get started
+      link: /en/bat-dau/cai-dat/
+      icon: right-arrow
+    - text: Your first proxy
+      link: /en/bat-dau/bat-dau-nhanh/
+      icon: rocket
+      variant: minimal
+---
+
+import { Aside, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+<TutorialVideo id="intro" />
+
+## What the tool does
+
+<CardGrid>
+	<Card title="Static IP proxies" icon="padlock">
+		Each proxy is pinned to one VPN server, gets its own IP and keeps that IP long-term. After a restart it still has the same port and the same IP.
+	</Card>
+	<Card title="Many VPN providers at once" icon="puzzle">
+		Use the NordVPN, Surfshark, ExpressVPN or HMA VPN account you bought, or the free Urban VPN source. In the same country, each VPN provider gives a different IP range.
+	</Card>
+	<Card title="Your computer does not go through the VPN" icon="laptop">
+		Only software that uses a proxy goes through the VPN. Your computer still browses, joins meetings and plays games on your real network.
+	</Card>
+	<Card title="Rotating IP proxies" icon="random">
+		Go through the ExpressVPN app, with one IP per connection, or reconnect automatically every few minutes to change the IP.
+	</Card>
+	<Card title="Shared port" icon="random">
+		One proxy port that pools many static IPs. Your software enters only one proxy but still gets many IPs.
+	</Card>
+	<Card title="Use it across your LAN" icon="external">
+		Turn on Open to LAN so other devices on the same network can use the proxies through this computer's IP, with a separate user and password for each proxy.
+	</Card>
+</CardGrid>
+
+## Static IP or rotating IP?
+
+| | **Static IP** | **Rotating IP** |
+| --- | --- | --- |
+| Exit IP | One IP per proxy, kept long-term | Changes with each connection, or every few minutes |
+| VPN providers | NordVPN, Surfshark, ExpressVPN, HMA VPN, Urban VPN | ExpressVPN only (through the app) |
+| VPN app required | No | Yes, the ExpressVPN app, signed in |
+| Computer goes through the VPN | No | Yes, except browsers if you choose |
+| Good for | Keeping accounts stable, one IP per account | Needing many different IPs, no need to keep them |
+
+Most users use **Static IP**. Start with the [Static IP overview](/en/ip-tinh/tong-quan/).
+
+## Where to start?
+
+<CardGrid>
+	<LinkCard title="Install the tool" description="Install Manager VPN and open it for the first time." href="/en/bat-dau/cai-dat/" />
+	<LinkCard title="Your first proxy" description="From signing in to pasting the proxy into your browser." href="/en/bat-dau/bat-dau-nhanh/" />
+	<LinkCard title="Having problems?" description="Common problems and how to fix them." href="/en/ho-tro/loi-thuong-gap/" />
+	<LinkCard title="Contact support" description="The Manager VPN Zalo support group." href="/en/ho-tro/lien-he/" />
+</CardGrid>
+
+<Aside type="caution" title="Use your own VPN account">
+Manager VPN only runs with a VPN account you bought legitimately. You are responsible for following the VPN provider's terms and the laws where you use it. Each proxy you create may count as one device within your VPN plan's limit.
+</Aside>

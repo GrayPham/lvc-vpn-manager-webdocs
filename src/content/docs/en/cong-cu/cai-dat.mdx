@@ -1,0 +1,93 @@
+---
+title: Settings
+description: Account and license, language, Start with Windows, system tray, LAN, static IP health check, VPN apps, port ranges by country, API key, updates.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Click **Settings** in the left sidebar. The settings are arranged in groups, and you can scroll to any group.
+
+<TutorialVideo id="cong-cu-cai-dat" />
+
+## Account and license
+
+Shows your account email, current **Plan** and expiry: **No expiry**, **N days left**, or **Expired**. The tool **rechecks the license every 6 hours**.
+
+<kbd>Sign out</kbd>: click twice, to avoid signing out by mistake. See [License sign-in](/en/bat-dau/dang-nhap/).
+
+## System and application
+
+### Display language
+
+Vietnamese or English. Applies immediately to the whole app and the system tray menu.
+
+### Start with Windows
+
+When on, the tool **starts hidden in the tray** when you turn on your computer, and every proxy comes back up **on the same port and server**. Turn it on if the computer runs proxies all day.
+
+### Close button hides to tray
+
+- On: clicking **X** hides the window to the system tray. Proxies and VPN connections **keep running in the background**.
+- Off: clicking **X** **quits** the app, and every proxy stops.
+
+See also [Running in the system tray](/en/bat-dau/cai-dat/#running-in-the-system-tray).
+
+### LAN & Windows Firewall
+
+Status **This PC only**, **Firewall open** or **Firewall closed**, with an <kbd>Open firewall</kbd> button. See [LAN access](/en/quan-ly/mang-lan/).
+
+### Static IP health check
+
+Periodically checks the static IP routes that are live. If a route **fails 2 times in a row**, the tool **reconnects it to the same server** to keep the IP.
+
+Choose the interval: **Off**, or every 5, 10, 15, 30 or 60 minutes.
+
+## VPN connections
+
+| Item | Used for |
+| --- | --- |
+| **Supported VPN platforms** | The list of VPN providers the tool can use. The tool uses the VPN account you bought and runs directly on Windows. |
+| **VPN app folder** | The tool searches every drive for the VPN app by itself. If it is installed in another folder or was just reinstalled, choose it again here. |
+| **ExpressVPN protocol** | Automatic, Lightway UDP, Lightway TCP, OpenVPN UDP, OpenVPN TCP. Applies to the Rotating IP tab from the next connection. |
+
+## Port range by country
+
+Each country has its own port range, so you can tell a proxy's country from its port. A newly created VPN proxy takes the first free port in its country's range.
+
+Default ranges:
+
+| Country | Ports |
+| --- | --- |
+| United States (US) | 30000 – 31000 |
+| Japan (JP) | 31001 – 32000 |
+| Singapore (SG) | 32001 – 33000 |
+| Vietnam (VN) | 33001 – 34000 |
+| Philippines (PH) | 34001 – 35000 |
+
+- <kbd>Add country</kbd>: choose the **Country** and enter the **First port** and **Last port**.
+- The trash button: **Remove this range**.
+- <kbd>Reset to default</kbd>: goes back to the table above.
+
+For countries without a range, proxies use a base port by type: WireGuard from 20001, NordVPN from 21001, OpenVPN from 22001, Urban from 25001.
+
+<Aside type="note">
+Changing port ranges applies only to **newly created** proxies. Existing proxies keep their ports.
+</Aside>
+
+## Local API
+
+The **API key** lets tools, bots or scripts on this computer call Manager VPN. Buttons: <kbd>Show key</kbd>, <kbd>Copy</kbd>, <kbd>New key</kbd>. The **API address** shows the port in use. See [Local API](/en/cong-cu/api-cuc-bo/).
+
+<Aside type="danger" title="Do not send the key to strangers">
+Anyone with the API key can change IPs, disconnect the VPN and get the proxy list **with users and passwords**. If the key leaks, click <kbd>New key</kbd>; the old key stops working right away.
+</Aside>
+
+## Version and support
+
+- The tool **checks for a new version** when the app opens and every 6 hours. It only installs versions **digitally signed by LVC**. Click <kbd>Check for updates</kbd> to check now. See [Update the tool](/en/bat-dau/cap-nhat/).
+- **Zalo support group**: <kbd>Open Zalo group</kbd> or <kbd>Copy link</kbd>.
+
+## About and disclaimer
+
+Click <kbd>Read</kbd> to see the **Disclaimer**: your responsibilities when using the proxies, and what the software does not promise.

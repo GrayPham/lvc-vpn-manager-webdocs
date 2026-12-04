@@ -1,0 +1,49 @@
+---
+title: Proxy groups
+description: Split proxies into groups by client, task or tool, so you can filter, copy and create shared ports by group.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Groups help you split proxies by **client**, by **task** or by **tool**, for example *Client A*, *Facebook*, *Signup tool*. Each proxy belongs to at most one group.
+
+<TutorialVideo id="quan-ly-nhom" />
+
+## Create a group and add proxies
+
+<Steps>
+
+1. Tick the proxies you want to group.
+
+2. In the action bar, open the **Move to group…** box → choose **+ New group…**. Or right-click → **New group…**.
+
+3. Type the **Group name** and click <kbd>Create group</kbd>. The tool reports *Created group … and moved N proxies into it*.
+
+</Steps>
+
+Proxies in a group show the small group name next to the platform label.
+
+## Other ways
+
+| Task | How |
+| --- | --- |
+| Move proxies to an existing group | Tick the proxies → **Move to group…** box → choose the group name. |
+| Remove proxies from a group | Tick the proxies → **Move to group…** box → **Remove from group**. |
+| Add new proxies to a group when creating them | In the proxy cart, choose the group in the **Add to group** box. See [Proxy cart](/en/ip-tinh/gio-tao-proxy/). |
+| Create an empty group | **All groups** filter box → **+ New group…**. Proxies created while you are viewing this group go into it. |
+
+## Filter, rename and delete groups
+
+- The **All groups** box in the filter bar: choose a group to see only its proxies, or **Ungrouped**.
+- While viewing a group, the **Rename group** and **Delete group** buttons appear next to the filter box.
+
+<Aside type="note">
+**Delete group** does not delete the proxies. The proxies in the group stay; they just move to **Ungrouped**.
+</Aside>
+
+## What groups are for
+
+- **Copy by group**: filter one group, then click <kbd>Copy all</kbd> to copy only that group's proxies to send to a client.
+- **Shared port by group**: a shared port can pool only the IPs of one group. See [Shared port](/en/quan-ly/cong-chung/).
+- **API by group**: get the proxy list of one group through the [Local API](/en/cong-cu/api-cuc-bo/).

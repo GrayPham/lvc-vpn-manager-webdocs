@@ -1,0 +1,46 @@
+---
+title: Update the tool
+description: Manager VPN tells you when a new version is out. Install it with one click; the proxies start again after the update.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The tool checks for a new version **when it opens** and **every 6 hours**. When there is one, a banner appears at the top of the window.
+
+<TutorialVideo id="bat-dau-cap-nhat" />
+
+## Step by step
+
+<Steps>
+
+1. When you see the banner **Manager VPN … is available**, click <kbd>Update now</kbd>.
+
+2. The banner changes to **Downloading … MB**. Wait for the download to finish.
+
+3. The tool installs the new version and **reopens by itself**. Proxies stop for about **one minute** during the install, then start again on the same ports.
+
+4. Check the account card at the bottom of the left sidebar. It shows the new **Version**.
+
+</Steps>
+
+If you do not want to update yet, click <kbd>Later</kbd>. The **Update …** button stays at the bottom of the sidebar so you can install it another time.
+
+## Check for updates manually
+
+- At the bottom of the left sidebar, click <kbd>Check for updates</kbd>.
+- Or open **Settings** → **Version & support** → <kbd>Check for updates</kbd>.
+
+If you already have the latest version, the tool says **You are on the latest version**.
+
+## See what's new
+
+Click <kbd>What's new</kbd> at the bottom of the left sidebar to read the release notes of the version you are using.
+
+<Aside type="note" title="Safe updates">
+The tool only installs versions **digitally signed by LVC**. Your proxy list, ports, users and passwords, and saved VPN accounts all stay the same after an update.
+</Aside>
+
+<Aside type="caution" title="Do not run an old installer">
+Always install the latest version. Running the installer of an old version again can lose settings that only the newer version understands.
+</Aside>

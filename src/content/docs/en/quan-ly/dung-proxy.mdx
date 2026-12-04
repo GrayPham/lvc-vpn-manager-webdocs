@@ -1,0 +1,90 @@
+---
+title: Copy and use a proxy
+description: Copy a proxy as host:port:user:pass, paste it into a browser, tool or command line, and pick the right type, HTTP or SOCKS5.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Each proxy in the list is a **port** on your computer. Software that uses that port goes online with the proxy's IP.
+
+<TutorialVideo id="quan-ly-dung-proxy" />
+
+## Copy one proxy
+
+Click <kbd>Copy</kbd> on the proxy row. The tool copies it as:
+
+```
+127.0.0.1:21001:lvcabc123:Mk8sP2xQ
+```
+
+That is `host:port:user:pass`:
+
+| Part | Example | Meaning |
+| --- | --- | --- |
+| host | `127.0.0.1` | This computer. When [Open to LAN](/en/quan-ly/mang-lan/) is on, the host is the computer's LAN IP, for example `192.168.1.48`. |
+| port | `21001` | The proxy's port. |
+| user | `lvcabc123` | The proxy login user. |
+| pass | `Mk8sP2xQ` | The proxy password. |
+
+A proxy with user/pass turned off has only `host:port`.
+
+## Copy many proxies
+
+- Click <kbd>Copy all</kbd> in the filter bar: it copies **every proxy shown**, one proxy per line. Filter by group or country first to copy only the proxies you need.
+- Or tick several rows, right-click → **Copy exit IP** to copy the list of exit IPs (without ports).
+
+## Paste into your software
+
+<Tabs>
+<TabItem label="Profile manager browsers">
+
+<Steps>
+
+1. Open the proxy settings of the profile.
+
+2. Choose type **HTTP** or **SOCKS5**, matching the proxy's type in the tool. Hover over the label in the **Platform** column to see it, for example *Nord · HTTP*.
+
+3. Paste the whole `host:port:user:pass` line if the software accepts that format. Otherwise fill in the **Host**, **Port**, **User** and **Password** boxes one by one.
+
+4. Click the software's proxy check. If the IP matches the **EXIT IP** column in the tool, it is correct.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Tools, bots, scripts">
+
+Most tools accept the URL format:
+
+```
+http://lvcabc123:Mk8sP2xQ@127.0.0.1:21001
+socks5://lvcabc123:Mk8sP2xQ@127.0.0.1:21001
+```
+
+Quick test from the Windows command line:
+
+```bat
+curl -x http://lvcabc123:Mk8sP2xQ@127.0.0.1:21001 https://api.ipify.org
+```
+
+The result is the proxy's exit IP.
+
+</TabItem>
+</Tabs>
+
+<Aside type="caution" title="HTTP or SOCKS5 must match">
+If the proxy was created as **HTTP**, the software must use HTTP; if it is **SOCKS5**, use SOCKS5. If you choose the wrong one, the software reports a connection error even though the proxy is still **Live**. Change the type from the right-click menu: **Switch to HTTP** / **Switch to SOCKS5**.
+</Aside>
+
+## User and password
+
+| Proxy | Where it works |
+| --- | --- |
+| With user/pass (default) | This computer, and other devices on the same network when Open to LAN is on. |
+| User/pass turned off | **This computer only** (`127.0.0.1`). |
+
+Click the padlock icon in the **USER** column to turn user/pass on or off for each proxy.
+
+<Aside type="tip">
+A proxy keeps the same port, user and password when you click Change IP, when the tool reconnects by itself, and after a restart. You do not have to paste it into your software again.
+</Aside>

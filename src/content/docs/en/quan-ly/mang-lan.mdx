@@ -1,0 +1,54 @@
+---
+title: LAN access
+description: Let other devices on the same network (computers, phones, virtual machines) use Manager VPN proxies through the LAN IP of the computer running the tool.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+By default, proxies work only **on the computer running the tool** (`127.0.0.1`). Turn on **Open to LAN** so other devices on the same network, such as other computers, phones or virtual machines, can use the proxies through this computer's **LAN IP**.
+
+<TutorialVideo id="quan-ly-mang-lan" />
+
+## Turn on Open to LAN
+
+<Steps>
+
+1. On the **Static IP** screen, turn on the **Open to LAN** switch in the filter bar.
+
+2. If Windows asks for permission, click **Yes**. The tool opens Windows Firewall for the proxy ports.
+
+3. The tool reports *Opened to the LAN and allowed through Windows Firewall…*. The **HOST:PORT** column changes from `127.0.0.1` to the computer's LAN IP, for example `192.168.1.48`.
+
+4. Click <kbd>Copy</kbd>. The copied line already has the LAN IP; paste it straight into the other device.
+
+</Steps>
+
+When you turn the switch off, proxies go back to working on this computer only.
+
+<Aside type="caution" title="Other devices must use a user and password">
+Over the LAN, **only proxies with user/pass** work. A proxy with user/pass turned off still runs only on this computer. This stops other people on the same network from using your proxies without permission.
+</Aside>
+
+## Check the firewall
+
+Open **Settings** → **LAN & Windows Firewall**:
+
+| Status | Meaning |
+| --- | --- |
+| **This PC only** | Open to LAN is not on. |
+| **Firewall open** | Other devices can connect. |
+| **Firewall closed** | LAN is on but Windows is still blocking. Click <kbd>Open firewall</kbd>. |
+
+## Other devices cannot reach the proxy
+
+| Check | What to do |
+| --- | --- |
+| Are both devices on **the same network**? | Same modem/router, or the same Wi-Fi. A router's guest network usually stops devices from seeing each other. |
+| Firewall | See the section above. If your antivirus has its own firewall, open the ports there too. |
+| User and password | The proxy must have user/pass on, and the other device must enter them correctly. |
+| The LAN IP of the computer running the tool changed | See below. |
+
+<Aside type="tip" title="Keep the LAN IP fixed">
+The router may give the computer a **different LAN IP** after a restart, for example `.52` instead of `.48`. Then the proxies on other devices need the new host. To avoid this, open the router's admin page and **assign a fixed IP** (DHCP reservation) to the computer running Manager VPN.
+</Aside>

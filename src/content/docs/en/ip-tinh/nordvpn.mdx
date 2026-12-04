@@ -1,0 +1,86 @@
+---
+title: NordVPN
+description: Sign in to NordVPN with an access token or service credentials, pick servers by country, state or city, and get one proxy with its own IP per server.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Each NordVPN server is one proxy with **its own IP**. You can pick many countries at once, you do not need to run the NordVPN app, and your computer does not go through the VPN.
+
+<TutorialVideo id="ip-tinh-nordvpn" />
+
+## Sign in to NordVPN
+
+<Tabs>
+<TabItem label="Access token (easiest)">
+
+<Steps>
+
+1. In your browser, sign in to **Nord Account** → **NordVPN** → **Set up NordVPN manually** → **Generate new token**. Copy the token.
+
+2. In the tool, open the **Create static IP proxies** dialog and click the **NordVPN** tab.
+
+3. Paste the token into the **Paste access token** box and click <kbd>Sign in</kbd>.
+
+4. When you see the green line **Signed in to NordVPN**, you are done.
+
+</Steps>
+
+The tool uses the token **once** to get service credentials, then discards it. The token is not saved.
+
+</TabItem>
+<TabItem label="Service credentials">
+
+<Steps>
+
+1. On the same **Set up NordVPN manually** page, copy the **Service username** and **Service password**. These are **not** your Nord sign-in email and password.
+
+2. In the tool's **NordVPN** tab, click <kbd>Use service credentials</kbd>.
+
+3. Paste them into the **Service username** and **Service password** boxes and click <kbd>Sign in</kbd>.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+The tool checks them with Nord before saving. The password is encrypted on your computer.
+
+## Pick servers
+
+<Steps>
+
+1. Type a country name into the **Search country, e.g. United States, Vietnam, Japan** box. Each country shows how many servers it has.
+
+2. **Click the country name** to open the picker. On the left are the **states** or **cities**; on the right is each server with its **Server IP**, **City** and **Load** (how busy the server is).
+
+3. Tick the servers you want to create. Each server is one proxy. A server marked **added** already has a proxy; the tool does not create duplicates.
+
+4. Click <kbd>Done</kbd>. The cart on the right adds the servers you just picked.
+
+5. Click <kbd>Create N proxies</kbd> in the cart.
+
+</Steps>
+
+| Quick pick | What it does |
+| --- | --- |
+| Tick the box next to a country name | Selects **all** servers of that country. |
+| <kbd>Select all</kbd> | Selects servers of every country shown, up to 200 servers. |
+| <kbd>Clear all</kbd> | Clears every selected server. |
+
+<Aside type="caution" title="At most 10 NordVPN proxies on at once">
+One NordVPN account can use only **10 servers at once**. Nord rejects the 11th server. So:
+
+- If you create more than 10, the tool still saves all of them, but the extra proxies are set to **Off**. The cart warns you about this beforehand.
+- To turn on a Nord proxy that is off, turn off another Nord proxy. Nord frees the slot after a few minutes of no use.
+- The top of the **Static IP** screen always shows how many of the 10 are on.
+</Aside>
+
+## Sign out of NordVPN
+
+In the **NordVPN** tab, click <kbd>Sign out</kbd> next to the line **Signed in to NordVPN**. Nord proxies you created stay in the list but **do not run** until you sign in again.
+
+<Aside type="tip" title="Change the IP of a NordVPN proxy">
+Click <kbd>Change IP</kbd> on a Nord proxy row: the tool moves the proxy to **another server in the same country** and keeps the same port, user and password. See [Check, change IP, edit, delete](/en/quan-ly/thao-tac/).
+</Aside>

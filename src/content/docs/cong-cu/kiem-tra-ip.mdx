@@ -1,0 +1,55 @@
+---
+title: Kiểm tra IP
+description: Xem IP gốc nhà mạng, IP máy đang ra mạng, và tra cứu hàng loạt IP hoặc proxy - vị trí, nhà mạng, loại IP, độ trễ.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Màn hình **Kiểm tra IP** trả lời ba câu hỏi: IP thật của bạn là gì, máy đang ra mạng bằng IP nào, và một IP hoặc proxy bất kỳ nằm ở đâu, thuộc loại gì.
+
+<TutorialVideo id="cong-cu-kiem-tra-ip" />
+
+## IP của máy
+
+| Thẻ | Nghĩa |
+| --- | --- |
+| **IP gốc (nhà mạng)** | IP nhà mạng cấp cho máy, kể cả khi đang bật VPN. Tool **che sẵn** để chụp màn hình không lộ. Bấm <kbd>Hiện IP</kbd> để xem, <kbd>Che IP</kbd> để che lại. |
+| **IP máy đang ra mạng** | IP mà các app trên máy (không qua proxy của tool) đang dùng lúc này. Kiểm qua ip-api.com và Cloudflare 1.1.1.1. |
+
+Dưới thẻ, tool ghi *Máy đang ra mạng bằng IP gốc, không qua VPN* hoặc *Máy đang ra mạng qua VPN, trang web không thấy IP gốc*. Bấm <kbd>Kiểm lại</kbd> để kiểm lại.
+
+<Aside type="note">
+Dòng Cloudflare khác IP ở trên nghĩa là IP ra đổi theo từng kết nối. Hay gặp khi đang bật ExpressVPN ở tab [IP xoay](/ip-xoay/expressvpn/).
+</Aside>
+
+## Tra cứu IP hoặc proxy
+
+<Steps>
+
+1. Dán vào ô **IP hoặc proxy cần kiểm**, mỗi dòng một cái, tối đa 100 dòng. Nhận được:
+   - IP: `1.1.1.1`
+   - Proxy: `host:port`, `host:port:user:pass`, `http://user:pass@host:port`, `socks5://…`
+
+2. Dòng proxy không ghi `http://` hay `socks5://` thì chọn kiểu ở ô **Proxy không ghi kiểu thì là**.
+
+3. Bấm <kbd>Kiểm tra</kbd>.
+
+</Steps>
+
+Hàng **Thêm nhanh** có vài IP mẫu quen thuộc (như `1.1.1.1`, `8.8.8.8`), bấm để thêm vào danh sách.
+
+Bảng kết quả có các cột **Đầu vào**, **IP ra**, **Loại**, **Vị trí**, **Nhà mạng**, **Độ trễ**.
+
+## Cột Loại
+
+| Loại | Nghĩa |
+| --- | --- |
+| **Nhà mạng** | IP dân dụng của nhà mạng. Trang web ít nghi ngờ nhất. |
+| **Mạng di động** | IP của nhà mạng di động (3G/4G/5G). |
+| **Máy chủ / VPN** | IP của trung tâm dữ liệu, máy chủ hoặc VPN. Nhiều trang web nhận ra loại IP này. |
+| **Proxy / VPN** | IP bị đánh dấu là proxy hoặc VPN. |
+
+<Aside type="caution">
+Vị trí và nhà mạng lấy từ ip-api.com, là **ước tính**. Tool không lưu IP gốc và chỉ gửi IP tới ip-api.com và Cloudflare để tra.
+</Aside>

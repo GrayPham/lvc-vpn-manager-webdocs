@@ -1,0 +1,46 @@
+---
+title: Urban VPN
+description: Tạo proxy miễn phí từ máy chủ Urban VPN, không cần tài khoản. Chọn nước, chọn số proxy mỗi nước rồi tạo.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Urban VPN là nguồn proxy **miễn phí**, không cần tài khoản hay cài app. Có khoảng 85 nước. Hợp để thử nhanh hoặc cần IP nhiều nước mà chưa mua VPN.
+
+<TutorialVideo id="ip-tinh-urban" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Mở **Tạo proxy IP tĩnh** → tab **Urban VPN**. Tool tự tải danh sách nước.
+
+2. Gõ tên nước vào ô tìm, tick các nước muốn lấy IP.
+
+3. Ở giỏ bên phải, chỉnh **Proxy mỗi nước** bằng nút <kbd>−</kbd> và <kbd>+</kbd>, từ 1 tới 100.
+
+4. Bấm <kbd>Tạo N proxy</kbd>.
+
+5. Chờ trạng thái lên **Sống**, rồi bấm <kbd>Copy</kbd> để dùng.
+
+</Steps>
+
+Danh sách nước không hiện, hoặc muốn tải lại, bấm <kbd>Làm mới danh sách</kbd> ở dòng ghi chú dưới danh sách.
+
+## Mỗi nước có bao nhiêu IP
+
+Mỗi nước Urban chỉ có một số máy chủ, **mỗi máy chủ một IP**. Nếu bạn chọn **Proxy mỗi nước** lớn hơn số máy chủ của nước đó, các proxy dư sẽ **trùng IP** với proxy khác. Giỏ báo trước, ví dụ *Algeria chỉ có 3 máy chủ*.
+
+Bấm <kbd>Đổi IP</kbd> trên dòng proxy Urban để chuyển sang máy chủ khác cùng nước.
+
+## Lưu ý khi dùng nguồn miễn phí
+
+<Aside type="caution" title="Có thể chậm, có thể bị giới hạn">
+- Độ trễ thường cao hơn VPN trả phí, có máy chủ vài giây.
+- Urban giới hạn số lần gọi từ một máy. Khi bị giới hạn, nhật ký báo **Too many requests** và tool **tự nghỉ 10 phút** rồi mới gọi lại.
+- Đừng tắt mở tool liên tục: mỗi lần mở có thể gọi lại Urban. Mở một lần và để yên vài phút.
+- Nguồn này có thể đổi hoặc ngừng bất cứ lúc nào mà không báo trước. Đừng dùng cho việc cần ổn định lâu dài.
+</Aside>
+
+Proxy Urban báo **Sống** mà phần mềm vẫn không vào được mạng: mở [Nhật ký](/quan-ly/nhat-ky/) xem có dòng *Too many requests* không. Có thì chờ hết giới hạn rồi bấm <kbd>Kiểm</kbd> lại.

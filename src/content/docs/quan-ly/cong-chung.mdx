@@ -1,0 +1,67 @@
+---
+title: Cổng chung
+description: Một cổng proxy gom nhiều IP tĩnh. Phần mềm chỉ nhập một proxy mà vẫn ra nhiều IP, đổi theo từng kết nối hoặc giữ mỗi IP vài phút.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+**Cổng chung** là một proxy duy nhất đứng trước nhiều proxy IP tĩnh. Phần mềm chỉ cần nhập **một** proxy, mỗi kết nối mới sẽ đi qua một IP khác trong nhóm. Hợp với tool chỉ cho nhập một proxy mà bạn muốn xoay IP.
+
+<TutorialVideo id="quan-ly-cong-chung" />
+
+## Tạo cổng chung
+
+<Steps>
+
+1. Tạo trước vài proxy IP tĩnh và để chúng **Sống**. Nên cho chúng vào một [nhóm](/quan-ly/nhom/).
+
+2. Ở màn hình **IP tĩnh**, bấm <kbd>Cổng chung</kbd> ở góc phải.
+
+3. Ở ô **Gom IP từ**, chọn **Mọi proxy IP tĩnh (OpenVPN và Nord)** hoặc một **Nhóm …**. Dòng bên dưới ghi có bao nhiêu đường, bao nhiêu đang sống.
+
+4. Ở ô **Đổi IP**, chọn cách xoay. Xem bảng dưới.
+
+5. Chọn loại proxy và user/pass cho cổng chung.
+
+6. Bấm <kbd>Tạo cổng chung</kbd>. Một dòng **Cổng chung** mới hiện trong danh sách, tab **Cổng chung**.
+
+7. Bấm <kbd>Copy</kbd> trên dòng đó và dán vào phần mềm như proxy thường.
+
+</Steps>
+
+## Cách đổi IP
+
+| Lựa chọn | Hoạt động |
+| --- | --- |
+| **Mỗi kết nối một IP (xoay)** | Mỗi kết nối mới đi qua IP kế tiếp trong nhóm. Đường hỏng thì bỏ qua. |
+| **Giữ một IP N phút rồi đổi** | Mọi kết nối trong N phút (1 đến 120) đi qua cùng một IP, hết giờ chuyển sang IP kế tiếp. Đường đang dùng hỏng thì tự chuyển sang đường khác. |
+
+<Aside type="caution" title="IP đổi theo kết nối, không theo trang">
+Trình duyệt thường **giữ kết nối cũ** để tải trang nhanh hơn. Vì vậy với kiểu xoay, tải lại trang có thể vẫn ra IP cũ. IP chỉ đổi khi phần mềm mở **kết nối mới**. Cần mỗi trang một IP chắc chắn, hãy để phần mềm đóng kết nối cũ, hoặc dùng mỗi profile một proxy IP tĩnh riêng.
+</Aside>
+
+## Cổng chung gom được proxy nào
+
+| Gom được | Không gom được |
+| --- | --- |
+| Proxy OpenVPN: ExpressVPN, HMA VPN, Surfshark OpenVPN | Surfshark WireGuard |
+| Proxy NordVPN, **tối đa 10** (giới hạn của Nord) | Urban VPN |
+
+Chỉ proxy **đang bật** mới được gom. Không tạo được cổng chung thì hộp thoại ghi rõ lý do, ví dụ chưa có proxy loại này đang bật.
+
+## Trạng thái của cổng chung
+
+| Trạng thái | Ý nghĩa |
+| --- | --- |
+| **Sống N/M** | N trên M đường đang sống. Rê chuột để xem kiểu đổi IP. |
+| **Đang nối** | Chưa đường nào sống, đang chờ. |
+| **Chưa có đường** | Nhóm chưa có proxy IP tĩnh nào đang bật. |
+
+## Sửa cổng chung
+
+Chuột phải dòng cổng chung → **Sửa cổng chung…**. Đổi nhóm gom IP hoặc cách đổi IP, rồi bấm <kbd>Lưu</kbd>. Cổng, user và mật khẩu giữ nguyên.
+
+<Aside type="tip">
+Thêm proxy vào nhóm, hoặc bật thêm proxy, thì cổng chung tự gom thêm. Không cần tạo lại.
+</Aside>

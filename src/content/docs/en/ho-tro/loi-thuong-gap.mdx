@@ -1,0 +1,77 @@
+---
+title: Common problems
+description: How to fix common problems - proxies failing or dropping all at once, NordVPN 407, Urban VPN rate limits, other devices cannot reach the proxy, port already in use.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Before asking for support, look for your problem here. If it is not listed, open the [Log](/en/quan-ly/nhat-ky/), click <kbd>Copy log</kbd> and send it to the [Zalo group](/en/ho-tro/lien-he/).
+
+## Proxies
+
+### A proxy shows Error or stays on Connecting
+
+1. Click <kbd>Check</kbd> on that row to check again.
+2. Turn the proxy's switch off and on again.
+3. If it still fails, click <kbd>Change IP</kbd> to move to another server.
+4. Open **Log & speed test…** (right-click the proxy row) to see the reason.
+
+### Many proxies drop at the same time
+
+This is often because **the Windows clock is wrong**. Encrypted VPN connections need the correct time; if the clock is off, they drop in bulk.
+
+Open **Windows Settings** → **Time & language** → **Date & time**, turn on **Set time automatically** and click **Sync now**. Then turn the proxies off and on again.
+
+If the time is correct, check whether your computer's network is unstable, or whether your VPN plan has expired.
+
+### The proxy is live in the tool but the software cannot connect
+
+| Check | What to do |
+| --- | --- |
+| Correct format | Check whether the software needs `host:port:user:pass` or `user:pass@host:port`. See [Copy and use a proxy](/en/quan-ly/dung-proxy/). |
+| Correct type | A SOCKS5 proxy set as HTTP in the software (or the other way round) will not work. |
+| Used on another device | [Open to LAN](/en/quan-ly/mang-lan/) must be on and the proxy must have user/pass. |
+| Port, user or password changed | The software must be updated to match. |
+
+### The proxy port or host changed
+
+- **The host changed** (for example from `192.168.1.48` to `192.168.1.52`): the router gave the computer a different LAN IP. Assign a fixed IP to the computer in the router. See [LAN access](/en/quan-ly/mang-lan/#other-devices-cannot-reach-the-proxy).
+- **A message says the port is held by another program**: usually another Manager VPN window is still open. Close it, then close and reopen the tool.
+
+## VPN providers
+
+### NordVPN: the 11th proxy does not run and shows 407
+
+NordVPN allows **at most 10 servers at once** per account. Turn off some other Nord proxies. Nord frees the slot of a proxy you just turned off after a few minutes. See [NordVPN](/en/ip-tinh/nordvpn/).
+
+### ExpressVPN: many proxies exit with the same IP
+
+Each ExpressVPN location has only **2 to 4 servers**. Creating many proxies at the same location gives duplicate IPs. Spread them across several locations. See [ExpressVPN](/en/ip-tinh/expressvpn/).
+
+### Urban VPN shows Too many requests
+
+Urban limits the number of registrations from one computer. The tool **pauses for 10 minutes** by itself and then tries again. Do not keep clicking Create during this time. See [Urban VPN](/en/ip-tinh/urban-vpn/).
+
+### Urban VPN: many proxies with the same IP
+
+If you create more proxies than the number of Urban servers in that country, IPs repeat. The tool warns you in the cart when this happens.
+
+## Rotating IP tab
+
+| Message | What to do |
+| --- | --- |
+| *Proxies stopped to protect your real IP. Reconnecting.* | ExpressVPN just dropped. The tool blocks the proxies so your real IP is not exposed. Wait a few seconds. |
+| *The NordVPN app is running, so rotating proxies currently exit with NordVPN IPs* | Click <kbd>Use ExpressVPN</kbd>. |
+| The ExpressVPN app is not found | Go to **Settings** → **VPN app folder** to choose it again. |
+
+## Sign-in and updates
+
+| Situation | What to do |
+| --- | --- |
+| Cannot sign in | Check your network. The account must have an active Manager VPN plan at tool.lvcmedia.vn. |
+| Settings or VPN accounts are lost after opening the tool | You may have just opened an **old version**. Always open the latest version. See [Update the tool](/en/bat-dau/cap-nhat/). |
+| Windows shows a blue screen during install | Click **More info**, then **Run anyway**. See [Install the tool](/en/bat-dau/cai-dat/). |
+
+<Aside type="tip">
+When reporting a problem, include the tool **version** (see **Settings** → **Version & support**), a **screenshot** of the failing proxy row, and the **log**. Hide users, passwords and the API key before sending.
+</Aside>

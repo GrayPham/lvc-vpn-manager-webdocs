@@ -1,0 +1,69 @@
+---
+title: ExpressVPN
+description: Create ExpressVPN static IP proxies with an OpenVPN account, one fixed IP per server, without running the ExpressVPN app.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+In the Static IP tab, each ExpressVPN proxy is its own OpenVPN route pinned to **one server**, so it has **one fixed IP**. You do not need to run the ExpressVPN app, and your computer does not go through the VPN.
+
+If you need an IP that keeps changing, use the [Rotating IP](/en/ip-xoay/expressvpn/) tab instead of this page.
+
+<TutorialVideo id="ip-tinh-expressvpn" />
+
+## Get your OpenVPN account
+
+1. Sign in at **expressvpn.com** in your browser.
+2. Go to **Set up other devices** → **Manual Configuration** → **OpenVPN**.
+3. Copy the **Username** and **Password** shown there. These are not your ExpressVPN sign-in email and password.
+
+## Step by step
+
+<Steps>
+
+1. Open **Create static IP proxies** → the **ExpressVPN** tab.
+
+2. Paste them into the **OpenVPN user** and **OpenVPN password** boxes, then click <kbd>Save</kbd>. When you see the green line **ExpressVPN OpenVPN account saved**, you are done. The account is encrypted on your computer.
+
+3. Search for and tick the locations you want. Click a country name to pick individual cities.
+
+4. Read the **Servers (IPs) per location** line below: how many servers each location has and how many are already used.
+
+5. Click <kbd>Create N proxies</kbd> in the cart on the right.
+
+6. Wait for the status to turn **Live**. The tool checks the IP once and saves it.
+
+</Steps>
+
+## Each location has only a few IPs
+
+Each ExpressVPN location has only **2 to 4 servers**, one IP per server. The tool **does not create duplicate IPs**: when a location has used all its servers, the tool stops there and says *The tool only creates routes until servers run out, so IPs don't repeat*.
+
+For more IPs, **pick more locations**, for example more cities in the US.
+
+<Aside type="tip">
+Open the city picker and click a location to see details: **Servers (IPs) at this location**, **Already has a proxy**, **Will create if picked**.
+</Aside>
+
+## Import .ovpn files (alternative)
+
+If you want to use the exact config files downloaded from ExpressVPN:
+
+<Steps>
+
+1. Save your OpenVPN account first, as above.
+
+2. Click <kbd>Import .ovpn files instead of picking locations</kbd>.
+
+3. Click <kbd>Choose ExpressVPN .ovpn files</kbd> and choose one or more files. Each file is one location.
+
+4. Click <kbd>Back to picking locations</kbd> to return to the normal way of picking.
+
+</Steps>
+
+Download the `.ovpn` files from the same **Manual Configuration** → **OpenVPN** page on expressvpn.com.
+
+<Aside type="caution" title="Device limit of your ExpressVPN plan">
+ExpressVPN limits how many devices can connect at once, depending on your plan. **Each proxy counts as one device.** If you create more than your device limit, the extra proxies show **VPN route error**. Turn off or delete some ExpressVPN proxies to free slots.
+</Aside>

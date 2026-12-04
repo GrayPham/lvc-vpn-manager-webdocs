@@ -1,0 +1,71 @@
+---
+title: List and status
+description: Read the proxy table on the Static IP screen, the meaning of each column and status, and how to filter and search proxies.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **Static IP** screen lists every static IP proxy, from every VPN provider, in **one shared table**.
+
+<TutorialVideo id="quan-ly-danh-sach" />
+
+## Top of the screen
+
+- The **Static IP** title line with the number of **proxies**, and how many are **live**, **connecting** and in **error**.
+- When you have NordVPN proxies, a line reminds you how many of the **10** allowed Nord proxies are on.
+- The row of platform tabs: **All**, **NordVPN**, **Surfshark**, **ExpressVPN**, **HMA VPN**, **Urban VPN**, **Shared port**. The number on a tab is the number of proxies; the small colored dot is the number that are live.
+- On the right: <kbd>Shared port</kbd>, <kbd>Custom account</kbd>, <kbd>Create static IP proxies</kbd>.
+
+## Columns
+
+| Column | Meaning |
+| --- | --- |
+| **PLATFORM** | The proxy's VPN provider: Nord, Surfshark, Express, HMA, Urban, Shared port. Hover over the label to see the type, **HTTP** or **SOCKS5**. Proxies in a group also show the small group name next to it. |
+| **HOST:PORT** | The address to enter in your software. **Double-click** to change the port. |
+| **USER** | The proxy login user. The padlock icon turns user/pass on or off. |
+| **ACTIONS** | On/off switch, <kbd>Copy</kbd>, <kbd>Check</kbd>, <kbd>Change IP</kbd>, <kbd>Delete</kbd>, <kbd>Edit</kbd>, and the **⋮** button for more actions. |
+| **EXIT IP** | The IP websites see through the proxy. Shows a **Keeps IP** or **Rotating** tag after you [measure IP hold](/en/quan-ly/thao-tac/#measure-ip-hold). |
+| **COUNTRY** | The country code of the exit IP. Two codes such as `VN/SG` mean the IP lookup services disagree. |
+| **CITY** | The city estimated by the IP lookup service. |
+| **ISP** | The ISP or data center of the exit IP. |
+| **LATENCY** | The time of one check through the proxy, in ms. |
+| **NOTE** | Your own free-form note, for example the name of the account using the proxy. |
+| **STATUS** | Whether the proxy works. See the table below. |
+
+## Status meanings
+
+| Status | Meaning | What to do |
+| --- | --- | --- |
+| **Live** | The proxy works. | Nothing. |
+| **Live N/M** | Shared port: N of M routes are live. | Nothing, as long as N is greater than 0. |
+| **Connecting** | The VPN route is being set up. | Wait a few seconds. |
+| **Rejected, retrying** | The VPN provider rejected the login; the tool retries by itself. | If it lasts, check the OpenVPN user and password. |
+| **VPN route error** | The route could not be set up. | Hover to see the reason, and open the [Log](/en/quan-ly/nhat-ky/). |
+| **Error** | The last check could not get through the proxy. | Click <kbd>Check</kbd> again, or <kbd>Change IP</kbd>. |
+| **No routes** | The shared port has no static IP proxy turned on. | Turn on or create proxies in the shared port's group. |
+| **Port in use** | Another program is holding the port. | Close that program, or change the proxy's port. |
+| **Not running** | The WireGuard route could not start. | Check the Log, and try turning the proxy off and on again. |
+| **Off** | You turned the proxy off. | Turn on the switch in the Actions column. |
+
+<Aside type="tip" title="The tool keeps proxies alive">
+In [Settings](/en/cong-cu/cai-dat/), **Static IP health check** makes the tool check periodically. If a route fails 2 times in a row, the tool reconnects it to **the same server** to keep the IP, then reports *The route on port … failed twice in a row; the tool reconnected it to the same server*.
+</Aside>
+
+## Filter and search
+
+The filter bar right above the table:
+
+| Box | What it does |
+| --- | --- |
+| **Search IP, port, user, country…** | Type part of an IP, port, user or country code. |
+| **All statuses** | Shows only **Live**, **Connecting**, **Error** or **Off**. |
+| **All groups** | Shows only one group, or **Ungrouped**. See [Proxy groups](/en/quan-ly/nhom/). |
+| **All locations** | Shows only the proxies of one country. |
+| <kbd>Reset</kbd> | Clears every filter. |
+
+On the right of the filter bar: <kbd>Log</kbd>, <kbd>Check all</kbd> (checks every proxy shown), <kbd>Copy all</kbd> (copies every proxy shown, one proxy per line).
+
+## Proxies with duplicate IPs
+
+When two proxies exit with **the same IP**, a warning line appears above the table: *N proxies share an IP with another proxy*, with their ports. Click <kbd>Select N extra proxies to delete</kbd> to have the tool tick the extra proxies, then delete them if you want one IP per proxy.

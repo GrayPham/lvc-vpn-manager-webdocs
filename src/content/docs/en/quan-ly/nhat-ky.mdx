@@ -1,0 +1,56 @@
+---
+title: Logs and speed test
+description: See what the tool did with each proxy and where errors are, measure latency and speed through a proxy, and copy the log to send to support.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The log records everything the tool does: connecting the VPN, checking, changing IPs, reconnecting by itself, and errors. When a proxy does not work, this is the first place to look.
+
+<TutorialVideo id="quan-ly-nhat-ky" />
+
+## Open the log
+
+| To see | How to open |
+| --- | --- |
+| Every event in the tool | Click <kbd>Log</kbd> in the filter bar. The **Activity log** dialog opens. |
+| One specific proxy | Right-click the proxy row → **Log & speed test…**. The **Log & speed · port …** dialog opens. |
+
+## Connection check and speed test
+
+In a proxy's dialog:
+
+<Steps>
+
+1. Click <kbd>Check</kbd> in the **Connection check** section. The tool shows **Exit IP**, **Country**, **City**, **ISP** and **Latency**.
+
+2. Click <kbd>Speed test</kbd>. Wait 10 to 30 seconds. The tool shows **Latency**, **Download** and **Upload** through the proxy.
+
+</Steps>
+
+If the proxy is off or still connecting, the tool says *The proxy is not ready to check*.
+
+## Reading the log
+
+The log section has two tabs:
+
+| Tab | Contents |
+| --- | --- |
+| **Tool log** | Events written by the tool, easy to read. For example *VPN server in use: …*, *Change IP: …*, and warnings. |
+| **OpenVPN log** | The raw log of the OpenVPN route, only for OpenVPN proxies. Meant for support staff. |
+
+Buttons in the corner of the log section: <kbd>Refresh</kbd>, <kbd>Copy log</kbd>, <kbd>Clear</kbd>.
+
+<Aside type="tip" title="Send the log to support">
+When something goes wrong, click <kbd>Copy log</kbd> and paste it into the Zalo support group, with a screenshot of the failing proxy row. The log does not contain your VPN password, but check it before sending.
+</Aside>
+
+## Common log lines
+
+| Log line | Meaning |
+| --- | --- |
+| *VPN server in use: …* | The route is connected; shows the IP of the pinned server. |
+| *Change IP: …* | The tool changed the proxy's server. |
+| *Change IP failed…* | That country or location has no other servers. Pick another location. |
+| *Urban VPN: … Too many requests* | Urban is rate-limiting this computer. The tool pauses for 10 minutes. See [Urban VPN](/en/ip-tinh/urban-vpn/). |

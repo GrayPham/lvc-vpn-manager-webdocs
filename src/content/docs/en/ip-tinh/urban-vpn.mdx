@@ -1,0 +1,46 @@
+---
+title: Urban VPN
+description: Create free proxies from Urban VPN servers, no account needed. Pick countries, choose the number of proxies per country, then create.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Urban VPN is a **free** proxy source. It needs no account and no app. It has about 85 countries. It is good for a quick test, or when you need IPs in many countries but have not bought a VPN yet.
+
+<TutorialVideo id="ip-tinh-urban" />
+
+## Step by step
+
+<Steps>
+
+1. Open **Create static IP proxies** → the **Urban VPN** tab. The tool loads the country list by itself.
+
+2. Type a country name into the search box and tick the countries you want IPs from.
+
+3. In the cart on the right, set **Proxies per country** with the <kbd>−</kbd> and <kbd>+</kbd> buttons, from 1 to 100.
+
+4. Click <kbd>Create N proxies</kbd>.
+
+5. Wait for the status to turn **Live**, then click <kbd>Copy</kbd> to use it.
+
+</Steps>
+
+If the country list does not appear, or you want to reload it, click <kbd>Refresh list</kbd> in the note line below the list.
+
+## How many IPs each country has
+
+Each Urban country has only a limited number of servers, **one IP per server**. If you set **Proxies per country** higher than the number of servers in that country, the extra proxies will **share an IP** with other proxies. The cart warns you beforehand, for example *Algeria has only 3 servers*.
+
+Click <kbd>Change IP</kbd> on an Urban proxy row to move it to another server in the same country.
+
+## Notes on using a free source
+
+<Aside type="caution" title="May be slow, may be rate-limited">
+- Latency is usually higher than paid VPNs; some servers take a few seconds.
+- Urban limits the number of requests from one computer. When you hit the limit, the log shows **Too many requests** and the tool **pauses for 10 minutes** before trying again.
+- Do not keep closing and opening the tool: each start may call Urban again. Open it once and leave it for a few minutes.
+- This source may change or stop at any time without notice. Do not use it for anything that needs to stay stable long-term.
+</Aside>
+
+If an Urban proxy shows **Live** but your software still cannot get online, open the [Log](/en/quan-ly/nhat-ky/) and look for a *Too many requests* line. If there is one, wait until the limit ends, then click <kbd>Check</kbd> again.

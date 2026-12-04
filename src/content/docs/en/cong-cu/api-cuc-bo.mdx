@@ -1,0 +1,160 @@
+---
+title: Local API
+description: Call Manager VPN from a tool, bot or script on the same computer - get the proxy list, change IPs, reconnect the VPN, create Urban VPN proxies.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Manager VPN runs an **HTTP API on your own computer** so your tools, bots or scripts can get proxies and change IPs without clicking.
+
+<TutorialVideo id="cong-cu-api" />
+
+## Address and key
+
+<Steps>
+
+1. Open **Settings** → the **Local API** section.
+
+2. See the **API address**, for example `http://127.0.0.1:28080`. The tool uses the first free port from 28080 to 28099.
+
+3. Click <kbd>Show key</kbd>, then <kbd>Copy</kbd> to get the **API key**.
+
+</Steps>
+
+Opening the API address in a browser shows a **help page** (no key needed). Every other path **requires the key**, sent in one of three ways:
+
+| Method | Example |
+| --- | --- |
+| `Authorization` header (recommended) | `Authorization: Bearer YOUR_API_KEY` |
+| `X-API-Key` header | `X-API-Key: YOUR_API_KEY` |
+| Query parameter | `?key=YOUR_API_KEY` |
+
+<Aside type="caution" title="Call only from this computer">
+The API only accepts requests to `127.0.0.1` or `localhost`, and **does not allow web pages in a browser to call it**. Call it with cURL, Python, Node, a Telegram bot… running on the same computer.
+</Aside>
+
+## Examples
+
+<Tabs>
+<TabItem label="cURL">
+
+```bash
+curl -H "Authorization: Bearer YOUR_API_KEY" "http://127.0.0.1:28080/api/proxies?enabled=true&format=text"
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+import requests
+
+API = "http://127.0.0.1:28080"
+H = {"Authorization": "Bearer YOUR_API_KEY"}
+
+proxies = requests.get(f"{API}/api/proxies", params={"enabled": "true"}, headers=H).json()
+for p in proxies["data"]:
+    print(p["port"], p["line"])
+
+# Change the IP of the proxy on port 30001, keeping the port, user and password
+print(requests.get(f"{API}/api/change_ip", params={"port": 30001}, headers=H).json())
+```
+
+</TabItem>
+<TabItem label="Node.js">
+
+```js
+const API = "http://127.0.0.1:28080";
+const H = { Authorization: "Bearer YOUR_API_KEY" };
+
+const res = await fetch(`${API}/api/proxy?port=30001&format=url`, { headers: H });
+console.log(await res.text()); // http://user:pass@127.0.0.1:30001
+```
+
+</TabItem>
+</Tabs>
+
+## Endpoints
+
+Every endpoint uses **GET**. The result is JSON with `success`; on error it has `error`.
+
+### `/api/status`
+
+Tool status: `state` (VPN status of the Rotating IP tab), `provider`, `publicIp`, `lanIp`, `networkLock`, `totalProxies`, `enabledProxies`, `busyPorts`, `error`.
+
+### `/api/proxies`
+
+The proxy list. Each proxy has `id`, `port`, `kind`, `enabled`, `auth`, `user`, `pass`, `line` (`host:port:user:pass`), `url`, `source`, `note`, `group`.
+
+| Parameter | Example | Meaning |
+| --- | --- | --- |
+| `kind` | `kind=socks5` | Only HTTP or only SOCKS5. |
+| `enabled` | `enabled=true` | Only proxies that are on (or `false`: off). |
+| `group` | `group=Client A` | Only the proxies of one [group](/en/quan-ly/nhom/). |
+| `format` | `format=text` | Returns plain text, one `host:port:user:pass` proxy per line. |
+
+### `/api/proxy`
+
+One proxy. Select it with **one** of:
+
+| Parameter | Meaning |
+| --- | --- |
+| `port=30001` | The proxy on this port. |
+| `id=12` | The proxy with this id. |
+| `index=0` | The Nth proxy among proxies that are **on**, counting from 0. |
+
+With no parameter, it returns the first proxy that is on. Add `format=text` to get a `host:port:user:pass` line, or `format=url` to get `http://user:pass@host:port`.
+
+### `/api/change_ip` (or `/api/rotate`)
+
+Changes the IP and **keeps the same port, user and password**. How the IP changes for each VPN provider is the same as the [Change IP](/en/quan-ly/thao-tac/#change-ip) button.
+
+| Parameter | Meaning |
+| --- | --- |
+| `port=30001` | Changes the IP of the proxy on this port. |
+| `id=12,15,20` | Changes the IP of the proxies with these ids, separated by commas. |
+| None | If ExpressVPN is in use in the Rotating IP tab: reconnects to get a new IP. Otherwise changes the IP of **every static IP proxy that is on**. |
+
+The result has `changed` (number of proxies changed) and `skipped` (number of proxies skipped, usually because no other server is left).
+
+<Aside type="caution">
+Calling `/api/change_ip` with no parameter can change the IP of **all** static IP proxies at once. To change one proxy, always pass `port` or `id`.
+</Aside>
+
+### `/api/reconnect`
+
+Reconnects the VPN in the Rotating IP tab.
+
+### `/api/urban/countries`
+
+The list of countries where Urban VPN has servers.
+
+### `/api/urban/create`
+
+Creates [Urban VPN](/en/ip-tinh/urban-vpn/) proxies.
+
+| Parameter | Default | Meaning |
+| --- | --- | --- |
+| `country` | `US` | Country code, from `/api/urban/countries`. |
+| `count` | `1` | Number of proxies to create. |
+| `kind` | `http` | `http` or `socks5`. |
+| `auth` | `true` | `false` to create proxies without user/pass, usable on this computer only. |
+
+Example: `/api/urban/create?country=JP&count=3&kind=socks5`. The result has `created`, the number of proxies created.
+
+### `/api/ip`
+
+The computer's real ISP IP.
+
+## Error codes
+
+| Code | Meaning |
+| --- | --- |
+| `401` | Missing or wrong API key. Or the tool has just started; wait a few seconds. |
+| `403` | Called from an address other than `127.0.0.1`/`localhost`, or called from a web page. |
+| `404` | Proxy not found. |
+| `400` / `500` | Could not do it; read `error` for the reason. |
+
+<Aside type="danger" title="Keep the API key secret">
+Anyone with the key can change IPs, disconnect the VPN and get the proxy list with users and passwords. Do not put the key in code you share publicly. If the key leaks, go to **Settings** → <kbd>New key</kbd>.
+</Aside>

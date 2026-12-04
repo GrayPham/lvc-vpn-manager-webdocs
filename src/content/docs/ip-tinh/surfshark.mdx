@@ -1,0 +1,85 @@
+---
+title: Surfshark
+description: Tạo proxy Surfshark bằng tài khoản OpenVPN (nhiều IP mỗi vị trí) hoặc file WireGuard (một proxy mỗi vị trí).
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Surfshark có hai kiểu nối. Chọn ở nút **Kiểu nối Surfshark** đầu tab **Surfshark**.
+
+| Kiểu nối | Mỗi vị trí | Cần |
+| --- | --- | --- |
+| **OpenVPN** (nút ghi *OpenVPN qua Ubuntu*) | Nhiều proxy, mỗi proxy ghim một máy chủ, đỡ trùng IP | User và mật khẩu OpenVPN của Surfshark |
+| **WireGuard** | Một proxy | File `.conf` WireGuard tải từ Surfshark |
+
+<Aside type="note">
+Từ bản 0.3.4, đường OpenVPN chạy thẳng trên Windows, **không cần cài Ubuntu hay WSL** nữa, dù nút vẫn ghi *OpenVPN qua Ubuntu*.
+</Aside>
+
+<TutorialVideo id="ip-tinh-surfshark" />
+
+## Thiết lập
+
+<Tabs>
+<TabItem label="OpenVPN (khuyên dùng)">
+
+<Steps>
+
+1. Trên trình duyệt, vào **my.surfshark.com** → **Manual setup** → **OpenVPN** → tab **Credentials**. Copy **Username** và **Password** ở đó. Đây không phải email đăng nhập Surfshark.
+
+2. Trong tool, mở **Tạo proxy IP tĩnh** → tab **Surfshark** → bấm **OpenVPN qua Ubuntu**.
+
+3. Dán vào ô **User OpenVPN** và **Mật khẩu OpenVPN**, bấm <kbd>Lưu</kbd>.
+
+4. Thấy dòng xanh **Đã lưu tài khoản OpenVPN Surfshark** là xong. Tool tự tải cấu hình các vị trí.
+
+</Steps>
+
+Muốn đổi tài khoản, bấm <kbd>Đổi</kbd> cạnh dòng xanh.
+
+</TabItem>
+<TabItem label="WireGuard">
+
+<Steps>
+
+1. Trên **my.surfshark.com** → **Manual setup** → **WireGuard**, tạo một cặp khóa rồi tải file `.conf` của **một vị trí bất kỳ**.
+
+2. Trong tool, tab **Surfshark** → bấm **WireGuard** → <kbd>Chọn file .conf</kbd>, chọn file vừa tải.
+
+3. Nếu file chưa có khóa riêng, tool hiện ô **Dán khóa riêng, dán cả 2 mã cũng được**. Dán khóa riêng (private key) rồi bấm <kbd>Dùng khóa này</kbd>.
+
+4. Thấy dòng xanh **Đã có file WireGuard Surfshark** là xong.
+
+</Steps>
+
+Một file dùng cho mọi vị trí. Bấm <kbd>Xóa file</kbd> để gỡ file khỏi tool; proxy đã tạo vẫn giữ.
+
+</TabItem>
+</Tabs>
+
+## Chọn vị trí
+
+<Steps>
+
+1. Gõ tên nước hoặc thành phố vào ô tìm, ví dụ *Việt Nam*, *Tokyo*.
+
+2. Nước chỉ có một vị trí: tick thẳng ô của nước đó. Nước có nhiều thành phố: **bấm vào tên nước** để mở cửa sổ chọn thành phố, tick rồi bấm <kbd>Xong</kbd>.
+
+3. Bấm <kbd>Tạo N proxy</kbd> ở giỏ bên phải.
+
+</Steps>
+
+Vị trí gắn nhãn **ảo** có máy chủ đặt ở nước khác, nhưng IP đăng ký theo nước đó.
+
+## Trạng thái riêng của Surfshark
+
+| Trạng thái | Ý nghĩa và cách xử lý |
+| --- | --- |
+| **Đang nối** | Đường OpenVPN đang dựng. Chờ vài giây. |
+| **Bị từ chối, đang thử lại** | Surfshark từ chối đăng nhập, tool tự thử lại. Kéo dài thì kiểm tra lại user và mật khẩu OpenVPN ở trang Credentials. |
+| **Lỗi đường VPN** | Không dựng được đường. Rê chuột lên trạng thái để xem lý do, hoặc mở [Nhật ký](/quan-ly/nhat-ky/). |
+
+<Aside type="caution">
+Mỗi proxy OpenVPN là một kết nối tới Surfshark. Gói Surfshark thường cho nhiều thiết bị, nhưng tạo quá nhiều proxy cùng lúc có thể bị từ chối bớt.
+</Aside>

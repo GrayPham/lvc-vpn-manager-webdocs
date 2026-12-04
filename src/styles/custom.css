@@ -1,0 +1,95 @@
+:root {
+	/* Màu Manager VPN: vàng của nút chính "Tạo proxy" trong tool (#f5b000). */
+	--sl-color-accent-low: #3a2c05;
+	--sl-color-accent: #f5b000;
+	--sl-color-accent-high: #ffd76a;
+	/* Chữ đặt trên nền màu chủ đạo (nút, nhãn ngôn ngữ đang chọn). */
+	--lvc-on-accent: #1a1405;
+
+	/* Sidebar — giao diện tối: nâu đen như thanh bên của tool, chữ sáng ấm. */
+	--lvc-nav-bg: #17140d;
+	--lvc-nav-text: #f3ecdc;
+	--lvc-nav-muted: #a49a85;
+	--lvc-nav-icon: #ffc83d;
+	--lvc-nav-hover: rgba(255, 255, 255, 0.06);
+	--lvc-nav-active: rgba(245, 176, 0, 0.2);
+	--lvc-nav-active-text: #ffd76a;
+	--lvc-nav-border: rgba(255, 255, 255, 0.1);
+	--lvc-nav-card: rgba(255, 255, 255, 0.04);
+}
+:root[data-theme='light'] {
+	/* Nền trắng: dùng vàng đậm cho chữ và nút để đủ tương phản. */
+	--sl-color-accent-low: #fff1c4;
+	--sl-color-accent: #9a5b00;
+	--sl-color-accent-high: #4d2e00;
+	--lvc-on-accent: #ffffff;
+
+	/* Sidebar — giao diện sáng: kem vàng rất nhạt, cùng tông với nền trắng. */
+	--lvc-nav-bg: #fffaec;
+	--lvc-nav-text: #3a2f14;
+	--lvc-nav-muted: #8a7d5e;
+	--lvc-nav-icon: #c98a00;
+	--lvc-nav-hover: #fbf0d2;
+	--lvc-nav-active: #fde7a6;
+	--lvc-nav-active-text: #7a4800;
+	--lvc-nav-border: #f0e6c8;
+	--lvc-nav-card: #ffffff;
+}
+
+.sidebar-pane {
+	background: var(--lvc-nav-bg) !important;
+	border-inline-end: 1px solid var(--lvc-nav-border) !important;
+}
+.sidebar-pane .sidebar-content {
+	padding-top: 1.25rem;
+}
+
+/* Thu gọn: sidebar chỉ còn cột icon (màn hình rộng). */
+@media (min-width: 50rem) {
+	/* Chỉ thu hẹp khung sidebar trái và lề nội dung. KHÔNG đổi
+	   --sl-sidebar-width: Starlight dùng chung biến đó cho cột
+	   "Trên trang này" bên phải, đổi là cột đó bị bóp theo. */
+	:root[data-nav-collapsed][data-has-sidebar] {
+		--sl-content-inline-start: 4.75rem;
+	}
+	:root[data-nav-collapsed] .sidebar-pane {
+		width: 4.75rem !important;
+	}
+	:root[data-nav-collapsed] .lvc-nav__title,
+	:root[data-nav-collapsed] .lvc-nav__label,
+	:root[data-nav-collapsed] .lvc-nav__caret,
+	:root[data-nav-collapsed] .lvc-nav__children,
+	:root[data-nav-collapsed] .lvc-nav__brand {
+		display: none;
+	}
+	:root[data-nav-collapsed] .lvc-nav__link,
+	:root[data-nav-collapsed] .lvc-nav__support {
+		justify-content: center;
+	}
+	:root[data-nav-collapsed] .lvc-nav__section + .lvc-nav__section {
+		margin-top: 0.6rem;
+		padding-top: 0.6rem;
+		border-top: 1px solid var(--lvc-nav-hover);
+	}
+	:root[data-nav-collapsed] .lvc-nav__collapse-icon {
+		transform: rotate(180deg);
+	}
+}
+
+/* Hero ở trang Giới thiệu: ảnh logo vừa phải khi có sidebar bên cạnh. */
+.hero > img,
+.hero > picture img {
+	max-width: 14rem;
+}
+
+/* Nhãn nút trong tool: <kbd> hiển thị như một nút bấm để khách nhận ra. */
+.sl-markdown-content kbd {
+	font-family: var(--sl-font);
+	font-size: 0.85em;
+	padding: 0.1em 0.5em;
+	border-radius: 0.35rem;
+	border: 1px solid var(--sl-color-gray-4);
+	border-bottom-width: 2px;
+	background: var(--sl-color-gray-6);
+	white-space: nowrap;
+}

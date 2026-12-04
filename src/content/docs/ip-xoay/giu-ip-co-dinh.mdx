@@ -1,0 +1,43 @@
+---
+title: Giữ IP cố định
+description: Chuyển proxy IP xoay sang một máy chủ ExpressVPN cố định để giữ IP, giữ cổng, tắt máy mở lại vẫn dùng được.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Proxy IP xoay đi qua app ExpressVPN, mỗi kết nối một IP, nên **không giữ được IP**. **Giữ IP cố định** chuyển proxy sang một đường riêng **ghim một máy chủ ExpressVPN**. Từ đó proxy giữ IP, giữ cổng, tắt máy mở lại vẫn dùng được, và máy tính của bạn không đi qua VPN.
+
+<TutorialVideo id="ip-xoay-giu-ip" />
+
+## Cần chuẩn bị
+
+Đã lưu **tài khoản OpenVPN ExpressVPN**. Chưa lưu thì vào tab **IP tĩnh**, bấm <kbd>Tạo proxy IP tĩnh</kbd>, chọn **ExpressVPN** để lưu user và mật khẩu OpenVPN. Xem [ExpressVPN ở IP tĩnh](/ip-tinh/expressvpn/).
+
+## Các bước
+
+<Steps>
+
+1. Ở tab **IP xoay**, tick các proxy muốn giữ IP.
+
+2. Bấm <kbd>Giữ IP cố định</kbd> ở thanh thao tác, hoặc chuột phải → **Giữ IP cố định…**.
+
+3. Hộp thoại **Giữ IP cố định cho N proxy** mở ra. Chọn **Vị trí máy chủ**.
+
+4. Tool đếm số máy chủ của vị trí đó và ghi *Vị trí này có N máy chủ, mỗi máy chủ một IP*.
+
+5. Bấm <kbd>Giữ IP N proxy</kbd>. Proxy chuyển sang tab **IP tĩnh**, cổng, user và mật khẩu giữ nguyên.
+
+</Steps>
+
+<Aside type="caution" title="IP sau khi giữ có thể khác IP lúc này">
+IP sau khi giữ là IP của **máy chủ được ghim**, có thể khác IP proxy đang ra lúc bạn bấm. Kiểm lại IP sau khi chuyển.
+</Aside>
+
+## Giới hạn
+
+- Mỗi vị trí ExpressVPN chỉ có **2 đến 4 máy chủ**, tức 2 đến 4 IP. Cần nhiều IP thì chia ra nhiều vị trí.
+- Vị trí đã giữ hết IP thì tool báo **Vị trí này hết chỗ** và ghi các IP đó đang được giữ ở đâu. Chọn vị trí khác, hoặc xóa một proxy đã giữ ở vị trí đó để lấy lại chỗ.
+- Không đếm được số máy chủ thì tool vẫn chuyển. Nếu trùng IP, chọn vị trí khác.
+- Mỗi đường tính là **một thiết bị** trong giới hạn của gói ExpressVPN.
+- Nếu ExpressVPN đổi hoặc gỡ máy chủ đó thì IP mới đổi.

@@ -1,0 +1,59 @@
+---
+title: License sign-in
+description: Sign in to your LVC Media account and activate your Manager VPN License Key on this computer.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The first time you open the tool, there are two steps: **Sign in** to your LVC Media account, then **Activate** your License Key. Until you activate, the tool does not open any proxy.
+
+<TutorialVideo id="bat-dau-dang-nhap" />
+
+## Step by step
+
+<Steps>
+
+1. In step **1 Sign in**, fill in **Username** and **Password** for your LVC Media account.
+
+2. If you want the tool to sign in by itself next time, tick **Remember me and activate automatically at startup**.
+
+3. Click <kbd>Sign in</kbd>. If the account is correct, the tool moves to step **2 Activate** and shows the green line **Signed in as** with your account name.
+
+4. Paste your License Key into the **License Key** box. The key looks like `LVC-XXXX-XXXX-XXXX-XXXX`.
+
+5. Click <kbd>Activate</kbd>. When it is done, the main window of the tool appears.
+
+</Steps>
+
+<Aside type="tip" title="Where to get a License Key">
+Sign in to **tool.lvcmedia.vn** with the same LVC Media account; the key is in your account. If you do not have an account or key yet, sign up on the same site. Each key works on as many computers as your plan allows.
+</Aside>
+
+## Next time you open the tool
+
+If you ticked **Remember me**, each time you open the tool it shows **Verifying license** and then goes in by itself; you do not have to type anything again. To sign in with a different account, click <kbd>Sign in manually</kbd> on that screen.
+
+The tool rechecks your license **every 6 hours**. You can see when your key expires in [Settings](/en/cong-cu/cai-dat/), under **Account & license**.
+
+## Sign out
+
+There are two places to sign out:
+
+- At the bottom of the left sidebar, click the exit-door icon next to your account name. Click it **again** to confirm.
+- Open **Settings** → **Account & license** → <kbd>Sign out</kbd>, then click it again.
+
+<Aside type="caution">
+Signing out **stops every proxy** and returns the tool to the sign-in screen. Software using the proxies loses its connection until you sign in and activate again. Your proxy list is kept.
+</Aside>
+
+## If you cannot sign in
+
+| Error | What to do |
+| --- | --- |
+| Wrong username or password | Check them again, or try signing in at tool.lvcmedia.vn. |
+| Key expired | Renew your plan at tool.lvcmedia.vn, then activate again. |
+| Key has no computers left | Remove an old computer from the key in your account, or buy more computers. |
+| No network | Check your Internet connection. The tool needs the network to verify the license. |
+
+{/* TO CONFIRM: the exact error text from the license server for the cases above. */}

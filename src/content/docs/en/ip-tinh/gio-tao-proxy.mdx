@@ -1,0 +1,66 @@
+---
+title: Proxy cart and logins
+description: The cart on the right of the Create static IP proxies dialog. Choose HTTP or SOCKS5, set the user and password, and add new proxies to a group.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The cart is the right-hand column of the **Create static IP proxies** dialog. Every location you pick in every tab is collected here. You click <kbd>Create N proxies</kbd> **once** to create them all.
+
+<TutorialVideo id="ip-tinh-gio" />
+
+## Parts of the cart
+
+| Part | What it does |
+| --- | --- |
+| **Will create N proxies** | The total number of proxies to create. One route and one IP per proxy. |
+| Box for each VPN provider | Lists the locations you picked. The `×N` number is the number of proxies for that location. Click **x** on an item to remove it. |
+| <kbd>Clear cart</kbd> | Removes every selection in every tab. |
+| **Proxies per country** | Shown only for Urban VPN. The number of proxies for each selected country. |
+| **Proxy type** | **HTTP** or **SOCKS5**. Most browsers and tools accept both; if unsure, keep HTTP. |
+| **User and password** | When on, each proxy has its own user and password. When off, the proxy needs no login but **works only on this computer**. |
+| **Add to group** | Puts the new proxies into an existing group, or choose **+ New group…** and type a name. See [Proxy groups](/en/quan-ly/nhom/). |
+| <kbd>Create N proxies</kbd> | Creates everything, closes the dialog, and the new proxies appear in the list right away. |
+
+<Aside type="note">
+A VPN provider that is not set up still appears in the cart, marked **skipped** with the reason. When you click Create, the tool creates the rest and skips that provider. The message after creating shows how many proxies each VPN provider created.
+</Aside>
+
+## Set your own user and password
+
+When **User and password** is on, the cart shows two options:
+
+- **Random**: each proxy gets a user like `lvcabc123` and a random password. This is the default.
+- **Custom**: type your own user and password.
+
+With Custom, type `{n}` to number each proxy. For example, user `shop{n}` gives `shop1`, `shop2`, `shop3`… Without `{n}`, all proxies share one account. If you leave a box empty, that box stays random.
+
+| Box | Rule |
+| --- | --- |
+| User | 3 to 64 characters: unaccented letters, digits and `. _ -` |
+| Password | 4 to 64 characters: unaccented letters, digits and `. _ -` |
+
+## Custom account for every batch
+
+If you do not want to set it again each time, use the <kbd>Custom account</kbd> button in the toolbar of the **Static IP** screen:
+
+<Steps>
+
+1. Click <kbd>Custom account</kbd>. The **Account for new proxies** dialog opens.
+
+2. Choose **Custom** and type a user and password (you can use `{n}`).
+
+3. Click <kbd>Done</kbd>. The toolbar button changes to **Account: …**.
+
+</Steps>
+
+Every proxy created in bulk after that uses this account. To go back to random, open the dialog again and click <kbd>Use random</kbd>.
+
+## Cart warnings
+
+| Message | What to do |
+| --- | --- |
+| *The tool holds at most 200 proxies; there is room for N more* | Remove some items from the cart, or delete old proxies you no longer use. |
+| *A NordVPN account can only run up to 10 proxies at once…* | The tool still creates all of them; the extra proxies are saved as **Off**. |
+| *Urban VPN: … has only N servers* | Lower **Proxies per country** if you do not want duplicate IPs. |

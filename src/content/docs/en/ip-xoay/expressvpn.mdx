@@ -1,0 +1,87 @@
+---
+title: Rotating IP with ExpressVPN
+description: Create IPv4 proxies that go through the ExpressVPN app on your computer, with a different IP per connection. Pick a location, auto-rotate the IP on a timer, and let browsers use the real network.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **Rotating IP** tab turns the **ExpressVPN** app installed on your computer into many proxies. Every proxy in this tab goes through ExpressVPN, and **the exit IP changes with each connection**.
+
+<TutorialVideo id="ip-xoay-expressvpn" />
+
+<Aside type="note" title="ExpressVPN only">
+The Rotating IP tab is for ExpressVPN only. NordVPN, Surfshark, HMA and Urban create proxies in the [Static IP](/en/ip-tinh/tong-quan/) tab.
+</Aside>
+
+## What you need
+
+- The **ExpressVPN** app installed and signed in on your computer.
+- The tool searches every drive for the app by itself. If it is installed in an unusual folder or was just reinstalled, go to **Settings** → **VPN connections** → **VPN app folder** to choose it again.
+
+## Connect and create proxies
+
+<Steps>
+
+1. Open the **Rotating IP** tab.
+
+2. In the **Location** box, choose where you want the IP from. The **Saved** group holds the locations you use often; **All regions** lists every ExpressVPN location.
+
+3. Click <kbd>Connect</kbd>. Wait for the status label to show it is connected.
+
+4. In the row below the list, enter the **Count**, choose **HTTP** or **SOCKS5**, and turn **User/pass** on or off.
+
+5. Click <kbd>Create IPv4</kbd>. The new proxies appear in the list. Click <kbd>Copy</kbd> to use one.
+
+</Steps>
+
+While connected, the button changes to <kbd>Reconnect</kbd> and <kbd>Disconnect</kbd>. If you change the location in the **Location** box, the tool asks *Switch to …?* because open connections will drop for a few seconds.
+
+<Aside type="caution" title="The whole computer goes through ExpressVPN">
+While the Rotating IP tab is connected, **other apps on your computer also go through ExpressVPN**, because this is a real VPN app. If you want browsers to keep using the real network, turn on **Browsers bypass VPN** (see below).
+</Aside>
+
+## Auto-rotate the IP on a timer
+
+The **Auto-rotate** box offers: **Off**, or every 1, 2, 3, 5, 10, 15, 20, 30, 45, 60 or 120 minutes. Each time that period ends, the tool reconnects ExpressVPN to get a new IP. While reconnecting, the proxies **drop for about 5 to 15 seconds**.
+
+## Browsers bypass VPN
+
+Turn on the **Browsers bypass VPN** switch and the browsers on your computer use the real network directly, while the tool's proxies and other apps still go through ExpressVPN. Hover over the switch to see which browsers the tool found. If no browser is found, the switch is grayed out.
+
+## Safety check
+
+Click <kbd>Safety check</kbd>. The tool checks each item and reports the result:
+
+| Item | What it checks |
+| --- | --- |
+| **IPv4 only** | The exit IP through the proxy is IPv4. Pass or Fail. |
+| **Exit IP differs from real IP** | The IP through the proxy differs from your ISP IP. Pass or Fail. |
+| **DNS configured** | As reported by the ExpressVPN app. Pass or Fail. |
+| **Network Lock** | Blocks the network when the VPN drops, as reported by the app. **On** or **Check this**. |
+
+The bottom of the table shows *The proxy is safe to use*, or *N items to fix before using the proxy*.
+
+## ExpressVPN protocol
+
+Change it in **Settings** → **VPN connections** → **ExpressVPN protocol**: Automatic, Lightway UDP, Lightway TCP, OpenVPN UDP, OpenVPN TCP. The new protocol applies from the next connection.
+
+<Aside type="note">
+The ExpressVPN app's WireGuard does not work with proxies, so it is not in the list.
+</Aside>
+
+## When to use rotating IP and when to use static IP
+
+| You need | Use |
+| --- | --- |
+| A different IP for every new connection; keeping the IP does not matter | **Rotating IP** |
+| Each proxy keeps one IP long-term, the same IP after a restart | **Static IP**, or [Keep fixed IP](/en/ip-xoay/giu-ip-co-dinh/) |
+| Your computer must not go through the VPN | **Static IP** |
+
+## Common problems
+
+| Message | What to do |
+| --- | --- |
+| *Proxies stopped to protect your real IP. Reconnecting.* | ExpressVPN dropped. The tool blocks the proxies so your real IP is not exposed. Wait a few seconds for the tool to reconnect. |
+| *The NordVPN app is running, so rotating proxies currently exit with NordVPN IPs* | Click <kbd>Use ExpressVPN</kbd> above to switch. |
+| *Port … is held by another program* | Usually another Manager VPN window is still open. Close it, then close and reopen the tool. |

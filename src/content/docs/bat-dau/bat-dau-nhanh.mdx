@@ -1,0 +1,60 @@
+---
+title: Tạo proxy đầu tiên
+description: Tạo proxy IP tĩnh đầu tiên bằng tài khoản NordVPN, chờ proxy lên Sống rồi dán vào trình duyệt hoặc tool, trong khoảng 5 phút.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Bài này đi một lượt từ đầu tới cuối với **NordVPN**, nhà VPN dễ thiết lập nhất. Các nhà VPN khác làm gần giống, chỉ khác bước đăng nhập. Xem từng bài ở mục [Từng nhà VPN](/ip-tinh/nordvpn/).
+
+<TutorialVideo id="bat-dau-nhanh" />
+
+## Chuẩn bị
+
+Một **access token** NordVPN. Lấy như sau:
+
+1. Đăng nhập **Nord Account** (my.nordaccount.com) trên trình duyệt.
+2. Vào **NordVPN** → **Set up NordVPN manually**.
+3. Bấm **Generate new token**, copy chuỗi token.
+
+Tool chỉ dùng token một lần để lấy **service credentials**, không lưu token.
+
+## Làm từng bước
+
+<Steps>
+
+1. Ở thanh bên trái, bấm <kbd>Tạo proxy</kbd>. Màn hình **IP tĩnh** mở ra.
+
+2. Bấm <kbd>Tạo proxy IP tĩnh</kbd> ở góc phải. Hộp thoại **Tạo proxy IP tĩnh** hiện lên.
+
+3. Bấm tab **NordVPN** ở hàng tab trên cùng.
+
+4. Dán token vào ô **Dán access token**, bấm <kbd>Đăng nhập</kbd>. Thấy dòng xanh **Đã đăng nhập NordVPN** là xong.
+
+5. Trong danh sách nước, **bấm vào tên một nước**, ví dụ Việt Nam. Cửa sổ chọn máy chủ mở ra.
+
+6. Tick 1 đến 3 máy chủ bên phải. Mỗi máy chủ là một proxy với một IP riêng. Bấm <kbd>Xong</kbd>.
+
+7. Giỏ bên phải hiện **Sẽ tạo N proxy**. Để mặc định **Loại proxy** là **HTTP** và bật **User và mật khẩu**.
+
+8. Bấm <kbd>Tạo N proxy</kbd>. Hộp thoại đóng, proxy mới hiện trong danh sách.
+
+9. Chờ cột **Trạng thái** chuyển từ **Đang nối** sang **Sống**. Tool tự kiểm IP và điền cột **IP ra**, **Nước**, **Nhà mạng**.
+
+10. Bấm <kbd>Copy</kbd> trên dòng proxy. Tool chép dạng `127.0.0.1:21001:user:pass`.
+
+11. Dán vào trình duyệt antidetect hoặc tool của bạn, kiểu **HTTP**. Xem cách dán ở [Copy và dùng proxy](/quan-ly/dung-proxy/).
+
+</Steps>
+
+<Aside type="caution" title="NordVPN chỉ chạy 10 proxy cùng lúc">
+Một tài khoản NordVPN chỉ cho dùng tối đa **10 máy chủ cùng lúc**. Proxy Nord thứ 11 trở đi vẫn được tạo nhưng để ở trạng thái **Đã tắt**. Muốn bật, tắt bớt proxy Nord khác trước.
+</Aside>
+
+## Kiểm tra lại
+
+- Bấm <kbd>Kiểm</kbd> trên dòng proxy để xem IP ra và độ trễ.
+- Mở trang **Kiểm tra IP** ở thanh bên, dán dòng proxy vào ô tra cứu để xem proxy ra IP nước nào.
+
+Tiếp theo, đọc [Tổng quan IP tĩnh](/ip-tinh/tong-quan/) để biết cách tạo nhiều proxy ở nhiều nhà VPN cùng lúc.

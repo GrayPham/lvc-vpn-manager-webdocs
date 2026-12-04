@@ -1,0 +1,93 @@
+---
+title: Cài đặt
+description: Tài khoản và bản quyền, ngôn ngữ, khởi động cùng Windows, khay hệ thống, mạng LAN, tự kiểm sức khỏe IP tĩnh, app VPN, dải cổng theo quốc gia, khóa API, cập nhật.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Bấm **Cài đặt** ở thanh bên trái. Các mục xếp theo nhóm, nhóm nào cũng có thể cuộn tới.
+
+<TutorialVideo id="cong-cu-cai-dat" />
+
+## Tài khoản và bản quyền
+
+Hiện email tài khoản, **Gói** đang dùng và hạn dùng: **Không thời hạn**, **Còn N ngày**, hoặc **Hết hạn**. Tool **tự kiểm bản quyền mỗi 6 giờ**.
+
+<kbd>Đăng xuất</kbd>: bấm hai lần để tránh bấm nhầm. Xem [Đăng nhập](/bat-dau/dang-nhap/).
+
+## Hệ thống và ứng dụng
+
+### Ngôn ngữ giao diện
+
+Tiếng Việt hoặc tiếng Anh. Áp dụng ngay cho toàn bộ app và menu dưới khay hệ thống.
+
+### Khởi động cùng Windows
+
+Bật thì tool **tự mở ẩn dưới khay** khi bật máy, mọi proxy tự lên lại **đúng cổng và máy chủ cũ**. Nên bật nếu máy chạy proxy cả ngày.
+
+### Bấm X để thu xuống khay
+
+- Bật: bấm **X** thì cửa sổ thu xuống khay hệ thống. Proxy và kết nối VPN **vẫn chạy ngầm**.
+- Tắt: bấm **X** là **thoát hẳn** app, mọi proxy dừng.
+
+Xem thêm [Tool chạy ngầm dưới khay hệ thống](/bat-dau/cai-dat/#tool-chạy-ngầm-dưới-khay-hệ-thống).
+
+### Mạng LAN & tường lửa Windows
+
+Trạng thái **Chỉ máy này**, **Tường lửa đã mở** hoặc **Chưa mở tường lửa**, kèm nút <kbd>Mở tường lửa</kbd>. Xem [Mở mạng LAN](/quan-ly/mang-lan/).
+
+### Tự kiểm sức khỏe IP tĩnh
+
+Định kỳ kiểm tra các đường IP tĩnh đang sống. Đường nào **hỏng 2 lần liền** thì tool **tự nối lại đúng máy chủ cũ** để giữ IP.
+
+Chọn chu kỳ: **Tắt**, hoặc mỗi 5, 10, 15, 30, 60 phút.
+
+## Kết nối VPN
+
+| Mục | Dùng để |
+| --- | --- |
+| **Nền tảng VPN hỗ trợ** | Danh sách nhà VPN tool dùng được. Tool dùng tài khoản VPN bạn đã mua, chạy trực tiếp trên Windows. |
+| **Thư mục cài app VPN** | Tool tự tìm app VPN trên mọi ổ đĩa. Cài ở thư mục khác hoặc vừa cài lại thì chọn lại ở đây. |
+| **Giao thức ExpressVPN** | Tự động, Lightway UDP, Lightway TCP, OpenVPN UDP, OpenVPN TCP. Áp dụng cho tab IP xoay từ lần kết nối kế tiếp. |
+
+## Dải cổng theo quốc gia
+
+Mỗi quốc gia một dải cổng riêng, nhìn cổng là biết proxy nước nào. Proxy VPN tạo mới lấy cổng trống đầu tiên trong dải của nước đó.
+
+Dải mặc định:
+
+| Quốc gia | Cổng |
+| --- | --- |
+| Mỹ (US) | 30000 – 31000 |
+| Nhật (JP) | 31001 – 32000 |
+| Singapore (SG) | 32001 – 33000 |
+| Việt Nam (VN) | 33001 – 34000 |
+| Philippines (PH) | 34001 – 35000 |
+
+- <kbd>Thêm quốc gia</kbd>: chọn **Quốc gia**, nhập **Cổng đầu** và **Cổng cuối**.
+- Nút thùng rác: **Xóa dải này**.
+- <kbd>Đặt lại mặc định</kbd>: về bảng trên.
+
+Nước chưa có dải thì proxy dùng cổng gốc theo loại: WireGuard từ 20001, NordVPN từ 21001, OpenVPN từ 22001, Urban từ 25001.
+
+<Aside type="note">
+Đổi dải cổng chỉ áp dụng cho proxy **tạo mới**. Proxy đã có giữ nguyên cổng.
+</Aside>
+
+## API cục bộ
+
+**Khóa API** để tool, bot hoặc script trên máy gọi vào Manager VPN. Nút <kbd>Hiện khóa</kbd>, <kbd>Copy</kbd>, <kbd>Tạo khóa mới</kbd>. **Địa chỉ API** ghi cổng đang chạy. Xem [API cục bộ](/cong-cu/api-cuc-bo/).
+
+<Aside type="danger" title="Không gửi khóa cho người lạ">
+Ai có khóa API thì đổi IP, ngắt VPN và lấy được danh sách proxy **kèm user và mật khẩu**. Lộ khóa thì bấm <kbd>Tạo khóa mới</kbd>, khóa cũ hết dùng được ngay.
+</Aside>
+
+## Phiên bản và hỗ trợ
+
+- Tool **tự kiểm tra bản mới** khi mở app và mỗi 6 giờ. Chỉ cài bản **đã ký số bởi LVC**. Bấm <kbd>Kiểm tra bản mới</kbd> để kiểm ngay. Xem [Cập nhật](/bat-dau/cap-nhat/).
+- **Nhóm Zalo hỗ trợ**: <kbd>Mở nhóm Zalo</kbd> hoặc <kbd>Copy link</kbd>.
+
+## Giới thiệu và miễn trừ trách nhiệm
+
+Bấm <kbd>Đọc</kbd> để xem **Miễn trừ trách nhiệm**: trách nhiệm của bạn khi dùng proxy, và những gì phần mềm không cam kết.

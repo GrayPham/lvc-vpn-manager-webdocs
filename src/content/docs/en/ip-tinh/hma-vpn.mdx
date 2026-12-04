@@ -1,0 +1,57 @@
+---
+title: HMA VPN
+description: Activate HMA VPN with a License Key, scan server IPs by country, and create one proxy per IP.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+For HMA VPN, you only need a **License Key** (also called an Activation Code). The tool registers its own device with HMA, gets an OpenVPN account and scans the server IPs of each country. **You do not need to install the HMA app.**
+
+<TutorialVideo id="ip-tinh-hma" />
+
+## Activate HMA
+
+<Steps>
+
+1. Open **Create static IP proxies** → the **HMA VPN** tab.
+
+2. Paste your key into the **Paste HMA Activation Code / License Key** box.
+
+3. Click <kbd>Activate</kbd>. When you see the green line **HMA VPN activated** with the last few characters of your key, you are done.
+
+</Steps>
+
+## Scan IPs and pick
+
+<Steps>
+
+1. Type a country name into the **Search country, e.g. United States, Vietnam, Japan** box.
+
+2. **Click the country name**. The tool scans the working OpenVPN IPs of that country. The picker shows the **cities** on the left and each **server IP** on the right.
+
+3. Tick the IPs you want to create. **Each IP is its own proxy.** An IP marked **added** already has a proxy.
+
+4. If you need more new IPs, click <kbd>Scan more IPs</kbd> in that window.
+
+5. Click <kbd>Done</kbd>, then <kbd>Create N proxies</kbd> in the cart on the right.
+
+</Steps>
+
+| Quick pick | What it does |
+| --- | --- |
+| Tick the box next to a country name | Scans and selects **all** IPs of that country. |
+| <kbd>Select all</kbd> | Scans every country shown and selects up to 200 IPs. |
+| <kbd>Clear all</kbd> | Clears every selected IP. |
+
+<Aside type="tip">
+Before scanning, each country shows its number of **cities**. After scanning, that number changes to the number of **IPs** found.
+</Aside>
+
+## Sign out of HMA
+
+Click <kbd>Sign out</kbd> next to the line **HMA VPN activated**. HMA proxies you created stay in the list but **stop** until you activate again.
+
+<Aside type="note">
+One HMA device can open many OpenVPN sessions at once, so you can create many HMA proxies from one key. The OpenVPN routes run directly on Windows; Ubuntu is not needed.
+</Aside>

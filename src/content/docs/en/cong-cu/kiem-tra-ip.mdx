@@ -1,0 +1,55 @@
+---
+title: IP check
+description: See your real ISP IP and current outgoing IP, and look up many IPs or proxies at once - location, ISP, IP type, latency.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+The **IP check** screen answers three questions: what your real IP is, which IP your computer is using to go online, and where any IP or proxy is located and what type it is.
+
+<TutorialVideo id="cong-cu-kiem-tra-ip" />
+
+## Your computer's IPs
+
+| Card | Meaning |
+| --- | --- |
+| **Real IP (ISP)** | The IP your ISP gives your computer, even while a VPN is on. The tool **hides it by default** so screenshots do not expose it. Click <kbd>Show IP</kbd> to see it, and <kbd>Hide IP</kbd> to hide it again. |
+| **Current outgoing IP** | The IP that apps on your computer (not using the tool's proxies) are using right now. Checked through ip-api.com and Cloudflare 1.1.1.1. |
+
+Below the cards, the tool shows *This PC is going online with its real IP, not through the VPN* or *This PC is going online through the VPN, websites cannot see the real IP*. Click <kbd>Recheck</kbd> to check again.
+
+<Aside type="note">
+If the Cloudflare line differs from the IP above, the exit IP changes with each connection. This is common while ExpressVPN is on in the [Rotating IP](/en/ip-xoay/expressvpn/) tab.
+</Aside>
+
+## Look up IPs or proxies
+
+<Steps>
+
+1. Paste into the **IPs or proxies to check** box, one per line, up to 100 lines. Accepted:
+   - IP: `1.1.1.1`
+   - Proxy: `host:port`, `host:port:user:pass`, `http://user:pass@host:port`, `socks5://…`
+
+2. For proxy lines without `http://` or `socks5://`, choose the type in the **Proxies without a scheme are** box.
+
+3. Click <kbd>Check</kbd>.
+
+</Steps>
+
+The **Quick add** row has a few well-known sample IPs (such as `1.1.1.1`, `8.8.8.8`); click one to add it to the list.
+
+The results table has the columns **Input**, **Exit IP**, **Type**, **Location**, **ISP** and **Latency**.
+
+## The Type column
+
+| Type | Meaning |
+| --- | --- |
+| **Residential** | A residential ISP IP. Websites are least suspicious of it. |
+| **Mobile** | A mobile carrier IP (3G/4G/5G). |
+| **Hosting / VPN** | An IP from a data center, server or VPN. Many websites recognize this type of IP. |
+| **Proxy / VPN** | The IP is flagged as a proxy or VPN. |
+
+<Aside type="caution">
+Location and ISP come from ip-api.com and are **estimates**. The tool does not store your real IP and only sends IPs to ip-api.com and Cloudflare for lookup.
+</Aside>

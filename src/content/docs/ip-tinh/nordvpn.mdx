@@ -1,0 +1,86 @@
+---
+title: NordVPN
+description: Đăng nhập NordVPN bằng access token hoặc service credentials, chọn máy chủ theo nước, bang, thành phố, mỗi máy chủ một proxy IP riêng.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mỗi máy chủ NordVPN là một proxy với **IP riêng**. Bạn chọn được nhiều nước cùng lúc, không cần bật app NordVPN, và máy tính không đi qua VPN.
+
+<TutorialVideo id="ip-tinh-nordvpn" />
+
+## Đăng nhập NordVPN
+
+<Tabs>
+<TabItem label="Access token (dễ nhất)">
+
+<Steps>
+
+1. Trên trình duyệt, đăng nhập **Nord Account** → **NordVPN** → **Set up NordVPN manually** → **Generate new token**. Copy token.
+
+2. Trong tool, mở hộp thoại **Tạo proxy IP tĩnh**, bấm tab **NordVPN**.
+
+3. Dán token vào ô **Dán access token**, bấm <kbd>Đăng nhập</kbd>.
+
+4. Thấy dòng xanh **Đã đăng nhập NordVPN** là xong.
+
+</Steps>
+
+Tool dùng token **một lần** để lấy service credentials rồi bỏ token, không lưu lại.
+
+</TabItem>
+<TabItem label="Service credentials">
+
+<Steps>
+
+1. Ở cùng trang **Set up NordVPN manually**, copy **Service username** và **Service password**. Đây **không phải** email và mật khẩu đăng nhập Nord.
+
+2. Trong tab **NordVPN** của tool, bấm <kbd>Dùng service credentials</kbd>.
+
+3. Dán vào ô **Service username** và **Service password**, bấm <kbd>Đăng nhập</kbd>.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+Tool kiểm tra với Nord trước khi lưu. Mật khẩu được mã hóa trên máy của bạn.
+
+## Chọn máy chủ
+
+<Steps>
+
+1. Gõ tên nước vào ô **Tìm nước, ví dụ: Mỹ, Việt Nam, Japan**. Mỗi nước ghi số máy chủ đang có.
+
+2. **Bấm vào tên nước** để mở cửa sổ chọn. Bên trái là các **bang** hoặc **thành phố**, bên phải là từng máy chủ với **IP máy chủ**, **Thành phố** và **Tải** (mức tải của máy chủ).
+
+3. Tick các máy chủ muốn tạo. Mỗi máy chủ là một proxy. Máy chủ ghi **đã có** là đã có proxy rồi, tool không tạo trùng.
+
+4. Bấm <kbd>Xong</kbd>. Giỏ bên phải cộng thêm số máy chủ vừa chọn.
+
+5. Bấm <kbd>Tạo N proxy</kbd> ở giỏ.
+
+</Steps>
+
+| Cách chọn nhanh | Làm gì |
+| --- | --- |
+| Tick ô vuông cạnh tên nước | Chọn **tất cả** máy chủ của nước đó. |
+| <kbd>Chọn tất cả</kbd> | Chọn máy chủ của mọi nước đang hiện, tối đa 200 máy chủ. |
+| <kbd>Bỏ chọn hết</kbd> | Bỏ mọi máy chủ đã chọn. |
+
+<Aside type="caution" title="Tối đa 10 proxy NordVPN bật cùng lúc">
+Một tài khoản NordVPN chỉ dùng được **10 máy chủ cùng lúc**. Máy chủ thứ 11 bị Nord từ chối. Vì vậy:
+
+- Tạo nhiều hơn 10 thì tool vẫn lưu đủ, nhưng proxy dư để **Đã tắt**. Giỏ báo trước điều này.
+- Muốn bật một proxy Nord đang tắt, tắt bớt proxy Nord khác. Nord nhả suất sau vài phút không dùng.
+- Đầu màn hình **IP tĩnh** luôn ghi đang bật bao nhiêu trên 10.
+</Aside>
+
+## Đăng xuất NordVPN
+
+Trong tab **NordVPN**, bấm <kbd>Đăng xuất</kbd> cạnh dòng **Đã đăng nhập NordVPN**. Proxy Nord đã tạo vẫn giữ trong danh sách nhưng **không chạy** cho tới khi đăng nhập lại.
+
+<Aside type="tip" title="Đổi IP cho proxy NordVPN">
+Bấm <kbd>Đổi IP</kbd> trên dòng proxy Nord: tool chuyển proxy sang **máy chủ khác cùng nước**, giữ nguyên cổng, user và mật khẩu. Xem [Kiểm, đổi IP, sửa, xóa](/quan-ly/thao-tac/).
+</Aside>

@@ -1,0 +1,43 @@
+---
+title: Keep a fixed IP
+description: Move rotating IP proxies to a fixed ExpressVPN server so they keep their IP and port, and still work after a restart.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Rotating IP proxies go through the ExpressVPN app with one IP per connection, so they **cannot keep an IP**. **Keep fixed IP** moves the proxies to their own route **pinned to one ExpressVPN server**. From then on the proxies keep their IP and port, still work after a restart, and your computer does not go through the VPN.
+
+<TutorialVideo id="ip-xoay-giu-ip" />
+
+## What you need
+
+A saved **ExpressVPN OpenVPN account**. If you have not saved one, go to the **Static IP** tab, click <kbd>Create static IP proxies</kbd> and choose **ExpressVPN** to save the OpenVPN user and password. See [ExpressVPN in Static IP](/en/ip-tinh/expressvpn/).
+
+## Steps
+
+<Steps>
+
+1. In the **Rotating IP** tab, tick the proxies whose IP you want to keep.
+
+2. Click <kbd>Keep fixed IP</kbd> in the action bar, or right-click → **Keep fixed IP…**.
+
+3. The **Keep a fixed IP for N proxies** dialog opens. Choose the **Server location**.
+
+4. The tool counts the servers at that location and shows *This location has N servers, one IP each*.
+
+5. Click <kbd>Keep IP for N proxies</kbd>. The proxies move to the **Static IP** tab; the port, user and password stay the same.
+
+</Steps>
+
+<Aside type="caution" title="The kept IP may differ from the current IP">
+After the move, the IP is the IP of the **pinned server**, which may differ from the IP the proxy had when you clicked. Check the IP again after the move.
+</Aside>
+
+## Limits
+
+- Each ExpressVPN location has only **2 to 4 servers**, so 2 to 4 IPs. If you need many IPs, spread them across several locations.
+- If all IPs of a location are already kept, the tool shows **This location is full** and lists where those IPs are kept. Choose another location, or delete a kept proxy at that location to free a slot.
+- If the tool cannot count the servers, it still moves the proxies. If IPs repeat, choose another location.
+- Each route counts as **one device** within your ExpressVPN plan's limit.
+- The IP changes only if ExpressVPN changes or removes that server.

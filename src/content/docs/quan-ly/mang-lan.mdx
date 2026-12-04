@@ -1,0 +1,54 @@
+---
+title: Mở mạng LAN
+description: Cho máy khác cùng mạng (máy tính, điện thoại, máy ảo) dùng proxy của Manager VPN qua IP LAN của máy đang chạy tool.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Mặc định, proxy chỉ dùng được **trên chính máy chạy tool** (`127.0.0.1`). Bật **Mở mạng LAN** để máy khác cùng mạng, như máy tính khác, điện thoại hay máy ảo, dùng được proxy qua **IP LAN** của máy này.
+
+<TutorialVideo id="quan-ly-mang-lan" />
+
+## Bật Mở mạng LAN
+
+<Steps>
+
+1. Ở màn hình **IP tĩnh**, bật công tắc **Mở mạng LAN** trên hàng lọc.
+
+2. Nếu Windows hỏi quyền, bấm **Có**. Tool mở tường lửa Windows cho các cổng proxy.
+
+3. Tool báo *Đã mở cho mạng LAN và mở tường lửa Windows…*. Cột **HOST:PORT** đổi từ `127.0.0.1` sang IP LAN của máy, ví dụ `192.168.1.48`.
+
+4. Bấm <kbd>Copy</kbd>. Dòng chép được đã có IP LAN, dán thẳng vào máy khác.
+
+</Steps>
+
+Tắt công tắc thì proxy quay về chỉ dùng trên máy này.
+
+<Aside type="caution" title="Máy khác bắt buộc phải có user và mật khẩu">
+Qua mạng LAN, **chỉ proxy có user/pass** mới dùng được. Proxy đã tắt user/pass vẫn chỉ chạy trên máy này. Điều này giữ cho người khác cùng mạng không dùng chùa proxy của bạn.
+</Aside>
+
+## Kiểm tra tường lửa
+
+Mở **Cài đặt** → mục **Mạng LAN & tường lửa Windows**:
+
+| Trạng thái | Ý nghĩa |
+| --- | --- |
+| **Chỉ máy này** | Chưa bật Mở mạng LAN. |
+| **Tường lửa đã mở** | Máy khác vào được. |
+| **Chưa mở tường lửa** | Đã bật LAN nhưng Windows còn chặn. Bấm <kbd>Mở tường lửa</kbd>. |
+
+## Máy khác không vào được proxy
+
+| Kiểm tra | Cách xử lý |
+| --- | --- |
+| Hai máy có **cùng mạng** không | Cùng một modem/router, hoặc cùng Wi-Fi. Mạng khách (guest) của router thường chặn các máy thấy nhau. |
+| Tường lửa | Xem mục trên. Phần mềm diệt virus có tường lửa riêng thì mở thêm ở đó. |
+| User và mật khẩu | Proxy phải bật user/pass, và máy kia nhập đúng. |
+| IP LAN của máy chạy tool đổi | Xem bên dưới. |
+
+<Aside type="tip" title="Giữ IP LAN cố định">
+Router có thể cấp **IP LAN khác** cho máy sau khi khởi động lại, ví dụ từ `.48` thành `.52`. Khi đó proxy ở máy khác phải sửa host theo. Để tránh, vào trang quản trị router và **gán IP cố định** (DHCP reservation) cho máy chạy Manager VPN.
+</Aside>

@@ -1,0 +1,64 @@
+---
+title: Install the tool
+description: Install Manager VPN on Windows, open it for the first time, and learn how the tool keeps running in the system tray.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Manager VPN installs like any normal Windows program. You do not need Ubuntu, Docker or the VPN provider's app (unless you use the **Rotating IP** tab, which needs the ExpressVPN app).
+
+<TutorialVideo id="bat-dau-cai-dat" />
+
+## Requirements
+
+| Requirement | Why |
+| --- | --- |
+| **Windows 10 or 11, 64-bit** | The tool is only available for Windows. |
+| **Internet connection** | The tool signs in to your license, downloads server lists and connects to the VPN over the network. |
+| **A paid VPN account** | NordVPN, Surfshark, ExpressVPN or HMA VPN. Urban VPN is free and needs no account. |
+
+{/* TO CONFIRM: the actual minimum supported Windows version. */}
+
+## Step by step
+
+<Steps>
+
+1. Download the installer file sent by LVC Media, named like `Manager-VPN-0.3.7.rar`.
+
+2. Extract the `.rar` file. Inside is a file named `Manager VPN_0.3.7_x64-setup.exe`.
+
+3. Double-click the `setup.exe` file. The installer installs only for the current Windows user, so it **does not ask for admin rights**.
+
+4. If Windows shows the blue *Windows protected your PC* screen, click **More info** and then **Run anyway**.
+
+5. When installation finishes, Manager VPN opens by itself. If you see the sign-in screen with the line **Private IPv4 proxies from your own VPN account**, the tool is running.
+
+6. Sign in as described in [License sign-in](/en/bat-dau/dang-nhap/).
+
+</Steps>
+
+{/* TO CONFIRM: where users get the installer download link (Zalo, the tool.lvcmedia.vn site or GitHub). */}
+
+<Aside type="tip">
+Next time, open the tool from the **Start menu** by typing *Manager VPN*. You can also turn on [Start with Windows](/en/cong-cu/cai-dat/#start-with-windows) so the proxies come up every time you start your computer.
+</Aside>
+
+## Running in the system tray
+
+Clicking the **X** button in the top right of the window **does not close the tool**. The window hides to the system tray (bottom right, next to the clock), and the proxies keep running.
+
+Right-click the Manager VPN icon in the tray to see:
+
+| Item | What it does |
+| --- | --- |
+| **N ports on** | The number of running proxies. For display only. |
+| **Show Manager VPN** | Opens the window again. |
+| **Turn off all ports** | Turns off every proxy at once. Afterwards, an extra item **Turn N ports back on** appears. |
+| **Quit (stop proxies, disconnect VPN)** | Really closes the tool. All proxies stop. |
+
+If you want X to quit the app, turn off **Close button hides to tray** in [Settings](/en/cong-cu/cai-dat/).
+
+<Aside type="caution" title="Open only one Manager VPN window">
+The tool allows only one copy to run at a time. If you open it and nothing appears, the tool is already in the tray: click the tray icon to show the window.
+</Aside>

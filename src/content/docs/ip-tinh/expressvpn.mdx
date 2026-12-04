@@ -1,0 +1,69 @@
+---
+title: ExpressVPN
+description: Tạo proxy IP tĩnh ExpressVPN bằng tài khoản OpenVPN, mỗi máy chủ một IP cố định, không cần bật app ExpressVPN.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Ở tab IP tĩnh, mỗi proxy ExpressVPN là một đường OpenVPN riêng ghim **một máy chủ**, nên ra **một IP cố định**. Không cần bật app ExpressVPN và máy tính không đi qua VPN.
+
+Cần IP đổi liên tục thì dùng tab [IP xoay](/ip-xoay/expressvpn/) thay cho bài này.
+
+<TutorialVideo id="ip-tinh-expressvpn" />
+
+## Lấy tài khoản OpenVPN
+
+1. Đăng nhập **expressvpn.com** trên trình duyệt.
+2. Vào **Set up other devices** → **Manual Configuration** → **OpenVPN**.
+3. Copy **Username** và **Password** hiện ở đó. Đây không phải email và mật khẩu đăng nhập ExpressVPN.
+
+## Làm từng bước
+
+<Steps>
+
+1. Mở **Tạo proxy IP tĩnh** → tab **ExpressVPN**.
+
+2. Dán vào ô **User OpenVPN** và **Mật khẩu OpenVPN**, bấm <kbd>Lưu</kbd>. Thấy dòng xanh **Đã lưu tài khoản OpenVPN ExpressVPN** là xong. Tài khoản được mã hóa trên máy.
+
+3. Tìm và tick các vị trí muốn dùng. Bấm vào tên nước để chọn từng thành phố.
+
+4. Đọc dòng **Máy chủ (IP) mỗi vị trí** hiện bên dưới: mỗi vị trí có bao nhiêu máy chủ, đã dùng bao nhiêu.
+
+5. Bấm <kbd>Tạo N proxy</kbd> ở giỏ bên phải.
+
+6. Chờ trạng thái lên **Sống**. Tool tự kiểm IP một lần rồi lưu lại.
+
+</Steps>
+
+## Mỗi vị trí chỉ có vài IP
+
+Mỗi vị trí ExpressVPN chỉ có **2 đến 4 máy chủ**, mỗi máy chủ một IP. Tool **không tạo trùng IP**: khi vị trí đã dùng hết máy chủ, tool dừng ở đó và báo *Tool chỉ tạo tới khi hết máy chủ để không trùng IP*.
+
+Muốn nhiều IP hơn, **chọn thêm vị trí**, ví dụ thêm nhiều thành phố của Mỹ.
+
+<Aside type="tip">
+Mở cửa sổ chọn thành phố và bấm vào một vị trí để xem chi tiết: **Máy chủ (IP) của vị trí**, **Đã có proxy**, **Sẽ tạo nếu chọn**.
+</Aside>
+
+## Nhập file .ovpn (cách khác)
+
+Nếu muốn dùng đúng file cấu hình tải từ ExpressVPN:
+
+<Steps>
+
+1. Lưu tài khoản OpenVPN như trên trước.
+
+2. Bấm <kbd>Nhập file .ovpn thay vì chọn vị trí</kbd>.
+
+3. Bấm <kbd>Chọn file .ovpn của ExpressVPN</kbd>, chọn một hoặc nhiều file. Mỗi file là một vị trí.
+
+4. Bấm <kbd>Quay lại chọn vị trí</kbd> để về cách chọn thường.
+
+</Steps>
+
+File `.ovpn` tải ở cùng trang **Manual Configuration** → **OpenVPN** trên expressvpn.com.
+
+<Aside type="caution" title="Giới hạn thiết bị của gói ExpressVPN">
+ExpressVPN giới hạn số thiết bị nối cùng lúc theo gói. **Mỗi proxy tính là một thiết bị.** Tạo quá số thiết bị thì các proxy sau báo **Lỗi đường VPN**. Tắt hoặc xóa bớt proxy ExpressVPN để nhả suất.
+</Aside>

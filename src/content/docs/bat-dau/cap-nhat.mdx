@@ -1,0 +1,46 @@
+---
+title: Cập nhật tool
+description: Manager VPN tự báo khi có bản mới. Cài bản mới bằng một nút bấm, proxy tự chạy lại sau khi cài.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Tool tự kiểm tra bản mới **lúc mở** và **mỗi 6 giờ**. Có bản mới thì một băng báo hiện trên đầu cửa sổ.
+
+<TutorialVideo id="bat-dau-cap-nhat" />
+
+## Làm từng bước
+
+<Steps>
+
+1. Khi thấy băng **Có bản mới Manager VPN …**, bấm <kbd>Cập nhật ngay</kbd>.
+
+2. Băng chuyển sang **Đang tải … MB**. Chờ tải xong.
+
+3. Tool tự cài bản mới rồi **tự mở lại**. Proxy dừng khoảng **một phút** trong lúc cài, sau đó tự chạy lại đúng cổng cũ.
+
+4. Kiểm tra cuối thanh bên trái, thẻ tài khoản ghi **Phiên bản** mới.
+
+</Steps>
+
+Chưa muốn cập nhật thì bấm <kbd>Để sau</kbd>. Nút **Có bản mới …** vẫn nằm cuối thanh bên để bạn cài lúc khác.
+
+## Kiểm tra bản mới bằng tay
+
+- Cuối thanh bên trái, bấm <kbd>Kiểm tra cập nhật</kbd>.
+- Hoặc mở **Cài đặt** → **Phiên bản & hỗ trợ** → <kbd>Kiểm tra bản mới</kbd>.
+
+Đang ở bản mới nhất thì tool báo **Bạn đang dùng bản mới nhất**.
+
+## Xem có gì mới
+
+Bấm <kbd>Có gì mới</kbd> cuối thanh bên trái để đọc ghi chú thay đổi của bản đang dùng.
+
+<Aside type="note" title="Bản cập nhật an toàn">
+Tool chỉ cài bản **đã ký số bởi LVC**. Danh sách proxy, cổng, user và mật khẩu, tài khoản VPN đã lưu đều giữ nguyên sau khi cập nhật.
+</Aside>
+
+<Aside type="caution" title="Đừng mở bộ cài bản cũ">
+Luôn cài bản mới nhất. Mở lại bộ cài của bản cũ có thể làm mất các thiết lập chỉ bản mới mới hiểu.
+</Aside>

@@ -1,0 +1,64 @@
+---
+title: Cài đặt tool
+description: Cài Manager VPN trên Windows, mở lần đầu, và biết tool chạy ngầm dưới khay hệ thống như thế nào.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Manager VPN cài như một phần mềm Windows bình thường. Không cần cài Ubuntu, Docker hay app của nhà VPN (trừ khi bạn dùng tab **IP xoay**, cần app ExpressVPN).
+
+<TutorialVideo id="bat-dau-cai-dat" />
+
+## Máy cần có
+
+| Yêu cầu | Vì sao cần |
+| --- | --- |
+| **Windows 10 hoặc 11, 64-bit** | Tool chỉ có bản cho Windows. |
+| **Mạng Internet** | Tool đăng nhập bản quyền, tải danh sách máy chủ và nối VPN qua mạng. |
+| **Tài khoản VPN đã mua** | NordVPN, Surfshark, ExpressVPN hoặc HMA VPN. Urban VPN miễn phí, không cần tài khoản. |
+
+{/* CẦN XÁC NHẬN: bản Windows tối thiểu thật sự hỗ trợ. */}
+
+## Làm từng bước
+
+<Steps>
+
+1. Tải file bộ cài do LVC Media gửi, tên dạng `Manager-VPN-0.3.7.rar`.
+
+2. Giải nén file `.rar`. Bên trong có một file `Manager VPN_0.3.7_x64-setup.exe`.
+
+3. Nhấp đúp file `setup.exe`. Bộ cài chỉ cài cho tài khoản Windows đang dùng, nên **không hỏi quyền quản trị**.
+
+4. Nếu Windows hiện màn hình xanh *Windows protected your PC*, bấm **More info** rồi **Run anyway**.
+
+5. Cài xong, Manager VPN tự mở. Thấy màn hình đăng nhập có dòng **Proxy IPv4 riêng từ tài khoản VPN của bạn** là tool đã chạy được.
+
+6. Đăng nhập theo bài [Đăng nhập bản quyền](/bat-dau/dang-nhap/).
+
+</Steps>
+
+{/* CẦN XÁC NHẬN: khách nhận link tải bộ cài ở đâu (Zalo, trang tool.lvcmedia.vn hay GitHub). */}
+
+<Aside type="tip">
+Lần sau mở tool ở **Start menu**, gõ *Manager VPN*. Bạn cũng có thể bật [Khởi động cùng Windows](/cong-cu/cai-dat/#khởi-động-cùng-windows) để proxy tự lên mỗi khi bật máy.
+</Aside>
+
+## Tool chạy ngầm dưới khay hệ thống
+
+Bấm nút **X** ở góc phải cửa sổ **không tắt tool**. Cửa sổ thu xuống khay hệ thống (góc dưới bên phải, cạnh đồng hồ), proxy vẫn chạy tiếp.
+
+Chuột phải biểu tượng Manager VPN dưới khay để thấy:
+
+| Mục | Làm gì |
+| --- | --- |
+| **N cổng đang bật** | Số proxy đang chạy. Chỉ để xem. |
+| **Hiện Manager VPN** | Mở lại cửa sổ. |
+| **Tắt tất cả cổng** | Tắt mọi proxy cùng lúc. Sau đó có thêm mục **Bật lại N cổng vừa tắt**. |
+| **Thoát hẳn (dừng proxy, ngắt VPN)** | Đóng tool thật sự. Mọi proxy dừng. |
+
+Muốn bấm X là thoát hẳn, tắt mục **Bấm X để thu xuống khay hệ thống** trong [Cài đặt](/cong-cu/cai-dat/).
+
+<Aside type="caution" title="Chỉ mở một cửa sổ Manager VPN">
+Tool chỉ cho chạy một bản cùng lúc. Nếu bấm mở mà không thấy gì, tool đang nằm dưới khay: bấm biểu tượng dưới khay để hiện cửa sổ.
+</Aside>
