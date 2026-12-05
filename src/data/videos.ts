@@ -21,7 +21,7 @@ export const videos = {
 	"bat-dau-cap-nhat": { url: '', title: "Cập nhật Manager VPN lên bản mới", en: "Updating Manager VPN to a new version" },
 	"ip-tinh-tong-quan": { url: '', title: "Tổng quan tab IP tĩnh", en: "Static IP tab overview" },
 	"ip-tinh-theo-nuoc": { url: '', title: "Tạo proxy theo nước với nhiều nhà VPN", en: "Creating proxies by country across providers" },
-	"ip-tinh-nordvpn": { url: '', title: "Tạo proxy NordVPN", en: "Creating NordVPN proxies" },
+	"ip-tinh-nordvpn": { url: 'https://youtu.be/emdOlm4JyAA', title: "Tạo proxy NordVPN", en: "Creating NordVPN proxies" },
 	"ip-tinh-surfshark": { url: '', title: "Tạo proxy Surfshark", en: "Creating Surfshark proxies" },
 	"ip-tinh-expressvpn": { url: '', title: "Tạo proxy IP tĩnh ExpressVPN", en: "Creating static ExpressVPN proxies" },
 	"ip-tinh-hma": { url: 'https://youtu.be/aPgyvjaFhuM', title: "Tạo proxy HMA VPN", en: "Creating HMA VPN proxies" },
