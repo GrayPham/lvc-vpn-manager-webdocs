@@ -29,7 +29,7 @@ export const videos = {
 	"ip-tinh-firefox": { url: 'https://youtu.be/Gn1hqPcpDec', title: "Tạo proxy Firefox VPN", en: "Creating Firefox VPN proxies" },
 	"ip-tinh-gio": { url: '', title: "Giỏ tạo proxy, user và mật khẩu, nhóm", en: "The proxy cart, logins and groups" },
 	"quan-ly-danh-sach": { url: '', title: "Đọc danh sách proxy và trạng thái", en: "Reading the proxy list and statuses" },
-	"quan-ly-dung-proxy": { url: '', title: "Copy proxy và dán vào trình duyệt, tool", en: "Copying a proxy into a browser or tool" },
+	"quan-ly-dung-proxy": { url: 'https://youtu.be/_scwa3d8Wfk', title: "Copy proxy và dán vào trình duyệt, tool", en: "Copying a proxy into a browser or tool" },
 	"quan-ly-thao-tac": { url: '', title: "Kiểm, đổi IP, sửa và xóa proxy", en: "Checking, changing IP, editing and deleting proxies" },
 	"quan-ly-nhom": { url: '', title: "Chia proxy theo nhóm", en: "Organising proxies into groups" },
 	"quan-ly-cong-chung": { url: '', title: "Cổng chung: một proxy, nhiều IP", en: "Shared port: one proxy, many IPs" },
@@ -37,7 +37,7 @@ export const videos = {
 	"quan-ly-nhat-ky": { url: '', title: "Xem nhật ký và đo tốc độ proxy", en: "Viewing logs and testing proxy speed" },
 	"ip-xoay-expressvpn": { url: '', title: "IP xoay với app ExpressVPN", en: "Rotating IP with the ExpressVPN app" },
 	"ip-xoay-giu-ip": { url: '', title: "Giữ IP cố định cho proxy xoay", en: "Keeping a fixed IP for a rotating proxy" },
-	"cong-cu-kiem-tra-ip": { url: '', title: "Kiểm tra IP và tra cứu proxy", en: "Checking IPs and looking up proxies" },
+	"cong-cu-kiem-tra-ip": { url: 'https://youtu.be/_scwa3d8Wfk', title: "Kiểm tra IP và tra cứu proxy", en: "Checking IPs and looking up proxies" },
 	"cong-cu-cai-dat": { url: '', title: "Các mục trong Cài đặt", en: "Everything in Settings" },
 	"cong-cu-api": { url: '', title: "Gọi API cục bộ của Manager VPN", en: "Calling the Manager VPN local API" },
 } satisfies Record<string, { url: string; title: string; en: string }>;
