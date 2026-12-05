@@ -1,60 +1,64 @@
 ---
 title: Your first proxy
-description: Create your first static IP proxy with a NordVPN account, wait for it to turn Live, then paste it into your browser or tool. About 5 minutes.
+description: The common steps to create a static IP proxy with any VPN provider, wait for it to turn Live, then paste it into your browser or tool.
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-This page goes through the whole process once with **NordVPN**, the easiest VPN provider to set up. Other VPN providers work almost the same way; only the sign-in step differs. See each one under [By VPN provider](/en/ip-tinh/nordvpn/).
+Every VPN provider creates proxies the same way. Only the **sign-in** and **server choice** steps differ; see each provider's own page under **Proxy creation guides**.
 
 <TutorialVideo id="bat-dau-nhanh" />
 
-## What you need
+## Pick a VPN provider
 
-A NordVPN **access token**. To get one:
+| You have | Use the tab | Read |
+| --- | --- | --- |
+| A NordVPN account | **NordVPN** | [NordVPN](/en/ip-tinh/nordvpn/) |
+| A Surfshark account | **Surfshark** | [Surfshark](/en/ip-tinh/surfshark/) |
+| An ExpressVPN account | **ExpressVPN** | [ExpressVPN](/en/ip-tinh/expressvpn/) |
+| An HMA License Key | **HMA VPN** | [HMA VPN](/en/ip-tinh/hma-vpn/) |
+| No VPN account yet | **Urban VPN** (no account needed) | [Urban VPN](/en/ip-tinh/urban-vpn/) |
+| Firefox signed in to a Mozilla account | **Firefox VPN** | [Firefox VPN](/en/ip-tinh/firefox-vpn/) |
 
-1. Sign in to **Nord Account** (my.nordaccount.com) in your browser.
-2. Go to **NordVPN** → **Set up NordVPN manually**.
-3. Click **Generate new token** and copy the token.
-
-The tool uses the token only once to get **service credentials**. It does not save the token.
+Just want to try it out: use **Urban VPN**, no sign-in needed.
 
 ## Step by step
 
+![Create static IP proxies dialog: provider tabs, country list and the cart on the right](../../../../assets/anh/tao-tat-ca-nen-tang.png)
+
 <Steps>
 
-1. In the left sidebar, click <kbd>New proxy</kbd>. The **Static IP** screen opens.
+1. In the left sidebar, click <kbd>Create proxy</kbd>. The **Static IP** screen opens.
 
-2. Click <kbd>Create static IP proxies</kbd> in the top right. The **Create static IP proxies** dialog opens.
+2. Click <kbd>Create static IP proxies</kbd> at the top right. The **Create static IP proxies** dialog opens.
 
-3. Click the **NordVPN** tab in the top row of tabs.
+3. Click your VPN provider's tab in the top row. The first time you use that provider, sign in following its page in the table above.
 
-4. Paste the token into the **Paste access token** box and click <kbd>Sign in</kbd>. When you see the green line **Signed in to NordVPN**, you are done.
+4. Pick countries, or pick individual servers (NordVPN, ExpressVPN). The cart on the right adds up the proxies to create.
 
-5. In the country list, **click a country name**, for example Vietnam. The server picker opens.
+5. In the cart, leave **Proxy type** at **HTTP** and keep **User and password** on.
 
-6. Tick 1 to 3 servers on the right. Each server is one proxy with its own IP. Click <kbd>Done</kbd>.
+6. Click <kbd>Create N proxies</kbd>. The dialog closes and the new proxies appear in the list.
 
-7. The cart on the right shows **Will create N proxies**. Leave **Proxy type** at the default **HTTP** and keep **User and password** on.
+7. Wait for the **Status** column to change from **Connecting** to **Live**. The tool checks the IP and fills in **Exit IP**, **Country** and **ISP**.
 
-8. Click <kbd>Create N proxies</kbd>. The dialog closes and the new proxies appear in the list.
+8. Click <kbd>Copy</kbd> on the proxy row. The tool copies it as `127.0.0.1:port:user:pass`.
 
-9. Wait for the **Status** column to change from **Connecting** to **Live**. The tool checks the IP and fills in the **Exit IP**, **Country** and **ISP** columns.
-
-10. Click <kbd>Copy</kbd> on the proxy row. The tool copies it as `127.0.0.1:21001:user:pass`.
-
-11. Paste it into your antidetect browser or tool as type **HTTP**. See how to paste it in [Copy and use a proxy](/en/quan-ly/dung-proxy/).
+9. Paste it into your antidetect browser or tool as **HTTP**. See how in [Copy and use a proxy](/en/quan-ly/dung-proxy/).
 
 </Steps>
 
-<Aside type="caution" title="NordVPN runs only 10 proxies at once">
-One NordVPN account allows at most **10 servers at once**. The 11th Nord proxy and later are still created but stay **Off**. To turn one on, first turn off another Nord proxy.
+<Aside type="tip">
+To get IPs of one country from several VPN providers at once, use [Create by country](/en/ip-tinh/theo-nuoc/).
 </Aside>
 
-## Check the result
+## Check it
+
+![Proxy rows with the Copy, Check, Change IP, Delete and Edit buttons](../../../../assets/anh/dong-proxy.png)
 
 - Click <kbd>Check</kbd> on the proxy row to see the exit IP and latency.
-- Open the **IP check** page in the sidebar and paste the proxy line into the lookup box to see which country the proxy's IP is in.
+- Open **IP check** in the sidebar and paste the proxy line into the lookup box to see which country it exits from.
+- If a proxy shows an error, read the note under the Proxy column, or open the [Log](/en/quan-ly/nhat-ky/).
 
-Next, read the [Static IP overview](/en/ip-tinh/tong-quan/) to learn how to create many proxies from several VPN providers at once.
+Next, read the [Static IP overview](/en/ip-tinh/tong-quan/) to see how the VPN providers differ.

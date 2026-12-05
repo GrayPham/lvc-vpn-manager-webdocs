@@ -4,11 +4,10 @@ description: See your real ISP IP and current outgoing IP, and look up many IPs 
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
-import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 The **IP check** screen answers three questions: what your real IP is, which IP your computer is using to go online, and where any IP or proxy is located and what type it is.
 
-<TutorialVideo id="cong-cu-kiem-tra-ip" />
+![IP check screen: real IP card, current outgoing IP card and the IP or proxy lookup box](../../../../assets/cong-cu/kiem-tra-ip-tong.png)
 
 ## Your computer's IPs
 
@@ -17,7 +16,9 @@ The **IP check** screen answers three questions: what your real IP is, which IP 
 | **Real IP (ISP)** | The IP your ISP gives your computer, even while a VPN is on. The tool **hides it by default** so screenshots do not expose it. Click <kbd>Show IP</kbd> to see it, and <kbd>Hide IP</kbd> to hide it again. |
 | **Current outgoing IP** | The IP that apps on your computer (not using the tool's proxies) are using right now. Checked through ip-api.com and Cloudflare 1.1.1.1. |
 
-Below the cards, the tool shows *This PC is going online with its real IP, not through the VPN* or *This PC is going online through the VPN, websites cannot see the real IP*. Click <kbd>Recheck</kbd> to check again.
+The yellow line above the two cards shows *This PC is going online with its real IP, not through the VPN* or *This PC is going online through the VPN, websites cannot see the real IP*, plus the ExpressVPN status. The top right of each card shows the IP type (see [The Type column](#the-type-column)). Click <kbd>Recheck</kbd> at the top to check again.
+
+The **1.1.1.1** line is the IP Cloudflare sees, plus the nearest Cloudflare station (for example *HKG* is Hong Kong).
 
 <Aside type="note">
 If the Cloudflare line differs from the IP above, the exit IP changes with each connection. This is common while ExpressVPN is on in the [Rotating IP](/en/ip-xoay/expressvpn/) tab.

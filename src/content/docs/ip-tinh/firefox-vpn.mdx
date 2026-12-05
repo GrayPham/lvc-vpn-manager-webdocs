@@ -1,0 +1,82 @@
+---
+title: Firefox VPN
+description: Tạo proxy miễn phí từ VPN có sẵn trong trình duyệt Firefox, dùng tài khoản Mozilla đã đăng nhập. Hỗ trợ 6 nước, tối đa 50 proxy mỗi nước.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Firefox có sẵn VPN miễn phí cho tài khoản Mozilla. Manager VPN đọc tài khoản bạn đã đăng nhập trong Firefox và biến VPN đó thành proxy, không cần cài thêm app VPN.
+
+<TutorialVideo id="ip-tinh-firefox" />
+
+## Cần chuẩn bị
+
+- Trình duyệt **Firefox** cài trên máy, đã **đăng nhập tài khoản Mozilla**.
+- Đã **bật VPN trong Firefox ít nhất một lần** (biểu tượng VPN ở góc phải thanh công cụ). Lần bật này để Firefox lưu cookie mà tool cần.
+- Nên cài **Python** trên máy. Tool dùng Python để xin token của Firefox VPN. Máy không có Python thì tool vẫn thử cách khác, nhưng dễ bị Mozilla từ chối hơn.
+
+## Làm từng bước
+
+![Tab Firefox VPN: tài khoản Mozilla, trạng thái Cookie WAF, 6 nước và số proxy mỗi nước trong giỏ](../../../assets/anh/tab-firefox.png)
+
+<Steps>
+
+1. Mở **Tạo proxy IP tĩnh** → tab **Firefox VPN**. Tool tự tìm tài khoản Mozilla trong Firefox.
+
+2. Xem dòng trạng thái:
+   - **Cookie WAF: Còn hạn**: sẵn sàng tạo proxy.
+   - **Cookie WAF: Đã hết hạn**: mở Firefox, bật biểu tượng VPN một lần, quay lại tool bấm <kbd>Kiểm tra lại cookie</kbd>.
+
+3. Tick các nước muốn lấy IP.
+
+4. Ở giỏ bên phải, chỉnh **Proxy Firefox mỗi nước** bằng nút <kbd>−</kbd> và <kbd>+</kbd>, từ 1 tới 50.
+
+5. Bấm <kbd>Tạo N proxy</kbd>.
+
+6. Chờ trạng thái lên **Sống**, rồi bấm <kbd>Copy</kbd> để dùng.
+
+</Steps>
+
+Trong danh sách, proxy Firefox có nhãn **Firefox** ở cột Nền tảng và ghi chú *Firefox VPN - tên nước*.
+
+## Các nước hỗ trợ
+
+| Nước | Mã |
+| --- | --- |
+| Mỹ | US |
+| Đức | DE |
+| Nhật Bản | JP |
+| Úc | AU |
+| Argentina | AR |
+| Nam Phi | ZA |
+
+Cổng của proxy lấy theo [Dải cổng theo quốc gia](/cong-cu/cai-dat/#dải-cổng-theo-quốc-gia). Nước chưa có dải thì cổng bắt đầu từ **24001**.
+
+## IP ra của proxy Firefox
+
+Các proxy cùng nước đi chung một máy chủ của Firefox. **IP ra do Firefox chia**, nên các proxy cùng nước có thể ra IP khác nhau, và IP của một proxy có thể đổi giữa các lần kết nối. Cần IP giữ nguyên lâu dài thì dùng [NordVPN](/ip-tinh/nordvpn/), [Surfshark](/ip-tinh/surfshark/) hoặc [ExpressVPN](/ip-tinh/expressvpn/).
+
+Bấm <kbd>Đổi IP</kbd> trên dòng proxy Firefox: tool xin token mới rồi nối lại.
+
+## Tool tự lo token
+
+Proxy Firefox chạy bằng token Mozilla cấp, hết hạn sau khoảng một giờ. Tool **tự gia hạn trước khi hết hạn** cho mọi proxy Firefox đang bật. Token bị từ chối giữa chừng thì tool tự xin token mới và nối lại, phần mềm đang dùng proxy không phải làm gì.
+
+Có nhiều tài khoản Mozilla trên các profile Firefox khác nhau thì tool liệt kê đủ, dùng tài khoản còn xin được token.
+
+## Lỗi hay gặp
+
+| Thông báo | Cách xử lý |
+| --- | --- |
+| *Chưa tìm thấy tài khoản Mozilla VPN trên Firefox* | Mở Firefox, đăng nhập tài khoản Mozilla rồi bật VPN một lần. |
+| *Cookie Fastly WAF đã hết hạn (HTTP 406)* | Mở Firefox, bật biểu tượng VPN một lần, rồi bấm <kbd>Kiểm tra lại cookie</kbd>. |
+| *Khu vực của bạn chưa được Mozilla hỗ trợ (HTTP 451)* | Mozilla chưa mở VPN miễn phí cho khu vực của mạng bạn đang dùng. |
+| *Fastly MASQUE từ chối token* | Tool tự thử token mới. Vẫn lỗi thì mở Firefox kiểm tra còn đăng nhập không. |
+
+<Aside type="caution" title="Nguồn miễn phí">
+- VPN miễn phí của Firefox có **giới hạn dung lượng** cho mỗi tài khoản. Dùng hết thì proxy ngừng chạy cho tới kỳ sau.
+- Mozilla có thể đổi hoặc ngừng dịch vụ bất cứ lúc nào. Đừng dùng cho việc cần ổn định lâu dài.
+</Aside>
+
+Proxy báo lỗi: xem dòng báo ngay dưới cột Proxy, hoặc mở [Nhật ký](/quan-ly/nhat-ky/) để biết lý do.

@@ -4,11 +4,10 @@ description: Xem IP gốc nhà mạng, IP máy đang ra mạng, và tra cứu h�
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
-import TutorialVideo from '../../../components/TutorialVideo.astro';
 
 Màn hình **Kiểm tra IP** trả lời ba câu hỏi: IP thật của bạn là gì, máy đang ra mạng bằng IP nào, và một IP hoặc proxy bất kỳ nằm ở đâu, thuộc loại gì.
 
-<TutorialVideo id="cong-cu-kiem-tra-ip" />
+![Màn hình Kiểm tra IP: thẻ IP gốc, thẻ IP máy đang ra mạng và ô tra cứu IP hoặc proxy](../../../assets/cong-cu/kiem-tra-ip-tong.png)
 
 ## IP của máy
 
@@ -17,7 +16,9 @@ Màn hình **Kiểm tra IP** trả lời ba câu hỏi: IP thật của bạn l�
 | **IP gốc (nhà mạng)** | IP nhà mạng cấp cho máy, kể cả khi đang bật VPN. Tool **che sẵn** để chụp màn hình không lộ. Bấm <kbd>Hiện IP</kbd> để xem, <kbd>Che IP</kbd> để che lại. |
 | **IP máy đang ra mạng** | IP mà các app trên máy (không qua proxy của tool) đang dùng lúc này. Kiểm qua ip-api.com và Cloudflare 1.1.1.1. |
 
-Dưới thẻ, tool ghi *Máy đang ra mạng bằng IP gốc, không qua VPN* hoặc *Máy đang ra mạng qua VPN, trang web không thấy IP gốc*. Bấm <kbd>Kiểm lại</kbd> để kiểm lại.
+Dòng màu vàng phía trên hai thẻ ghi *Máy đang ra mạng bằng IP gốc, không qua VPN* hoặc *Máy đang ra mạng qua VPN, trang web không thấy IP gốc*, kèm trạng thái ExpressVPN. Góc phải mỗi thẻ là loại IP (xem [Cột Loại](#cột-loại)). Bấm <kbd>Kiểm lại</kbd> ở góc trên để kiểm lại.
+
+Dòng **1.1.1.1** là IP mà Cloudflare nhìn thấy, kèm trạm Cloudflare gần nhất (ví dụ *trạm HKG* là Hồng Kông).
 
 <Aside type="note">
 Dòng Cloudflare khác IP ở trên nghĩa là IP ra đổi theo từng kết nối. Hay gặp khi đang bật ExpressVPN ở tab [IP xoay](/ip-xoay/expressvpn/).

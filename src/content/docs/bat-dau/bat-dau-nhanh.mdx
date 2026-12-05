@@ -1,26 +1,31 @@
 ---
 title: Tạo proxy đầu tiên
-description: Tạo proxy IP tĩnh đầu tiên bằng tài khoản NordVPN, chờ proxy lên Sống rồi dán vào trình duyệt hoặc tool, trong khoảng 5 phút.
+description: Các bước chung để tạo proxy IP tĩnh với bất kỳ nhà VPN nào, chờ proxy lên Sống rồi dán vào trình duyệt hoặc tool.
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Bài này đi một lượt từ đầu tới cuối với **NordVPN**, nhà VPN dễ thiết lập nhất. Các nhà VPN khác làm gần giống, chỉ khác bước đăng nhập. Xem từng bài ở mục [Từng nhà VPN](/ip-tinh/nordvpn/).
+Nhà VPN nào cũng tạo proxy theo cùng một luồng. Chỉ bước **đăng nhập** và **chọn máy chủ** là khác nhau, xem ở bài riêng của từng nhà trong mục **Hướng dẫn Tạo proxy**.
 
 <TutorialVideo id="bat-dau-nhanh" />
 
-## Chuẩn bị
+## Chọn nhà VPN
 
-Một **access token** NordVPN. Lấy như sau:
+| Bạn đang có | Dùng tab | Xem bài |
+| --- | --- | --- |
+| Tài khoản NordVPN | **NordVPN** | [NordVPN](/ip-tinh/nordvpn/) |
+| Tài khoản Surfshark | **Surfshark** | [Surfshark](/ip-tinh/surfshark/) |
+| Tài khoản ExpressVPN | **ExpressVPN** | [ExpressVPN](/ip-tinh/expressvpn/) |
+| License Key HMA | **HMA VPN** | [HMA VPN](/ip-tinh/hma-vpn/) |
+| Chưa có tài khoản VPN nào | **Urban VPN** (không cần tài khoản) | [Urban VPN](/ip-tinh/urban-vpn/) |
+| Firefox đã đăng nhập tài khoản Mozilla | **Firefox VPN** | [Firefox VPN](/ip-tinh/firefox-vpn/) |
 
-1. Đăng nhập **Nord Account** (my.nordaccount.com) trên trình duyệt.
-2. Vào **NordVPN** → **Set up NordVPN manually**.
-3. Bấm **Generate new token**, copy chuỗi token.
-
-Tool chỉ dùng token một lần để lấy **service credentials**, không lưu token.
+Chỉ muốn thử trước: dùng **Urban VPN**, không phải đăng nhập gì.
 
 ## Làm từng bước
+
+![Hộp thoại Tạo proxy IP tĩnh: hàng tab nhà VPN, danh sách nước và giỏ bên phải](../../../assets/anh/tao-tat-ca-nen-tang.png)
 
 <Steps>
 
@@ -28,33 +33,32 @@ Tool chỉ dùng token một lần để lấy **service credentials**, không l
 
 2. Bấm <kbd>Tạo proxy IP tĩnh</kbd> ở góc phải. Hộp thoại **Tạo proxy IP tĩnh** hiện lên.
 
-3. Bấm tab **NordVPN** ở hàng tab trên cùng.
+3. Bấm tab nhà VPN của bạn ở hàng tab trên cùng. Lần đầu dùng nhà đó thì đăng nhập theo bài riêng ở bảng trên.
 
-4. Dán token vào ô **Dán access token**, bấm <kbd>Đăng nhập</kbd>. Thấy dòng xanh **Đã đăng nhập NordVPN** là xong.
+4. Chọn nước, hoặc chọn từng máy chủ (NordVPN, ExpressVPN). Giỏ bên phải cộng dần số proxy sẽ tạo.
 
-5. Trong danh sách nước, **bấm vào tên một nước**, ví dụ Việt Nam. Cửa sổ chọn máy chủ mở ra.
+5. Trong giỏ, để mặc định **Loại proxy** là **HTTP** và bật **User và mật khẩu**.
 
-6. Tick 1 đến 3 máy chủ bên phải. Mỗi máy chủ là một proxy với một IP riêng. Bấm <kbd>Xong</kbd>.
+6. Bấm <kbd>Tạo N proxy</kbd>. Hộp thoại đóng, proxy mới hiện trong danh sách.
 
-7. Giỏ bên phải hiện **Sẽ tạo N proxy**. Để mặc định **Loại proxy** là **HTTP** và bật **User và mật khẩu**.
+7. Chờ cột **Trạng thái** chuyển từ **Đang nối** sang **Sống**. Tool tự kiểm IP và điền cột **IP ra**, **Nước**, **Nhà mạng**.
 
-8. Bấm <kbd>Tạo N proxy</kbd>. Hộp thoại đóng, proxy mới hiện trong danh sách.
+8. Bấm <kbd>Copy</kbd> trên dòng proxy. Tool chép dạng `127.0.0.1:cổng:user:pass`.
 
-9. Chờ cột **Trạng thái** chuyển từ **Đang nối** sang **Sống**. Tool tự kiểm IP và điền cột **IP ra**, **Nước**, **Nhà mạng**.
-
-10. Bấm <kbd>Copy</kbd> trên dòng proxy. Tool chép dạng `127.0.0.1:21001:user:pass`.
-
-11. Dán vào trình duyệt antidetect hoặc tool của bạn, kiểu **HTTP**. Xem cách dán ở [Copy và dùng proxy](/quan-ly/dung-proxy/).
+9. Dán vào trình duyệt antidetect hoặc tool của bạn, kiểu **HTTP**. Xem cách dán ở [Copy và dùng proxy](/quan-ly/dung-proxy/).
 
 </Steps>
 
-<Aside type="caution" title="NordVPN chỉ chạy 10 proxy cùng lúc">
-Một tài khoản NordVPN chỉ cho dùng tối đa **10 máy chủ cùng lúc**. Proxy Nord thứ 11 trở đi vẫn được tạo nhưng để ở trạng thái **Đã tắt**. Muốn bật, tắt bớt proxy Nord khác trước.
+<Aside type="tip">
+Muốn lấy IP một nước từ nhiều nhà VPN cùng lúc, dùng [Tạo theo nước](/ip-tinh/theo-nuoc/).
 </Aside>
 
 ## Kiểm tra lại
 
+![Dòng proxy với các nút Copy, Kiểm, Đổi IP, Xóa, Sửa](../../../assets/anh/dong-proxy.png)
+
 - Bấm <kbd>Kiểm</kbd> trên dòng proxy để xem IP ra và độ trễ.
 - Mở trang **Kiểm tra IP** ở thanh bên, dán dòng proxy vào ô tra cứu để xem proxy ra IP nước nào.
+- Proxy báo lỗi: xem dòng báo ngay dưới cột Proxy, hoặc mở [Nhật ký](/quan-ly/nhat-ky/).
 
-Tiếp theo, đọc [Tổng quan IP tĩnh](/ip-tinh/tong-quan/) để biết cách tạo nhiều proxy ở nhiều nhà VPN cùng lúc.
+Tiếp theo, đọc [Tổng quan IP tĩnh](/ip-tinh/tong-quan/) để biết các nhà VPN khác nhau thế nào.

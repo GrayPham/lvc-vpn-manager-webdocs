@@ -1,0 +1,82 @@
+---
+title: Firefox VPN
+description: Create free proxies from the VPN built into Firefox, using the Mozilla account you are signed in with. 6 countries, up to 50 proxies per country.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Firefox has a free built-in VPN for Mozilla accounts. Manager VPN reads the account you are signed in with in Firefox and turns that VPN into proxies, with no extra VPN app to install.
+
+<TutorialVideo id="ip-tinh-firefox" />
+
+## Before you start
+
+- **Firefox** installed on the computer and **signed in to a Mozilla account**.
+- The **VPN turned on in Firefox at least once** (the VPN icon at the right of the toolbar). This lets Firefox store the cookie the tool needs.
+- **Python** installed is recommended. The tool uses Python to request the Firefox VPN token. Without Python the tool tries another way, but Mozilla is more likely to refuse it.
+
+## Step by step
+
+![Firefox VPN tab: Mozilla account, WAF cookie status, 6 countries and proxies per country in the cart](../../../../assets/anh/tab-firefox.png)
+
+<Steps>
+
+1. Open **Create static IP proxies** → the **Firefox VPN** tab. The tool finds the Mozilla account in Firefox by itself.
+
+2. Check the status line:
+   - **WAF Cookie: Valid**: ready to create proxies.
+   - **WAF Cookie: Expired**: open Firefox, toggle the VPN icon once, come back and click <kbd>Re-validate cookie</kbd>.
+
+3. Tick the countries you want IPs from.
+
+4. In the cart on the right, set **Firefox proxies per country** with <kbd>−</kbd> and <kbd>+</kbd>, from 1 to 50.
+
+5. Click <kbd>Create N proxies</kbd>.
+
+6. Wait for the status to show **Live**, then click <kbd>Copy</kbd> to use it.
+
+</Steps>
+
+In the list, Firefox proxies show **Firefox** in the Platform column and the note *Firefox VPN - country name*.
+
+## Supported countries
+
+| Country | Code |
+| --- | --- |
+| United States | US |
+| Germany | DE |
+| Japan | JP |
+| Australia | AU |
+| Argentina | AR |
+| South Africa | ZA |
+
+Ports follow the [port range by country](/en/cong-cu/cai-dat/#port-range-by-country). Countries without a range start at port **24001**.
+
+## Exit IPs of Firefox proxies
+
+Proxies of the same country share one Firefox server. **Firefox assigns the exit IP**, so proxies of the same country may exit from different IPs, and a proxy's IP can change between connections. If you need an IP that stays the same, use [NordVPN](/en/ip-tinh/nordvpn/), [Surfshark](/en/ip-tinh/surfshark/) or [ExpressVPN](/en/ip-tinh/expressvpn/).
+
+Clicking <kbd>Change IP</kbd> on a Firefox proxy requests a new token and reconnects.
+
+## The tool handles tokens
+
+Firefox proxies run on a token from Mozilla that expires after about an hour. The tool **renews it before it expires** for every enabled Firefox proxy. If the token is rejected mid-connection, the tool gets a new one and reconnects; the software using the proxy does not need to do anything.
+
+If several Mozilla accounts are signed in on different Firefox profiles, the tool lists them all and uses one that can still get a token.
+
+## Common errors
+
+| Message | What to do |
+| --- | --- |
+| *No Mozilla VPN account found in Firefox* | Open Firefox, sign in to your Mozilla account and turn the VPN on once. |
+| *Fastly WAF cookie expired (HTTP 406)* | Open Firefox, toggle the VPN icon once, then click <kbd>Re-validate cookie</kbd>. |
+| *Your region is not supported by Mozilla yet (HTTP 451)* | Mozilla does not offer the free VPN in the region of your network yet. |
+| *Fastly MASQUE rejected the token* | The tool tries a new token by itself. If it still fails, check in Firefox that you are still signed in. |
+
+<Aside type="caution" title="Free source">
+- Firefox's free VPN has a **data limit** per account. Once it is used up, the proxies stop until the next period.
+- Mozilla can change or stop the service at any time. Do not rely on it for anything that needs long-term stability.
+</Aside>
+
+If a proxy shows an error, read the note under the Proxy column, or open the [Log](/en/quan-ly/nhat-ky/) to see why.

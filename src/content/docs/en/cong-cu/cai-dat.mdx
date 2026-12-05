@@ -4,19 +4,20 @@ description: Account and license, language, Start with Windows, system tray, LAN
 ---
 
 import { Aside } from '@astrojs/starlight/components';
-import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 Click **Settings** in the left sidebar. The settings are arranged in groups, and you can scroll to any group.
 
-<TutorialVideo id="cong-cu-cai-dat" />
-
 ## Account and license
 
-Shows your account email, current **Plan** and expiry: **No expiry**, **N days left**, or **Expired**. The tool **rechecks the license every 6 hours**.
+![Account card in Settings: Activated status, expiry and the Sign out button](../../../../assets/cong-cu/cai-dat-tai-khoan.png)
+
+Shows your account name, the **Activated** status and expiry: **No expiry**, **N days left**, or **Expired**. The tool **rechecks the license every 6 hours**.
 
 <kbd>Sign out</kbd>: click twice, to avoid signing out by mistake. See [License sign-in](/en/bat-dau/dang-nhap/).
 
 ## System and application
+
+![System & application group: language, Start with Windows, hide to tray, LAN, port range by country, static IP health check](../../../../assets/cong-cu/cai-dat-he-thong.png)
 
 ### Display language
 
@@ -30,6 +31,7 @@ When on, the tool **starts hidden in the tray** when you turn on your computer, 
 
 - On: clicking **X** hides the window to the system tray. Proxies and VPN connections **keep running in the background**.
 - Off: clicking **X** **quits** the app, and every proxy stops.
+- The <kbd>Quit</kbd> button next to it quits the app right away, even when hide to tray is on.
 
 See also [Running in the system tray](/en/bat-dau/cai-dat/#running-in-the-system-tray).
 
@@ -43,13 +45,15 @@ Periodically checks the static IP routes that are live. If a route **fails 2 tim
 
 Choose the interval: **Off**, or every 5, 10, 15, 30 or 60 minutes.
 
-## VPN connections
+## VPN apps
+
+![VPN apps and Local API groups: supported VPN providers, VPN app folder, ExpressVPN protocol, API key and API address](../../../../assets/cong-cu/cai-dat-ung-dung-vpn.png)
 
 | Item | Used for |
 | --- | --- |
 | **Supported VPN platforms** | The list of VPN providers the tool can use. The tool uses the VPN account you bought and runs directly on Windows. |
 | **VPN app folder** | The tool searches every drive for the VPN app by itself. If it is installed in another folder or was just reinstalled, choose it again here. |
-| **ExpressVPN protocol** | Automatic, Lightway UDP, Lightway TCP, OpenVPN UDP, OpenVPN TCP. Applies to the Rotating IP tab from the next connection. |
+| **ExpressVPN** | Shows the ExpressVPN app version and Network Lock status. The box on the right picks the protocol: Automatic, Lightway UDP, Lightway TCP, OpenVPN UDP, OpenVPN TCP. Applies to the Rotating IP tab from the next connection. The app's WireGuard does not work with proxies. |
 
 ## Port range by country
 
@@ -69,7 +73,7 @@ Default ranges:
 - The trash button: **Remove this range**.
 - <kbd>Reset to default</kbd>: goes back to the table above.
 
-For countries without a range, proxies use a base port by type: WireGuard from 20001, NordVPN from 21001, OpenVPN from 22001, Urban from 25001.
+For countries without a range, proxies use a base port by type: WireGuard from 20001, NordVPN from 21001, OpenVPN from 22001, Firefox VPN from 24001, Urban from 25001.
 
 <Aside type="note">
 Changing port ranges applies only to **newly created** proxies. Existing proxies keep their ports.

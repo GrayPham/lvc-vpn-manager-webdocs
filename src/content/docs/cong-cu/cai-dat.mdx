@@ -4,19 +4,20 @@ description: Tài khoản và bản quyền, ngôn ngữ, khởi động cùng W
 ---
 
 import { Aside } from '@astrojs/starlight/components';
-import TutorialVideo from '../../../components/TutorialVideo.astro';
 
 Bấm **Cài đặt** ở thanh bên trái. Các mục xếp theo nhóm, nhóm nào cũng có thể cuộn tới.
 
-<TutorialVideo id="cong-cu-cai-dat" />
-
 ## Tài khoản và bản quyền
 
-Hiện email tài khoản, **Gói** đang dùng và hạn dùng: **Không thời hạn**, **Còn N ngày**, hoặc **Hết hạn**. Tool **tự kiểm bản quyền mỗi 6 giờ**.
+![Thẻ tài khoản trong Cài đặt: trạng thái Đã kích hoạt, hạn dùng và nút Đăng xuất](../../../assets/cong-cu/cai-dat-tai-khoan.png)
+
+Hiện tên tài khoản, trạng thái **Đã kích hoạt** và hạn dùng: **Không thời hạn**, **Còn N ngày**, hoặc **Hết hạn**. Tool **tự kiểm bản quyền mỗi 6 giờ**.
 
 <kbd>Đăng xuất</kbd>: bấm hai lần để tránh bấm nhầm. Xem [Đăng nhập](/bat-dau/dang-nhap/).
 
 ## Hệ thống và ứng dụng
+
+![Nhóm Hệ thống & ứng dụng: ngôn ngữ, khởi động cùng Windows, thu xuống khay, mạng LAN, dải cổng theo quốc gia, tự kiểm sức khỏe IP tĩnh](../../../assets/cong-cu/cai-dat-he-thong.png)
 
 ### Ngôn ngữ giao diện
 
@@ -30,6 +31,7 @@ Bật thì tool **tự mở ẩn dưới khay** khi bật máy, mọi proxy tự
 
 - Bật: bấm **X** thì cửa sổ thu xuống khay hệ thống. Proxy và kết nối VPN **vẫn chạy ngầm**.
 - Tắt: bấm **X** là **thoát hẳn** app, mọi proxy dừng.
+- Nút <kbd>Thoát hẳn</kbd> bên cạnh: tắt hẳn app ngay, kể cả khi đang bật thu xuống khay.
 
 Xem thêm [Tool chạy ngầm dưới khay hệ thống](/bat-dau/cai-dat/#tool-chạy-ngầm-dưới-khay-hệ-thống).
 
@@ -43,13 +45,15 @@ Trạng thái **Chỉ máy này**, **Tường lửa đã mở** hoặc **Chưa m
 
 Chọn chu kỳ: **Tắt**, hoặc mỗi 5, 10, 15, 30, 60 phút.
 
-## Kết nối VPN
+## Ứng dụng VPN
+
+![Nhóm Ứng dụng VPN và API cục bộ: nhà VPN hỗ trợ, thư mục cài app VPN, giao thức ExpressVPN, khóa API và địa chỉ API](../../../assets/cong-cu/cai-dat-ung-dung-vpn.png)
 
 | Mục | Dùng để |
 | --- | --- |
 | **Nền tảng VPN hỗ trợ** | Danh sách nhà VPN tool dùng được. Tool dùng tài khoản VPN bạn đã mua, chạy trực tiếp trên Windows. |
 | **Thư mục cài app VPN** | Tool tự tìm app VPN trên mọi ổ đĩa. Cài ở thư mục khác hoặc vừa cài lại thì chọn lại ở đây. |
-| **Giao thức ExpressVPN** | Tự động, Lightway UDP, Lightway TCP, OpenVPN UDP, OpenVPN TCP. Áp dụng cho tab IP xoay từ lần kết nối kế tiếp. |
+| **ExpressVPN** | Hiện phiên bản app ExpressVPN và trạng thái Network Lock. Ô bên phải chọn giao thức: Tự động, Lightway UDP, Lightway TCP, OpenVPN UDP, OpenVPN TCP. Áp dụng cho tab IP xoay từ lần kết nối kế tiếp. WireGuard của app không dùng được với proxy. |
 
 ## Dải cổng theo quốc gia
 
@@ -69,7 +73,7 @@ Dải mặc định:
 - Nút thùng rác: **Xóa dải này**.
 - <kbd>Đặt lại mặc định</kbd>: về bảng trên.
 
-Nước chưa có dải thì proxy dùng cổng gốc theo loại: WireGuard từ 20001, NordVPN từ 21001, OpenVPN từ 22001, Urban từ 25001.
+Nước chưa có dải thì proxy dùng cổng gốc theo loại: WireGuard từ 20001, NordVPN từ 21001, OpenVPN từ 22001, Firefox VPN từ 24001, Urban từ 25001.
 
 <Aside type="note">
 Đổi dải cổng chỉ áp dụng cho proxy **tạo mới**. Proxy đã có giữ nguyên cổng.

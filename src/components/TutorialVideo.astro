@@ -4,7 +4,7 @@
  *
  * Dùng trong trang .mdx:  <TutorialVideo id="accounts-google" />
  * Link video KHÔNG ghi ở đây mà ở src/data/videos.ts — đổi video chỉ sửa
- * đúng một file đó. Ô còn trống thì hiện khung "đang cập nhật".
+ * đúng một file đó. Ô còn trống thì không hiện gì (trang dùng ảnh chụp thay).
  */
 import { videos } from '../data/videos';
 
@@ -30,12 +30,11 @@ function toYoutubeId(raw: string): string {
 const isEnglish = Astro.locals.starlightRoute?.locale === 'en';
 const youtubeId = toYoutubeId(entry.url);
 const caption = title ?? (isEnglish ? entry.en : entry.title);
-const comingSoon = isEnglish ? 'Tutorial video coming soon' : 'Video hướng dẫn đang được cập nhật';
 ---
 
-<figure class="tutorial-video">
-	{
-		youtubeId ? (
+{
+	youtubeId && (
+		<figure class="tutorial-video">
 			<div class="tutorial-video__frame">
 				<iframe
 					src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`}
@@ -45,16 +44,10 @@ const comingSoon = isEnglish ? 'Tutorial video coming soon' : 'Video hướng d�
 					allowfullscreen
 				/>
 			</div>
-		) : (
-			<div class="tutorial-video__frame tutorial-video__placeholder">
-				<span class="tutorial-video__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
-				<span>{comingSoon}</span>
-				{import.meta.env.DEV && <code>mã: {id}</code>}
-			</div>
-		)
-	}
-	<figcaption>🎬 {caption}</figcaption>
-</figure>
+			<figcaption>🎬 {caption}</figcaption>
+		</figure>
+	)
+}
 
 <style>
 	.tutorial-video {
@@ -74,26 +67,6 @@ const comingSoon = isEnglish ? 'Tutorial video coming soon' : 'Video hướng d�
 		width: 100%;
 		height: 100%;
 		border: 0;
-	}
-	.tutorial-video__placeholder {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 0.5rem;
-		color: var(--sl-color-gray-3);
-		background: linear-gradient(135deg, var(--sl-color-gray-6), var(--sl-color-gray-5));
-		font-size: var(--sl-text-sm);
-	}
-	.tutorial-video__icon {
-		display: grid;
-		place-items: center;
-		width: 3.5rem;
-		height: 3.5rem;
-		border-radius: 50%;
-		background: var(--sl-color-accent);
-		color: var(--sl-color-white);
-		padding-left: 0.15rem;
 	}
 	.tutorial-video figcaption {
 		margin-top: 0.5rem;

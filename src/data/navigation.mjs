@@ -33,8 +33,8 @@ export const navigation = [
 			{ label: 'Tổng quan IP tĩnh', en: 'Static IP overview', link: '/ip-tinh/tong-quan/', icon: 'information' },
 			{ label: 'Tạo theo nước', en: 'Create by country', link: '/ip-tinh/theo-nuoc/', icon: 'translate' },
 			{
-				label: 'Từng nhà VPN',
-				en: 'By VPN provider',
+				label: 'Hướng dẫn Tạo proxy',
+				en: 'Proxy creation guides',
 				icon: 'seti:config',
 				children: [
 					{ label: 'NordVPN', en: 'NordVPN', link: '/ip-tinh/nordvpn/' },
@@ -42,6 +42,7 @@ export const navigation = [
 					{ label: 'ExpressVPN', en: 'ExpressVPN', link: '/ip-tinh/expressvpn/' },
 					{ label: 'HMA VPN', en: 'HMA VPN', link: '/ip-tinh/hma-vpn/' },
 					{ label: 'Urban VPN', en: 'Urban VPN', link: '/ip-tinh/urban-vpn/' },
+					{ label: 'Firefox VPN', en: 'Firefox VPN', link: '/ip-tinh/firefox-vpn/' },
 				],
 			},
 			{ label: 'Giỏ tạo proxy và tài khoản', en: 'Proxy cart and logins', link: '/ip-tinh/gio-tao-proxy/', icon: 'add-document' },
