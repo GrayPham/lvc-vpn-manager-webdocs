@@ -23,7 +23,7 @@ export const videos = {
 	"ip-tinh-theo-nuoc": { url: '', title: "Tạo proxy theo nước với nhiều nhà VPN", en: "Creating proxies by country across providers" },
 	"ip-tinh-nordvpn": { url: 'https://youtu.be/emdOlm4JyAA', title: "Tạo proxy NordVPN", en: "Creating NordVPN proxies" },
 	"ip-tinh-surfshark": { url: '', title: "Tạo proxy Surfshark", en: "Creating Surfshark proxies" },
-	"ip-tinh-expressvpn": { url: '', title: "Tạo proxy IP tĩnh ExpressVPN", en: "Creating static ExpressVPN proxies" },
+	"ip-tinh-expressvpn": { url: 'https://youtu.be/KeUNhjX6VtE', title: "Tạo proxy IP tĩnh ExpressVPN", en: "Creating static ExpressVPN proxies" },
 	"ip-tinh-hma": { url: 'https://youtu.be/aPgyvjaFhuM', title: "Tạo proxy HMA VPN", en: "Creating HMA VPN proxies" },
 	"ip-tinh-urban": { url: 'https://youtu.be/r-a7Y188GWc', title: "Tạo proxy Urban VPN miễn phí", en: "Creating free Urban VPN proxies" },
 	"ip-tinh-firefox": { url: 'https://youtu.be/Gn1hqPcpDec', title: "Tạo proxy Firefox VPN", en: "Creating Firefox VPN proxies" },
