@@ -35,7 +35,7 @@ export const videos = {
 	"quan-ly-cong-chung": { url: '', title: "Cổng chung: một proxy, nhiều IP", en: "Shared port: one proxy, many IPs" },
 	"quan-ly-mang-lan": { url: '', title: "Dùng proxy từ máy khác trong mạng LAN", en: "Using proxies from other computers on the LAN" },
 	"quan-ly-nhat-ky": { url: '', title: "Xem nhật ký và đo tốc độ proxy", en: "Viewing logs and testing proxy speed" },
-	"ip-xoay-expressvpn": { url: '', title: "IP xoay với app ExpressVPN", en: "Rotating IP with the ExpressVPN app" },
+	"ip-xoay-expressvpn": { url: 'https://youtu.be/IM4H1AEjp_8', title: "IP xoay với app ExpressVPN", en: "Rotating IP with the ExpressVPN app" },
 	"ip-xoay-giu-ip": { url: '', title: "Giữ IP cố định cho proxy xoay", en: "Keeping a fixed IP for a rotating proxy" },
 	"cong-cu-kiem-tra-ip": { url: 'https://youtu.be/_scwa3d8Wfk', title: "Kiểm tra IP và tra cứu proxy", en: "Checking IPs and looking up proxies" },
 	"cong-cu-cai-dat": { url: '', title: "Các mục trong Cài đặt", en: "Everything in Settings" },
