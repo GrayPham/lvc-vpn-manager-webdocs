@@ -13,7 +13,7 @@ Firefox có sẵn VPN miễn phí cho tài khoản Mozilla. Manager VPN đọc t
 ## Cần chuẩn bị
 
 - Trình duyệt **Firefox** cài trên máy, đã **đăng nhập tài khoản Mozilla**.
-- Đã **bật VPN trong Firefox ít nhất một lần** (biểu tượng VPN ở góc phải thanh công cụ). Lần bật này để Firefox lưu cookie mà tool cần.
+- **VPN trong Firefox đang bật** (biểu tượng VPN ở góc phải thanh công cụ), và Firefox để mở suốt lúc dùng proxy. Firefox bật VPN thì mới lưu cookie mà tool cần.
 - Nên cài **Python** trên máy. Tool dùng Python để xin token của Firefox VPN. Máy không có Python thì tool vẫn thử cách khác, nhưng dễ bị Mozilla từ chối hơn.
 
 ### Bật VPN trong Firefox
@@ -26,9 +26,13 @@ VPN có sẵn trong Firefox nhưng đang ẩn. Thanh công cụ chưa có biểu
 
 2. Gõ `browser.ipProtection.enabled` vào ô tìm kiếm. Bấm nút đổi ở cuối dòng cho giá trị thành **true**.
 
-3. Tắt hẳn Firefox rồi mở lại. Biểu tượng VPN hiện ở góc phải thanh công cụ. Bấm vào để bật VPN một lần.
+3. Tắt hẳn Firefox rồi mở lại. Biểu tượng VPN hiện ở góc phải thanh công cụ. Bấm vào để bật VPN.
 
 </Steps>
+
+<Aside type="caution" title="Giữ Firefox mở và bật VPN">
+Suốt lúc dùng proxy Firefox, hãy **để Firefox mở và bật VPN**. Chưa bật VPN trong Firefox, hoặc tắt Firefox, thì proxy Firefox trong tool **mất kết nối**. Lỡ tắt thì mở lại Firefox, bật VPN, rồi bấm <kbd>Kiểm tra lại cookie</kbd> trong tool.
+</Aside>
 
 ## Làm từng bước
 
@@ -40,7 +44,7 @@ VPN có sẵn trong Firefox nhưng đang ẩn. Thanh công cụ chưa có biểu
 
 2. Xem dòng trạng thái:
    - **Cookie WAF: Còn hạn**: sẵn sàng tạo proxy.
-   - **Cookie WAF: Đã hết hạn**: mở Firefox, bật biểu tượng VPN một lần, quay lại tool bấm <kbd>Kiểm tra lại cookie</kbd>.
+   - **Cookie WAF: Đã hết hạn**: mở Firefox, bật VPN và để Firefox mở, quay lại tool bấm <kbd>Kiểm tra lại cookie</kbd>.
 
 3. Tick các nước muốn lấy IP.
 
@@ -80,7 +84,7 @@ Cần IP giữ nguyên cả sau khi tắt mở tool thì dùng [NordVPN](/ip-tin
 
 ## Tool tự lo token
 
-Proxy Firefox chạy bằng token Mozilla cấp, mỗi token chỉ sống khoảng 10 phút. Tool **tự xin token mới trước khi hết hạn** cho mọi proxy Firefox đang bật. Proxy chạy được cả khi đã tắt Firefox, không cần mở Firefox suốt. Token bị từ chối giữa chừng thì tool tự xin token mới và nối lại, phần mềm đang dùng proxy không phải làm gì.
+Proxy Firefox chạy bằng token Mozilla cấp, mỗi token chỉ sống khoảng 10 phút. Tool **tự xin token mới trước khi hết hạn** cho mọi proxy Firefox đang bật. Tool chỉ xin được token khi Firefox đang mở và bật VPN, nên **đừng tắt Firefox** lúc đang dùng proxy. Token bị từ chối giữa chừng thì tool tự xin token mới và nối lại, phần mềm đang dùng proxy không phải làm gì.
 
 Có nhiều tài khoản Mozilla trên các profile Firefox khác nhau thì tool liệt kê đủ, dùng tài khoản còn xin được token.
 
@@ -88,8 +92,8 @@ Có nhiều tài khoản Mozilla trên các profile Firefox khác nhau thì tool
 
 | Thông báo | Cách xử lý |
 | --- | --- |
-| *Chưa tìm thấy tài khoản Mozilla VPN trên Firefox* | Mở Firefox, đăng nhập tài khoản Mozilla rồi bật VPN một lần. |
-| *Cookie Fastly WAF đã hết hạn (HTTP 406)* | Mở Firefox, bật biểu tượng VPN một lần, rồi bấm <kbd>Kiểm tra lại cookie</kbd>. |
+| *Chưa tìm thấy tài khoản Mozilla VPN trên Firefox* | Mở Firefox, đăng nhập tài khoản Mozilla rồi bật VPN. |
+| *Cookie Fastly WAF đã hết hạn (HTTP 406)* | Mở Firefox, bật VPN và để Firefox mở, rồi bấm <kbd>Kiểm tra lại cookie</kbd>. |
 | *Khu vực của bạn chưa được Mozilla hỗ trợ (HTTP 451)* | Mozilla chưa mở VPN miễn phí cho khu vực của mạng bạn đang dùng. |
 | *Fastly MASQUE từ chối token* | Tool tự thử token mới. Vẫn lỗi thì mở Firefox kiểm tra còn đăng nhập không. |
 

@@ -13,7 +13,7 @@ Firefox has a free built-in VPN for Mozilla accounts. Manager VPN reads the acco
 ## Before you start
 
 - **Firefox** installed on the computer and **signed in to a Mozilla account**.
-- The **VPN turned on in Firefox at least once** (the VPN icon at the right of the toolbar). This lets Firefox store the cookie the tool needs.
+- The **VPN in Firefox turned on** (the VPN icon at the right of the toolbar), with Firefox kept open while you use the proxies. Firefox stores the cookie the tool needs only while its VPN is on.
 - **Python** installed is recommended. The tool uses Python to request the Firefox VPN token. Without Python the tool tries another way, but Mozilla is more likely to refuse it.
 
 ### Turn on the VPN in Firefox
@@ -26,9 +26,13 @@ Firefox has the VPN built in, but hidden. If the toolbar has no VPN icon, turn i
 
 2. Type `browser.ipProtection.enabled` in the search box. Click the toggle button at the end of the row so the value becomes **true**.
 
-3. Close Firefox completely and open it again. The VPN icon appears at the right of the toolbar. Click it to turn the VPN on once.
+3. Close Firefox completely and open it again. The VPN icon appears at the right of the toolbar. Click it to turn the VPN on.
 
 </Steps>
+
+<Aside type="caution" title="Keep Firefox open with the VPN on">
+While you use Firefox proxies, **keep Firefox open with its VPN turned on**. If the VPN in Firefox is not on, or Firefox is closed, the Firefox proxies in the tool **lose their connection**. If you closed it, open Firefox again, turn the VPN on, then click <kbd>Re-validate cookie</kbd> in the tool.
+</Aside>
 
 ## Step by step
 
@@ -40,7 +44,7 @@ Firefox has the VPN built in, but hidden. If the toolbar has no VPN icon, turn i
 
 2. Check the status line:
    - **WAF Cookie: Valid**: ready to create proxies.
-   - **WAF Cookie: Expired**: open Firefox, toggle the VPN icon once, come back and click <kbd>Re-validate cookie</kbd>.
+   - **WAF Cookie: Expired**: open Firefox, turn the VPN on and keep Firefox open, come back and click <kbd>Re-validate cookie</kbd>.
 
 3. Tick the countries you want IPs from.
 
@@ -80,7 +84,7 @@ If you need an IP that stays the same even after restarting the tool, use [NordV
 
 ## The tool handles tokens
 
-Firefox proxies run on a token from Mozilla and each token lives only about 10 minutes. The tool **gets a new token before it expires** for every enabled Firefox proxy. The proxies keep working after you close Firefox; it does not need to stay open. If the token is rejected mid-connection, the tool gets a new one and reconnects; the software using the proxy does not need to do anything.
+Firefox proxies run on a token from Mozilla and each token lives only about 10 minutes. The tool **gets a new token before it expires** for every enabled Firefox proxy. The tool can only get tokens while Firefox is open with the VPN on, so **do not close Firefox** while you use the proxies. If the token is rejected mid-connection, the tool gets a new one and reconnects; the software using the proxy does not need to do anything.
 
 If several Mozilla accounts are signed in on different Firefox profiles, the tool lists them all and uses one that can still get a token.
 
@@ -88,8 +92,8 @@ If several Mozilla accounts are signed in on different Firefox profiles, the too
 
 | Message | What to do |
 | --- | --- |
-| *No Mozilla VPN account found in Firefox* | Open Firefox, sign in to your Mozilla account and turn the VPN on once. |
-| *Fastly WAF cookie expired (HTTP 406)* | Open Firefox, toggle the VPN icon once, then click <kbd>Re-validate cookie</kbd>. |
+| *No Mozilla VPN account found in Firefox* | Open Firefox, sign in to your Mozilla account and turn the VPN on. |
+| *Fastly WAF cookie expired (HTTP 406)* | Open Firefox, turn the VPN on and keep Firefox open, then click <kbd>Re-validate cookie</kbd>. |
 | *Your region is not supported by Mozilla yet (HTTP 451)* | Mozilla does not offer the free VPN in the region of your network yet. |
 | *Fastly MASQUE rejected the token* | The tool tries a new token by itself. If it still fails, check in Firefox that you are still signed in. |
 
