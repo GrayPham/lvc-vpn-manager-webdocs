@@ -16,6 +16,20 @@ Firefox có sẵn VPN miễn phí cho tài khoản Mozilla. Manager VPN đọc t
 - Đã **bật VPN trong Firefox ít nhất một lần** (biểu tượng VPN ở góc phải thanh công cụ). Lần bật này để Firefox lưu cookie mà tool cần.
 - Nên cài **Python** trên máy. Tool dùng Python để xin token của Firefox VPN. Máy không có Python thì tool vẫn thử cách khác, nhưng dễ bị Mozilla từ chối hơn.
 
+### Bật VPN trong Firefox
+
+VPN có sẵn trong Firefox nhưng đang ẩn. Thanh công cụ chưa có biểu tượng VPN thì bật như sau:
+
+<Steps>
+
+1. Mở Firefox, gõ `about:config` vào thanh địa chỉ rồi nhấn <kbd>Enter</kbd>. Firefox hỏi thì bấm <kbd>Chấp nhận rủi ro và tiếp tục</kbd>.
+
+2. Gõ `browser.ipProtection.enabled` vào ô tìm kiếm. Bấm nút đổi ở cuối dòng cho giá trị thành **true**.
+
+3. Tắt hẳn Firefox rồi mở lại. Biểu tượng VPN hiện ở góc phải thanh công cụ. Bấm vào để bật VPN một lần.
+
+</Steps>
+
 ## Làm từng bước
 
 ![Tab Firefox VPN: tài khoản Mozilla, trạng thái Cookie WAF, 6 nước và số proxy mỗi nước trong giỏ](../../../assets/anh/tab-firefox.png)
@@ -55,13 +69,18 @@ Cổng của proxy lấy theo [Dải cổng theo quốc gia](/cong-cu/cai-dat/#d
 
 ## IP ra của proxy Firefox
 
-Các proxy cùng nước đi chung một máy chủ của Firefox. **IP ra do Firefox chia**, nên các proxy cùng nước có thể ra IP khác nhau, và IP của một proxy có thể đổi giữa các lần kết nối. Cần IP giữ nguyên lâu dài thì dùng [NordVPN](/ip-tinh/nordvpn/), [Surfshark](/ip-tinh/surfshark/) hoặc [ExpressVPN](/ip-tinh/expressvpn/).
+Các proxy cùng nước đi chung một máy chủ của Firefox. **IP ra do Firefox chia**, nên các proxy cùng nước có thể ra IP khác nhau.
 
-Bấm <kbd>Đổi IP</kbd> trên dòng proxy Firefox: tool xin token mới rồi nối lại.
+Từ bản 0.3.14, **mỗi proxy Firefox giữ một IP** suốt lúc tool đang chạy. Trang đích báo lỗi cũng không làm proxy đổi IP. IP của proxy Firefox chỉ đổi khi:
+
+- Bạn bấm <kbd>Đổi IP</kbd> trên dòng proxy đó. Tool xin token mới rồi nối lại, chỉ proxy được chọn đổi IP, các proxy Firefox khác giữ nguyên.
+- Bạn tắt rồi mở lại tool, hoặc mạng máy rớt hẳn. Khi tool nối lại, Firefox cấp IP mới.
+
+Cần IP giữ nguyên cả sau khi tắt mở tool thì dùng [NordVPN](/ip-tinh/nordvpn/), [Surfshark](/ip-tinh/surfshark/) hoặc [ExpressVPN](/ip-tinh/expressvpn/).
 
 ## Tool tự lo token
 
-Proxy Firefox chạy bằng token Mozilla cấp, hết hạn sau khoảng một giờ. Tool **tự gia hạn trước khi hết hạn** cho mọi proxy Firefox đang bật. Token bị từ chối giữa chừng thì tool tự xin token mới và nối lại, phần mềm đang dùng proxy không phải làm gì.
+Proxy Firefox chạy bằng token Mozilla cấp, mỗi token chỉ sống khoảng 10 phút. Tool **tự xin token mới trước khi hết hạn** cho mọi proxy Firefox đang bật. Proxy chạy được cả khi đã tắt Firefox, không cần mở Firefox suốt. Token bị từ chối giữa chừng thì tool tự xin token mới và nối lại, phần mềm đang dùng proxy không phải làm gì.
 
 Có nhiều tài khoản Mozilla trên các profile Firefox khác nhau thì tool liệt kê đủ, dùng tài khoản còn xin được token.
 

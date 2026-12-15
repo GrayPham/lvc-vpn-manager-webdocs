@@ -41,9 +41,21 @@ Status **This PC only**, **Firewall open** or **Firewall closed**, with an <kbd>
 
 ### Static IP health check
 
-Periodically checks the static IP routes that are live. If a route **fails 2 times in a row**, the tool **reconnects it to the same server** to keep the IP.
+Periodically calls through every enabled static IP proxy (NordVPN, Surfshark, ExpressVPN, HMA, Urban, Firefox) to refresh its exit IP and flag broken ones. If an OpenVPN route **fails 2 times in a row**, the tool **reconnects it to the same server** to keep the IP.
 
-Choose the interval: **Off**, or every 5, 10, 15, 30 or 60 minutes.
+Choose the interval: **Off**, or every 5, 10, 15, 30 or 60 minutes. The default is **10 minutes**.
+
+### Auto change IP when a proxy dies
+
+When the health check finds a proxy port open but its IP failing **2 times in a row**, the tool **switches it to another IP** and keeps the port, user and password. The software using the proxy needs no change.
+
+- OpenVPN routes (Surfshark, ExpressVPN, HMA): the tool first reconnects to the same server to keep the IP. Only if it is still dead does it change the IP.
+- Every proxy failing at once: the tool treats it as a network outage on this computer and does not switch.
+- Each proxy is switched at most **once every 10 minutes**.
+
+On by default. It only runs while **Static IP health check** is on. Turn it off if you must keep exactly one IP; dead proxies then only show **Error**.
+
+Since version 0.3.14, this **leaves proxies set to Keep fixed IP alone**. Every static IP proxy has Keep fixed IP turned on by default. To let the tool change a proxy's IP by itself, right-click that proxy in the list and choose **Stop keeping fixed IP**.
 
 ## VPN apps
 

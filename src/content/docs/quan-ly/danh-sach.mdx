@@ -40,6 +40,7 @@ Màn hình **IP tĩnh** liệt kê mọi proxy IP tĩnh, mọi nhà VPN, trong *
 | Trạng thái | Ý nghĩa | Làm gì |
 | --- | --- | --- |
 | **Sống** | Proxy dùng được. | Không cần làm gì. |
+| **Lỗi gần đây** | Có kết nối qua proxy vừa hỏng sau lần kiểm cuối. IP cũ bị gạch ngang. Tool tự kiểm lại trong vòng 1 phút. | Chờ tool kiểm lại, hoặc bấm <kbd>Kiểm</kbd>. |
 | **Sống N/M** | Cổng chung: N trên M đường đang sống. | Không cần làm gì nếu N lớn hơn 0. |
 | **Đang nối** | Đường VPN đang dựng. | Chờ vài giây. |
 | **Bị từ chối, đang thử lại** | Nhà VPN từ chối đăng nhập, tool tự thử lại. | Kéo dài thì kiểm tra user và mật khẩu OpenVPN. |
@@ -51,7 +52,7 @@ Màn hình **IP tĩnh** liệt kê mọi proxy IP tĩnh, mọi nhà VPN, trong *
 | **Đã tắt** | Bạn đã tắt proxy. | Bật công tắc ở cột Thao tác. |
 
 <Aside type="tip" title="Tool tự giữ proxy sống">
-Trong [Cài đặt](/cong-cu/cai-dat/), mục **Tự kiểm sức khỏe IP tĩnh** cho tool kiểm định kỳ. Đường nào hỏng 2 lần liền, tool tự nối lại **đúng máy chủ cũ** để giữ IP, rồi báo *Đường cổng … hỏng hai lần liền, tool đã tự nối lại với đúng máy chủ cũ*.
+Trong [Cài đặt](/cong-cu/cai-dat/), mục **Tự kiểm sức khỏe IP tĩnh** cho tool gọi thử định kỳ qua mọi proxy IP tĩnh đang bật, để cột **IP ra** luôn là IP đang chạy và proxy hỏng hiện **Lỗi**. Đường OpenVPN nào hỏng 2 lần liền, tool tự nối lại **đúng máy chủ cũ** để giữ IP, rồi báo *Đường cổng … hỏng hai lần liền, tool đã tự nối lại với đúng máy chủ cũ*.
 </Aside>
 
 ## Lọc và tìm

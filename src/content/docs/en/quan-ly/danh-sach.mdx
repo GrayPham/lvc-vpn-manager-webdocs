@@ -40,6 +40,7 @@ The **Static IP** screen lists every static IP proxy, from every VPN provider, i
 | Status | Meaning | What to do |
 | --- | --- | --- |
 | **Live** | The proxy works. | Nothing. |
+| **Recent error** | A connection through the proxy failed after the last check. The old IP is struck through. The tool checks again within 1 minute. | Wait for the recheck, or click <kbd>Check</kbd>. |
 | **Live N/M** | Shared port: N of M routes are live. | Nothing, as long as N is greater than 0. |
 | **Connecting** | The VPN route is being set up. | Wait a few seconds. |
 | **Rejected, retrying** | The VPN provider rejected the login; the tool retries by itself. | If it lasts, check the OpenVPN user and password. |
@@ -51,7 +52,7 @@ The **Static IP** screen lists every static IP proxy, from every VPN provider, i
 | **Off** | You turned the proxy off. | Turn on the switch in the Actions column. |
 
 <Aside type="tip" title="The tool keeps proxies alive">
-In [Settings](/en/cong-cu/cai-dat/), **Static IP health check** makes the tool check periodically. If a route fails 2 times in a row, the tool reconnects it to **the same server** to keep the IP, then reports *The route on port … failed twice in a row; the tool reconnected it to the same server*.
+In [Settings](/en/cong-cu/cai-dat/), **Static IP health check** makes the tool call through every enabled static IP proxy periodically, so the **Exit IP** column shows the IP in use and broken proxies show **Error**. If an OpenVPN route fails 2 times in a row, the tool reconnects it to **the same server** to keep the IP, then reports *The route on port … failed twice in a row; the tool reconnected it to the same server*.
 </Aside>
 
 ## Filter and search

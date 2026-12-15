@@ -16,6 +16,20 @@ Firefox has a free built-in VPN for Mozilla accounts. Manager VPN reads the acco
 - The **VPN turned on in Firefox at least once** (the VPN icon at the right of the toolbar). This lets Firefox store the cookie the tool needs.
 - **Python** installed is recommended. The tool uses Python to request the Firefox VPN token. Without Python the tool tries another way, but Mozilla is more likely to refuse it.
 
+### Turn on the VPN in Firefox
+
+Firefox has the VPN built in, but hidden. If the toolbar has no VPN icon, turn it on like this:
+
+<Steps>
+
+1. Open Firefox, type `about:config` in the address bar and press <kbd>Enter</kbd>. If Firefox warns you, click <kbd>Accept the Risk and Continue</kbd>.
+
+2. Type `browser.ipProtection.enabled` in the search box. Click the toggle button at the end of the row so the value becomes **true**.
+
+3. Close Firefox completely and open it again. The VPN icon appears at the right of the toolbar. Click it to turn the VPN on once.
+
+</Steps>
+
 ## Step by step
 
 ![Firefox VPN tab: Mozilla account, WAF cookie status, 6 countries and proxies per country in the cart](../../../../assets/anh/tab-firefox.png)
@@ -55,13 +69,18 @@ Ports follow the [port range by country](/en/cong-cu/cai-dat/#port-range-by-coun
 
 ## Exit IPs of Firefox proxies
 
-Proxies of the same country share one Firefox server. **Firefox assigns the exit IP**, so proxies of the same country may exit from different IPs, and a proxy's IP can change between connections. If you need an IP that stays the same, use [NordVPN](/en/ip-tinh/nordvpn/), [Surfshark](/en/ip-tinh/surfshark/) or [ExpressVPN](/en/ip-tinh/expressvpn/).
+Proxies of the same country share one Firefox server. **Firefox assigns the exit IP**, so proxies of the same country may exit from different IPs.
 
-Clicking <kbd>Change IP</kbd> on a Firefox proxy requests a new token and reconnects.
+Since version 0.3.14, **each Firefox proxy keeps one IP** for as long as the tool is running. A failing target site no longer makes the proxy change IP. A Firefox proxy's IP only changes when:
+
+- You click <kbd>Change IP</kbd> on that proxy's row. The tool requests a new token and reconnects; only the selected proxy changes IP, other Firefox proxies keep theirs.
+- You close and reopen the tool, or the computer's network drops completely. When the tool reconnects, Firefox assigns a new IP.
+
+If you need an IP that stays the same even after restarting the tool, use [NordVPN](/en/ip-tinh/nordvpn/), [Surfshark](/en/ip-tinh/surfshark/) or [ExpressVPN](/en/ip-tinh/expressvpn/).
 
 ## The tool handles tokens
 
-Firefox proxies run on a token from Mozilla that expires after about an hour. The tool **renews it before it expires** for every enabled Firefox proxy. If the token is rejected mid-connection, the tool gets a new one and reconnects; the software using the proxy does not need to do anything.
+Firefox proxies run on a token from Mozilla and each token lives only about 10 minutes. The tool **gets a new token before it expires** for every enabled Firefox proxy. The proxies keep working after you close Firefox; it does not need to stay open. If the token is rejected mid-connection, the tool gets a new one and reconnects; the software using the proxy does not need to do anything.
 
 If several Mozilla accounts are signed in on different Firefox profiles, the tool lists them all and uses one that can still get a token.
 

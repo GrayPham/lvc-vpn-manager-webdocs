@@ -41,9 +41,21 @@ Trạng thái **Chỉ máy này**, **Tường lửa đã mở** hoặc **Chưa m
 
 ### Tự kiểm sức khỏe IP tĩnh
 
-Định kỳ kiểm tra các đường IP tĩnh đang sống. Đường nào **hỏng 2 lần liền** thì tool **tự nối lại đúng máy chủ cũ** để giữ IP.
+Định kỳ gọi thử qua mọi proxy IP tĩnh đang bật (NordVPN, Surfshark, ExpressVPN, HMA, Urban, Firefox) để cập nhật IP ra và báo proxy nào hỏng. Đường OpenVPN nào **hỏng 2 lần liền** thì tool **tự nối lại đúng máy chủ cũ** để giữ IP.
 
-Chọn chu kỳ: **Tắt**, hoặc mỗi 5, 10, 15, 30, 60 phút.
+Chọn chu kỳ: **Tắt**, hoặc mỗi 5, 10, 15, 30, 60 phút. Mặc định **10 phút**.
+
+### Tự đổi IP khi proxy chết
+
+Tự kiểm thấy cổng proxy vẫn mở mà IP không gọi được **2 lần liền** thì tool **tự đổi sang IP khác**, giữ nguyên cổng, user và mật khẩu. Phần mềm đang dùng proxy không phải sửa gì.
+
+- Đường OpenVPN (Surfshark, ExpressVPN, HMA): tool nối lại đúng máy chủ cũ trước để giữ IP. Vẫn chết mới đổi IP.
+- Mọi proxy cùng chết một lúc: tool coi là mạng máy đang rớt, không đổi IP.
+- Mỗi proxy tự đổi tối đa **10 phút một lần**.
+
+Mặc định **bật**. Cần bật **Tự kiểm sức khỏe IP tĩnh** thì mục này mới chạy. Tắt đi nếu bạn cần giữ đúng một IP, proxy chết khi đó chỉ báo **Lỗi**.
+
+Từ bản 0.3.14, mục này **không đụng tới proxy đang Giữ IP cố định**. Mọi proxy IP tĩnh được bật Giữ IP cố định sẵn. Muốn tool được tự đổi IP một proxy, bấm chuột phải vào proxy đó trong danh sách rồi chọn **Bỏ giữ IP cố định**.
 
 ## Ứng dụng VPN
 
