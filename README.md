@@ -4,7 +4,7 @@ Trang hướng dẫn sử dụng tool **Manager VPN** (biến tài khoản VPN t
 Mỗi trang là một file `.mdx`: chữ thường kèm vài khối đặc biệt, sửa bằng VS Code hay Notepad đều được.
 Khung trang nhân bản từ trang docs LVC Auto Post, cách dựng xem `LAM-WEB-DOCS-CHO-TOOL-MOI.md`.
 
-Địa chỉ dự kiến: **https://vpndoc.lvcmedia.vn** (đổi ở `SITE` trong `astro.config.mjs` nếu dùng tên miền khác).
+Địa chỉ dự kiến: **https://vpndocs.lvcmedia.vn** (đổi ở `SITE` trong `astro.config.mjs` nếu dùng tên miền khác).
 
 ## 1. Thay video hướng dẫn
 

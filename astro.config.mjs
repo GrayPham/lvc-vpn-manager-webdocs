@@ -4,7 +4,10 @@ import starlight from '@astrojs/starlight';
 import { SUPPORT_LINK, toStarlightSidebar } from './src/data/navigation.mjs';
 
 // Tên miền chính của trang (gắn ở Worker → Settings → Domains & Routes).
-const SITE = 'https://vpndoc.lvcmedia.vn';
+const SITE = 'https://vpndocs.lvcmedia.vn';
+
+// Google Analytics (GA4) của vpndocs.lvcmedia.vn.
+const GA_ID = 'G-Q60JZPTVFT';
 
 export default defineConfig({
 	site: SITE,
@@ -14,6 +17,17 @@ export default defineConfig({
 			description: 'Hướng dẫn sử dụng Manager VPN: biến tài khoản VPN bạn đang có thành nhiều proxy IPv4 riêng, IP tĩnh hoặc IP xoay, dùng cho trình duyệt và tool.',
 			logo: { src: './src/assets/logo.png', alt: 'Manager VPN' },
 			favicon: '/favicon.png',
+			// Google tag (gtag.js), có trên mọi trang.
+			head: [
+				{ tag: 'script', attrs: { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${GA_ID}` } },
+				{
+					tag: 'script',
+					content: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');`,
+				},
+			],
 			defaultLocale: 'root',
 			// Tiếng Việt ở gốc (/…), tiếng Anh dưới /en/….
 			locales: {
