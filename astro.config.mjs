@@ -7,7 +7,7 @@ import { SUPPORT_LINK, toStarlightSidebar } from './src/data/navigation.mjs';
 const SITE = 'https://vpndocs.lvcmedia.vn';
 
 // Google Analytics (GA4) của vpndocs.lvcmedia.vn.
-const GA_ID = 'G-Q60JZPTVFT';
+const GA_ID = 'G-CCTRBRMPT6';
 
 export default defineConfig({
 	site: SITE,
