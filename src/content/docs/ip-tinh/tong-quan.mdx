@@ -6,7 +6,7 @@ description: IP tĩnh là gì, các nhà VPN hỗ trợ, cách hộp thoại T�
 import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Mỗi proxy **IP tĩnh** ghim một máy chủ VPN riêng. Proxy đó luôn ra cùng một IP, kể cả khi bạn tắt máy mở lại. Máy tính của bạn **không đi qua VPN**: chỉ phần mềm dùng proxy mới đi qua.
+Mỗi proxy **IP tĩnh** ghim một máy chủ VPN riêng. Với nhà VPN trả phí, proxy đó giữ cùng một IP, kể cả khi bạn tắt máy mở lại. Máy tính của bạn **không đi qua VPN**: chỉ phần mềm dùng proxy mới đi qua.
 
 <TutorialVideo id="ip-tinh-tong-quan" />
 
@@ -23,6 +23,32 @@ Mỗi proxy **IP tĩnh** ghim một máy chủ VPN riêng. Proxy đó luôn ra c
 | **PopVPN** | Tài khoản PopVPN có gói cước | Đăng nhập ngay trong tool. Tool kiểm IP ra thật trước khi tạo. Xem [PopVPN](/ip-tinh/popvpn/). |
 
 Không cần cài app của các nhà VPN trên. Tool tự nối VPN cho từng proxy ngay trên Windows.
+
+## Nên dùng VPN nào để giữ IP lâu
+
+Cần một IP dùng lâu dài, ví dụ nuôi tài khoản: chọn **ExpressVPN**, **NordVPN** hoặc **Surfshark (OpenVPN)**. Đừng dùng Urban VPN, Firefox VPN hay IP xoay cho việc này.
+
+| Nhà VPN | Giữ IP lâu | Tắt mở lại tool | Cần biết |
+| --- | --- | --- | --- |
+| **ExpressVPN** (tab IP tĩnh) | **Rất tốt** | Vẫn IP cũ | Khi theo dõi thử, 3 proxy đều giữ nguyên một IP hơn 6 ngày. Mỗi vị trí chỉ có 2 đến 4 IP. |
+| **NordVPN** | **Tốt** | Vẫn IP cũ | Tối đa 10 máy chủ cùng lúc cho cả tài khoản, tính cả thiết bị khác. |
+| **Surfshark, OpenVPN** | **Tốt** | Vẫn IP cũ | Nhiều vị trí, hợp khi cần nhiều IP. |
+| **HMA VPN** | Khá | Vẫn IP cũ nếu nối lại được | Nên có sẵn proxy nhà khác để dự phòng. |
+| **Surfshark, WireGuard** | Trung bình | Có thể đổi IP | Một vị trí có nhiều máy chủ, mỗi lần nối lại có thể vào máy khác. |
+| **Firefox VPN** | Kém | **Đổi IP** | Chỉ giữ IP trong lúc tool đang chạy. |
+| **Urban VPN** | Kém | Có thể đổi IP | Máy chủ miễn phí hay ngừng, lúc đó phải đổi sang máy chủ khác. |
+| **IP xoay** | Không giữ | Đổi IP | Mỗi kết nối một IP. |
+
+Để IP ít bị đổi nhất:
+
+- Để **Giữ IP cố định** bật (đã bật sẵn từ bản 0.3.14). Proxy đang giữ có hình mỏ neo cạnh tên nhà VPN.
+- Đừng bấm <kbd>Đổi IP</kbd> và đừng xóa proxy. Tạo lại có thể vào máy chủ khác.
+- Gia hạn gói VPN trước khi hết hạn.
+- Tạo xong, dùng [Đo giữ IP](/quan-ly/thao-tac/#đo-giữ-ip) để kiểm tra proxy có ra đúng một IP không.
+
+<Aside type="caution" title="Không nhà VPN nào hứa giữ IP mãi mãi">
+Nhà VPN có thể đổi hoặc gỡ máy chủ bất cứ lúc nào, khi đó IP sẽ mất. IP này cũng **dùng chung** với khách khác của nhà VPN, không phải IP riêng của bạn. Việc quan trọng thì nên có thêm proxy dự phòng.
+</Aside>
 
 ## Hộp thoại Tạo proxy IP tĩnh
 

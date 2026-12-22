@@ -6,7 +6,7 @@ description: What a static IP is, the supported VPN providers, how the Create st
 import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-Each **static IP** proxy is pinned to its own VPN server. That proxy always has the same IP, even after you restart your computer. Your computer **does not go through the VPN**: only software that uses the proxy does.
+Each **static IP** proxy is pinned to its own VPN server. With a paid VPN provider, that proxy keeps the same IP, even after you restart your computer. Your computer **does not go through the VPN**: only software that uses the proxy does.
 
 <TutorialVideo id="ip-tinh-tong-quan" />
 
@@ -23,6 +23,32 @@ Each **static IP** proxy is pinned to its own VPN server. That proxy always has 
 | **PopVPN** | A PopVPN account with an active plan | Sign in inside the tool. It checks the real exit IP before creating. See [PopVPN](/en/ip-tinh/popvpn/). |
 
 You do not need to install the apps of these VPN providers. The tool connects the VPN for each proxy directly on Windows.
+
+## Which VPN keeps an IP the longest
+
+If you need one IP for the long term, for example to run an account, choose **ExpressVPN**, **NordVPN** or **Surfshark (OpenVPN)**. Do not use Urban VPN, Firefox VPN or rotating IPs for this.
+
+| VPN provider | Keeps an IP | After restarting the tool | Good to know |
+| --- | --- | --- | --- |
+| **ExpressVPN** (Static IP tab) | **Very good** | Same IP | In our test, 3 proxies each kept one IP for more than 6 days. Each location has only 2 to 4 IPs. |
+| **NordVPN** | **Good** | Same IP | At most 10 servers at once per account, including your other devices. |
+| **Surfshark, OpenVPN** | **Good** | Same IP | Many locations, so it suits you when you need many IPs. |
+| **HMA VPN** | Fair | Same IP if it can reconnect | Keep a proxy from another provider as a backup. |
+| **Surfshark, WireGuard** | Average | IP may change | A location has several servers; each reconnect may reach a different one. |
+| **Firefox VPN** | Poor | **IP changes** | Keeps the IP only while the tool is running. |
+| **Urban VPN** | Poor | IP may change | Free servers often stop, and the proxy then has to move to another one. |
+| **Rotating IP** | Does not keep it | IP changes | One IP per connection. |
+
+To keep IP changes to a minimum:
+
+- Leave **Keep fixed IP** on (on by default since version 0.3.14). Proxies that keep their IP show an anchor icon next to the provider name.
+- Do not click <kbd>Change IP</kbd> and do not delete the proxy. A new one may use a different server.
+- Renew your VPN plan before it expires.
+- After creating a proxy, use [Measure IP hold](/en/quan-ly/thao-tac/#measure-ip-hold) to check that it always uses one IP.
+
+<Aside type="caution" title="No VPN provider promises an IP forever">
+A provider can change or remove a server at any time, and that IP is then lost. These IPs are also **shared** with the provider's other customers; they are not yours alone. For important work, keep a backup proxy.
+</Aside>
 
 ## The Create static IP proxies dialog
 
