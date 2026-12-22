@@ -14,14 +14,18 @@ With PopVPN, you sign in to your PopVPN account inside the tool. The tool gets t
 
 <Steps>
 
-1. Open **Create static IP proxies** → the **PopVPN** tab.
+1. Open **Create static IP proxies** and click the **PopVPN** card under **VPN platform**. In **Advanced** mode, click the **PopVPN** tab instead.
 
 2. Choose how to sign in:
 
    - **Password**: type your account (email or account number) and password, then click <kbd>Sign In</kbd>.
    - **OTP Code**: type your email, click <kbd>Send OTP</kbd>, get the code from your email, paste it in and click <kbd>Verify OTP</kbd>.
 
-3. When you see **Connected** and **Active plan** with its end date, you are done.
+   ![Steps 1 and 2: Click the PopVPN card, choose Password or OTP Code, fill in your account and click Sign In](../../../../assets/anh/buoc/pop-1-en.png)
+
+3. The PopVPN card changes to **Ready**. Click **Manage the PopVPN account** to see the status: when it shows **Connected** and **Active plan** with its end date, you are done.
+
+   ![Step 3: The PopVPN card shows Ready, the account shows Connected and Active plan](../../../../assets/anh/buoc/pop-2-en.png)
 
 </Steps>
 
@@ -31,23 +35,45 @@ When you sign in with a password, keep **Save the password to sign in again when
 
 If the status says **No active plan** or **Plan expired**, renew your PopVPN plan, then click <kbd>Check account</kbd>.
 
-## Pick servers and create proxies
+## Quick create by country
 
 <Steps>
 
-1. Click **Advanced** at the top. The table on the left lists servers by country and city. If the list is empty, click <kbd>Refresh servers</kbd>.
+1. Click **Quick** at the top and choose the **PopVPN** card.
 
-2. Tick a country, a city or single servers. You can also hold the left mouse button and drag to select many rows.
+2. Choose a **Country**. Leave **City** on **Automatic** to let the tool pick the best place. Set the **Number of proxies** with <kbd>−</kbd> and <kbd>+</kbd>.
 
-3. To see in advance which servers work and their real exit IP, click <kbd>Check servers</kbd>. Working servers show **LIVE**. You can skip this step: the tool checks them while creating.
+3. Click <kbd>Check and create automatically</kbd>. The tool uses servers already known to be LIVE first, and tests more only if needed.
 
-4. In the **Proxy cart** on the right, click <kbd>Check and create proxies</kbd>. The tool tests unchecked servers, drops failed and duplicate-IP ones, then creates the proxies.
-
-5. Wait for the status to turn **Live**, then click <kbd>Copy</kbd> to use it.
+   ![Steps 1 to 3: Click Quick and the PopVPN card, choose a country and the number of proxies, click Check and create automatically](../../../../assets/anh/buoc/pop-6-en.png)
 
 </Steps>
 
-For a faster way, click **Quick**: choose a **Country**, a **City** and the **Number of proxies**, then click <kbd>Check and create automatically</kbd>. The tool picks the best servers for you.
+The new proxies appear in the list. Wait for the status to turn **Live**, then click <kbd>Copy</kbd> to use one.
+
+## Pick servers yourself
+
+To choose countries, cities or single servers yourself, use **Advanced** mode.
+
+<Steps>
+
+1. Click **Advanced** at the top, then the **PopVPN** tab. The table on the left lists servers by country and city. If the list is empty, click <kbd>Refresh servers</kbd>.
+
+2. Tick a country, a city or single servers. Each country tick takes the best server; to take more, change **Each tick takes** below the table. You can also hold the left mouse button and drag to select many rows.
+
+3. To see in advance which servers work and their real exit IP, click <kbd>Check</kbd> and choose **Selected servers**. Working servers show **LIVE**. You can skip this step: the tool checks them while creating.
+
+   ![Steps 1 to 3: Click Advanced and the PopVPN tab, tick countries, click Check then Selected servers](../../../../assets/anh/buoc/pop-3-en.png)
+
+4. In the cart on the right, click <kbd>Create N proxies</kbd>. If the cart still has unchecked servers, the button becomes <kbd>Check and create proxies</kbd>: the tool tests them, drops failed and duplicate-IP servers, then creates the proxies.
+
+   ![Step 4: Click Create N proxies in the cart on the right](../../../../assets/anh/buoc/pop-4-en.png)
+
+5. Wait for the status to turn **Live**, then click <kbd>Copy</kbd> to use it.
+
+   ![Step 5: The PopVPN proxy is Live, click Copy](../../../../assets/anh/buoc/pop-5-en.png)
+
+</Steps>
 
 <Aside type="note">
 PopVPN only names a few servers per city. When a city row says *PopVPN gives no details yet for N servers; they are requested one by one.*, the tool is asking for the rest one at a time. This can take a few minutes.
@@ -55,7 +81,9 @@ PopVPN only names a few servers per city. When a city row says *PopVPN gives no 
 
 ## Automatic options
 
-These boxes are under **Automatic options** next to the account. All are on by default except **Switch server automatically on failure**.
+Click **Automatic options** at the right of the account box to open these settings. All are on by default except **Switch server automatically on failure**.
+
+![PopVPN Automatic options](../../../../assets/anh/buoc/pop-7-en.png)
 
 | Option | What it does |
 | --- | --- |
@@ -64,6 +92,8 @@ These boxes are under **Automatic options** next to the account. All are on by d
 | **Prefer unique IPs** | Skips servers whose exit IP another proxy already uses. |
 | **Switch server automatically on failure** | If the old server is gone, moves to another server in the same country. **The IP changes.** |
 | **Restore connections when the app opens** | Reconnects the enabled PopVPN proxies when the tool starts. |
+| **Check the account every** | How often the tool asks PopVPN about the session and plan. Default 5 minutes. |
+| **Scan results stay valid for** | After this time, servers are marked for a recheck and the tool tests them again before creating a proxy. Default 24 hours. |
 
 To keep an IP for a long time, leave **Switch server automatically on failure** off.
 
