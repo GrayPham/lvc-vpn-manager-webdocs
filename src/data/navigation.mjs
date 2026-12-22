@@ -43,6 +43,7 @@ export const navigation = [
 					{ label: 'HMA VPN', en: 'HMA VPN', link: '/ip-tinh/hma-vpn/' },
 					{ label: 'Urban VPN', en: 'Urban VPN', link: '/ip-tinh/urban-vpn/' },
 					{ label: 'Firefox VPN', en: 'Firefox VPN', link: '/ip-tinh/firefox-vpn/' },
+					{ label: 'PopVPN', en: 'PopVPN', link: '/ip-tinh/popvpn/' },
 				],
 			},
 			{ label: 'Giỏ tạo proxy và tài khoản', en: 'Proxy cart and logins', link: '/ip-tinh/gio-tao-proxy/', icon: 'add-document' },

@@ -1,0 +1,76 @@
+---
+title: PopVPN
+description: Sign in to your PopVPN account inside the tool, check servers to see their real exit IP, then create one proxy per server.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+With PopVPN, you sign in to your PopVPN account inside the tool. The tool gets the servers your plan can use, tests them to read each server's real exit IP, and creates **one proxy per server**. **You do not need to install the PopVPN app.** Available from version 0.3.16.
+
+<TutorialVideo id="ip-tinh-popvpn" />
+
+## Sign in to PopVPN
+
+<Steps>
+
+1. Open **Create static IP proxies** → the **PopVPN** tab.
+
+2. Choose how to sign in:
+
+   - **Password**: type your account (email or account number) and password, then click <kbd>Sign In</kbd>.
+   - **OTP Code**: type your email, click <kbd>Send OTP</kbd>, get the code from your email, paste it in and click <kbd>Verify OTP</kbd>.
+
+3. When you see **Connected** and **Active plan** with its end date, you are done.
+
+</Steps>
+
+<Aside type="tip">
+When you sign in with a password, keep **Save the password to sign in again when the session ends** ticked. Windows encrypts this password, and only your Windows account can read it. With OTP, once the session fully expires you need a new code.
+</Aside>
+
+If the status says **No active plan** or **Plan expired**, renew your PopVPN plan, then click <kbd>Check account</kbd>.
+
+## Pick servers and create proxies
+
+<Steps>
+
+1. Click **Advanced** at the top. The table on the left lists servers by country and city. If the list is empty, click <kbd>Refresh servers</kbd>.
+
+2. Tick a country, a city or single servers. You can also hold the left mouse button and drag to select many rows.
+
+3. To see in advance which servers work and their real exit IP, click <kbd>Check servers</kbd>. Working servers show **LIVE**. You can skip this step: the tool checks them while creating.
+
+4. In the **Proxy cart** on the right, click <kbd>Check and create proxies</kbd>. The tool tests unchecked servers, drops failed and duplicate-IP ones, then creates the proxies.
+
+5. Wait for the status to turn **Live**, then click <kbd>Copy</kbd> to use it.
+
+</Steps>
+
+For a faster way, click **Quick**: choose a **Country**, a **City** and the **Number of proxies**, then click <kbd>Check and create automatically</kbd>. The tool picks the best servers for you.
+
+<Aside type="note">
+PopVPN only names a few servers per city. When a city row says *PopVPN gives no details yet for N servers; they are requested one by one.*, the tool is asking for the rest one at a time. This can take a few minutes.
+</Aside>
+
+## Automatic options
+
+These boxes are under **Automatic options** next to the account. All are on by default except **Switch server automatically on failure**.
+
+| Option | What it does |
+| --- | --- |
+| **Reconnect the account automatically** | When the session drops, the tool refreshes it or signs in with the saved password. |
+| **Recover proxies automatically** | A failed proxy reconnects to the same server and keeps its port and password. |
+| **Prefer unique IPs** | Skips servers whose exit IP another proxy already uses. |
+| **Switch server automatically on failure** | If the old server is gone, moves to another server in the same country. **The IP changes.** |
+| **Restore connections when the app opens** | Reconnects the enabled PopVPN proxies when the tool starts. |
+
+To keep an IP for a long time, leave **Switch server automatically on failure** off.
+
+## Log out of PopVPN
+
+Click <kbd>Log out</kbd> next to the account. If you have PopVPN proxies, the tool asks again: click once more to log out, **remove every PopVPN proxy** and delete the saved password.
+
+<Aside type="caution" title="PopVPN limits how often you can request servers">
+If you request too many servers within a few minutes, PopVPN blocks you for a while. The tool waits as long as PopVPN asks, then tries again. Do not keep closing and reopening the tool, and create proxies in moderate batches rather than hundreds at once.
+</Aside>

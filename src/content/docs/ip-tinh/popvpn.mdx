@@ -1,0 +1,76 @@
+---
+title: PopVPN
+description: Đăng nhập tài khoản PopVPN ngay trong tool, kiểm máy chủ để biết IP ra thật, rồi tạo mỗi máy chủ một proxy.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Với PopVPN, bạn đăng nhập tài khoản PopVPN ngay trong tool. Tool lấy danh sách máy chủ gói của bạn được dùng, nối thử để biết IP ra thật của từng máy chủ, rồi tạo **mỗi máy chủ một proxy**. **Không cần cài app PopVPN.** Có từ bản 0.3.16.
+
+<TutorialVideo id="ip-tinh-popvpn" />
+
+## Đăng nhập PopVPN
+
+<Steps>
+
+1. Mở **Tạo proxy IP tĩnh** → tab **PopVPN**.
+
+2. Chọn cách đăng nhập:
+
+   - **Mật khẩu**: gõ tài khoản (email hoặc mã số) và mật khẩu, bấm <kbd>Đăng nhập</kbd>.
+   - **Mã OTP**: gõ email, bấm <kbd>Gửi mã OTP</kbd>, mở email lấy mã, dán vào ô rồi bấm <kbd>Xác nhận OTP</kbd>.
+
+3. Thấy **Đã kết nối** và **Có gói cước** kèm ngày hết hạn là xong.
+
+</Steps>
+
+<Aside type="tip">
+Đăng nhập bằng mật khẩu thì để tick ô **Lưu mật khẩu để tự đăng nhập lại khi hết phiên**. Windows mã hóa mật khẩu này, chỉ tài khoản Windows của bạn đọc được. Đăng nhập bằng OTP thì khi phiên hết hạn hẳn, bạn phải nhập mã mới.
+</Aside>
+
+Trạng thái ghi **Không có gói cước** hoặc **Gói cước đã hết hạn**: gia hạn gói PopVPN, rồi bấm <kbd>Kiểm tra tài khoản</kbd>.
+
+## Chọn máy chủ và tạo proxy
+
+<Steps>
+
+1. Bấm **Nâng cao** ở trên cùng. Bảng bên trái liệt kê máy chủ theo nước và thành phố. Danh sách chưa hiện thì bấm <kbd>Làm mới máy chủ</kbd>.
+
+2. Tick nước, thành phố hoặc từng máy chủ. Có thể giữ chuột trái kéo để chọn nhiều dòng.
+
+3. Muốn biết trước máy chủ nào chạy được và IP ra thật, bấm <kbd>Kiểm tra máy chủ</kbd>. Máy chủ chạy được ghi **LIVE**. Bỏ qua bước này cũng được: tool tự kiểm lúc tạo.
+
+4. Ở **Giỏ tạo proxy** bên phải, bấm <kbd>Kiểm tra và tạo proxy</kbd>. Tool nối thử máy chủ chưa kiểm, bỏ máy chủ lỗi và máy chủ trùng IP, rồi tạo proxy.
+
+5. Chờ trạng thái lên **Sống**, rồi bấm <kbd>Copy</kbd> để dùng.
+
+</Steps>
+
+Cần nhanh thì bấm **Tạo nhanh**: chọn **Quốc gia**, **Thành phố** và **Số proxy**, rồi bấm <kbd>Tự động kiểm tra và tạo proxy</kbd>. Tool tự chọn máy chủ tốt nhất.
+
+<Aside type="note">
+PopVPN chỉ cho biết vài máy chủ ở mỗi thành phố. Dòng thành phố ghi *Còn N máy chủ PopVPN chưa nêu chi tiết, tool phải xin lần lượt.* thì tool đang xin thêm từng máy, có thể mất vài phút.
+</Aside>
+
+## Tùy chọn tự động
+
+Các ô này nằm ở **Tùy chọn tự động** cạnh tài khoản. Bật sẵn trừ **Tự động đổi máy chủ khi lỗi**.
+
+| Tùy chọn | Làm gì |
+| --- | --- |
+| **Tự động kết nối lại tài khoản** | Mất phiên thì tool tự làm mới hoặc đăng nhập lại bằng mật khẩu đã lưu. |
+| **Tự động khôi phục proxy** | Proxy hỏng thì nối lại đúng máy chủ cũ, giữ nguyên cổng và mật khẩu. |
+| **Ưu tiên IP không trùng** | Bỏ qua máy chủ ra IP mà proxy khác đang dùng. |
+| **Tự động đổi máy chủ khi lỗi** | Máy chủ cũ hỏng hẳn thì chuyển sang máy khác cùng nước. **IP sẽ đổi.** |
+| **Khôi phục kết nối khi mở ứng dụng** | Mở tool là nối lại các proxy PopVPN đang bật. |
+
+Cần giữ IP lâu thì để **Tự động đổi máy chủ khi lỗi** tắt.
+
+## Đăng xuất PopVPN
+
+Bấm <kbd>Đăng xuất</kbd> cạnh tài khoản. Nếu đang có proxy PopVPN, tool hỏi lại: bấm thêm lần nữa để đăng xuất, **gỡ hết proxy PopVPN** và xóa mật khẩu đã lưu.
+
+<Aside type="caution" title="PopVPN giới hạn số lần xin máy chủ">
+Xin quá nhiều máy chủ trong vài phút, PopVPN sẽ tạm chặn. Tool tự chờ đúng thời gian PopVPN yêu cầu rồi thử lại. Đừng tắt mở tool liên tục, và nên tạo từng đợt vừa phải thay vì vài trăm proxy một lúc.
+</Aside>

@@ -27,6 +27,7 @@ export const videos = {
 	"ip-tinh-hma": { url: 'https://youtu.be/aPgyvjaFhuM', title: "Tạo proxy HMA VPN", en: "Creating HMA VPN proxies" },
 	"ip-tinh-urban": { url: 'https://youtu.be/r-a7Y188GWc', title: "Tạo proxy Urban VPN miễn phí", en: "Creating free Urban VPN proxies" },
 	"ip-tinh-firefox": { url: 'https://youtu.be/Gn1hqPcpDec', title: "Tạo proxy Firefox VPN", en: "Creating Firefox VPN proxies" },
+	"ip-tinh-popvpn": { url: 'https://youtu.be/jqVIs04fGmE', title: "Tạo proxy PopVPN", en: "Creating PopVPN proxies" },
 	"ip-tinh-gio": { url: '', title: "Giỏ tạo proxy, user và mật khẩu, nhóm", en: "The proxy cart, logins and groups" },
 	"quan-ly-danh-sach": { url: '', title: "Đọc danh sách proxy và trạng thái", en: "Reading the proxy list and statuses" },
 	"quan-ly-dung-proxy": { url: 'https://youtu.be/_scwa3d8Wfk', title: "Copy proxy và dán vào trình duyệt, tool", en: "Copying a proxy into a browser or tool" },
